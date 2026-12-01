@@ -1,6 +1,16 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
   reactStrictMode: true,
+  // Subtitle tracks are crawled as standalone URLs and show up in Search
+  // Console as "Crawled - currently not indexed". Mark them noindex.
+  async headers() {
+    return [
+      {
+        source: '/:path*.vtt',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+    ];
+  },
   images: {
     // Serve images as-is (no Vercel Image Optimization). The account's
     // optimization quota was returning HTTP 402; assets here are already
