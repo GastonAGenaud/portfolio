@@ -24,7 +24,7 @@ export const useFeaturedProjectsSection = (): FeaturedProjectsSectionType => {
           ? 'https://github.com/GastonAGenaud/tv-remote/blob/main/README.es.md'
           : 'https://github.com/GastonAGenaud/tv-remote#readme',
         repo: 'https://github.com/GastonAGenaud/tv-remote',
-        img: '/projects/09.png',
+        img: '/projects/tv-remote.png',
         video: isSpanish
           ? '/projects/tv-remote-es.mp4'
           : '/projects/tv-remote-en.mp4',

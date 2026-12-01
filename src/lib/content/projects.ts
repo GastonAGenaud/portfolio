@@ -77,7 +77,7 @@ export const useProjectsSection = (): ProjectsSectionType => {
         name: t(tokens.projectsSectionType.projects[6].name),
         url: 'https://github.com/GastonAGenaud/tv-remote',
         repo: 'https://github.com/GastonAGenaud/tv-remote',
-        img: '/projects/09.png',
+        img: '/projects/tv-remote.png',
         year: 2026,
         tags: ['Python', 'WebSocket', 'Docker', 'Tailscale'],
       },
