@@ -188,6 +188,11 @@ export const es = {
     'Automatización con Cypress y Cucumber',
   [tokens.featuredProjectsSectionType.projects[1].tasks]:
     'Cypress es un framework de pruebas end-to-end moderno y eficiente, que prescinde de Selenium y ofrece una experiencia más ágil para la web actual.',
+  [tokens.featuredProjectsSectionType.projects[2].name]: 'TV·REMOTE',
+  [tokens.featuredProjectsSectionType.projects[2].description]:
+    'Control remoto web para teles Samsung con forma de televisor de tubo: perillas, comandos de voz, sonidos 8-bit y siete temas. Autohospedado, en español e inglés.',
+  [tokens.featuredProjectsSectionType.projects[2].tasks]:
+    'Un solo archivo Python sin dependencias que habla los protocolos de la tele, con 30+ tests, Docker y acceso por Tailscale. No requiere modo desarrollador en la tele: solo aceptar el permiso la primera vez. El video es el tutorial, grabado en modo demo.',
 
   // Projects Section
   [tokens.projectsSectionType.title]: 'mis proyectos',
@@ -203,6 +208,8 @@ export const es = {
     'Automatización de API - Petstore REST Testing',
   [tokens.projectsSectionType.projects[5].name]:
     'Turborepo Monorepo - Arquitectura Full Stack',
+  [tokens.projectsSectionType.projects[6].name]:
+    'TV·REMOTE - Control retro para Samsung TV',
 
   // Life Projects Section
   [tokens.lifeProjectsSectionType.title]: 'mis otros proyectos de vida',

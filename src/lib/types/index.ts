@@ -34,6 +34,8 @@ export type ProjectType = {
   img: string;
   tags: string[];
   repo: string;
+  /** Clip corto que reemplaza a la imagen (la imagen queda de póster). */
+  video?: string;
 };
 
 export interface FeaturedProjectType

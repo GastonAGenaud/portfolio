@@ -16,6 +16,7 @@ const FeaturedProject = ({
   name,
   url,
   repo,
+  video,
   description,
   tasks,
   tags,
@@ -37,15 +38,30 @@ const FeaturedProject = ({
           align === 'left' && 'ml-auto'
         )}
       >
-        <Image
-          src={img}
-          alt={name}
-          width={720}
-          height={480}
-          className="h-full w-full object-cover duration-200 group-hover:scale-105 transition-transform"
-          placeholder="blur"
-          blurDataURL={blurImageURL}
-        />
+        {video ? (
+          <video
+            key={video}
+            src={video}
+            poster={img}
+            aria-label={name}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover duration-200 group-hover:scale-105 transition-transform"
+          />
+        ) : (
+          <Image
+            src={img}
+            alt={name}
+            width={720}
+            height={480}
+            className="h-full w-full object-cover duration-200 group-hover:scale-105 transition-transform"
+            placeholder="blur"
+            blurDataURL={blurImageURL}
+          />
+        )}
         <Link
           href={`${url}`}
           target="_blank"

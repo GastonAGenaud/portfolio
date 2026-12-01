@@ -72,6 +72,15 @@ export const useProjectsSection = (): ProjectsSectionType => {
         year: 2024,
         tags: ['Turborepo', 'TypeScript', 'Monorepo', 'Full Stack'],
       },
+      {
+        id: getId(),
+        name: t(tokens.projectsSectionType.projects[6].name),
+        url: 'https://github.com/GastonAGenaud/tv-remote',
+        repo: 'https://github.com/GastonAGenaud/tv-remote',
+        img: '/projects/09.png',
+        year: 2026,
+        tags: ['Python', 'WebSocket', 'Docker', 'Tailscale'],
+      },
     ],
   };
 

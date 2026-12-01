@@ -158,6 +158,11 @@ export const tokens = {
         description: 'featuredProjectsSectionType.projects.1.description',
         tasks: 'featuredProjectsSectionType.projects.1.tasks',
       },
+      2: {
+        name: 'featuredProjectsSectionType.projects.2.name',
+        description: 'featuredProjectsSectionType.projects.2.description',
+        tasks: 'featuredProjectsSectionType.projects.2.tasks',
+      },
     },
   },
   projectsSectionType: {
@@ -180,6 +185,9 @@ export const tokens = {
       },
       5: {
         name: 'projectsSectionType.projects.5.name',
+      },
+      6: {
+        name: 'projectsSectionType.projects.6.name',
       },
     },
   },
