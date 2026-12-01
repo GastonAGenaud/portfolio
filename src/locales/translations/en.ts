@@ -175,12 +175,11 @@ export const en = {
   // Featured Projects Section
   [tokens.featuredProjectsSectionType.title]: 'featured projects',
 
-  [tokens.featuredProjectsSectionType.projects[0].name]:
-    'GastonAGenaud/appium-selenium-python',
+  [tokens.featuredProjectsSectionType.projects[0].name]: 'QA Harness',
   [tokens.featuredProjectsSectionType.projects[0].description]:
-    'Mobile Automation Testing with Appium, Selenium, and Python',
+    'A guardrailed workspace for QA work with AI coding agents (Claude Code): investigate first, then change code, and every decision point belongs to a person.',
   [tokens.featuredProjectsSectionType.projects[0].tasks]:
-    'Appium and Python form a strong pairing for mobile automation, providing quick development and adaptability to different environments.',
+    '11 roles, 21 skills and hooks that block code edits until someone approves the investigation report. Approvals stored with sha256, a hash-chained audit log and plain Markdown memory. Node.js with no npm dependencies.',
 
   [tokens.featuredProjectsSectionType.projects[1].name]:
     'GastonAGenaud/cypress-cucumber',
