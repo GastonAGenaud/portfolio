@@ -14,6 +14,18 @@ export const useFeaturedProjectsSection = (): FeaturedProjectsSectionType => {
     projects: [
       {
         id: getId(),
+        name: t(tokens.featuredProjectsSectionType.projects[0].name),
+        description: t(
+          tokens.featuredProjectsSectionType.projects[0].description
+        ),
+        tasks: t(tokens.featuredProjectsSectionType.projects[0].tasks),
+        url: 'https://github.com/GastonAGenaud/qa-harness/blob/main/docs/user-manual.md',
+        repo: 'https://github.com/GastonAGenaud/qa-harness',
+        img: '/projects/10.png',
+        tags: ['Claude Code', 'AI Agents', 'Guardrails', 'Node.js'],
+      },
+      {
+        id: getId(),
         name: t(tokens.featuredProjectsSectionType.projects[2].name),
         description: t(
           tokens.featuredProjectsSectionType.projects[2].description
@@ -29,17 +41,6 @@ export const useFeaturedProjectsSection = (): FeaturedProjectsSectionType => {
           ? '/projects/tv-remote-es.mp4'
           : '/projects/tv-remote-en.mp4',
         tags: ['Python', 'WebSocket', 'Web Audio', 'Docker', 'Tailscale'],
-      },
-      {
-        id: getId(),
-        name: t(tokens.featuredProjectsSectionType.projects[0].name),
-        description: t(
-          tokens.featuredProjectsSectionType.projects[0].description
-        ),
-        tasks: t(tokens.featuredProjectsSectionType.projects[0].tasks),
-        url: 'https://github.com/GastonAGenaud/appium-python-automation',
-        img: '/projects/07.png',
-        tags: ['Selenium', 'Appium', 'behave', 'Python', 'BDD', 'TDD'],
       },
       {
         id: getId(),
