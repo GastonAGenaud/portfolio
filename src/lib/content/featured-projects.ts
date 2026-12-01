@@ -6,11 +6,30 @@ import { tokens } from '@/locales/tokens';
 import { useTranslation } from 'react-i18next';
 
 export const useFeaturedProjectsSection = (): FeaturedProjectsSectionType => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isSpanish = i18n.language?.startsWith('es');
 
   const featuredProjectsSection: FeaturedProjectsSectionType = {
     title: t(tokens.featuredProjectsSectionType.title),
     projects: [
+      {
+        id: getId(),
+        name: t(tokens.featuredProjectsSectionType.projects[2].name),
+        description: t(
+          tokens.featuredProjectsSectionType.projects[2].description
+        ),
+        tasks: t(tokens.featuredProjectsSectionType.projects[2].tasks),
+        // el README (en el idioma del sitio) es el tutorial: requisitos, prueba local y despliegue propio
+        url: isSpanish
+          ? 'https://github.com/GastonAGenaud/tv-remote/blob/main/README.es.md'
+          : 'https://github.com/GastonAGenaud/tv-remote#readme',
+        repo: 'https://github.com/GastonAGenaud/tv-remote',
+        img: '/projects/tv-remote.png',
+        video: isSpanish
+          ? '/projects/tv-remote-es.mp4'
+          : '/projects/tv-remote-en.mp4',
+        tags: ['Python', 'WebSocket', 'Web Audio', 'Docker', 'Tailscale'],
+      },
       {
         id: getId(),
         name: t(tokens.featuredProjectsSectionType.projects[0].name),

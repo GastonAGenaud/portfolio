@@ -23,6 +23,15 @@ export const useProjectsSection = (): ProjectsSectionType => {
       },
       {
         id: getId(),
+        name: t(tokens.projectsSectionType.projects[8].name),
+        url: 'https://github.com/GastonAGenaud/tv-remote',
+        repo: 'https://github.com/GastonAGenaud/tv-remote',
+        img: '/projects/tv-remote.png',
+        year: 2026,
+        tags: ['Python', 'WebSocket', 'Docker', 'Tailscale'],
+      },
+      {
+        id: getId(),
         name: t(tokens.projectsSectionType.projects[6].name),
         url: 'https://poker-planning-ashen.vercel.app/',
         img: '/projects/09.png',
