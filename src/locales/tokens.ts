@@ -189,6 +189,12 @@ export const tokens = {
       6: {
         name: 'projectsSectionType.projects.6.name',
       },
+      7: {
+        name: 'projectsSectionType.projects.7.name',
+      },
+      8: {
+        name: 'projectsSectionType.projects.8.name',
+      },
     },
   },
   lifeProjectsSectionType: {
@@ -265,6 +271,7 @@ export const tokens = {
     result: 'publicationsSectionType.result',
     results: 'publicationsSectionType.results',
     noResults: 'publicationsSectionType.noResults',
+    video: 'publicationsSectionType.video',
   },
   newsletterSectionType: {
     title: 'newsletterSectionType.title',
@@ -292,6 +299,23 @@ export const tokens = {
     gallerySubtitle: 'creativeSectionType.gallerySubtitle',
     albumCta: 'creativeSectionType.albumCta',
     scrollHint: 'creativeSectionType.scrollHint',
+    hero: {
+      hi: 'creativeSectionType.hero.hi',
+      name: 'creativeSectionType.hero.name',
+      shoot: 'creativeSectionType.hero.shoot',
+      subjects: 'creativeSectionType.hero.subjects',
+      in: 'creativeSectionType.hero.in',
+      location: 'creativeSectionType.hero.location',
+      outro: 'creativeSectionType.hero.outro',
+      ask: 'creativeSectionType.hero.ask',
+      cta: 'creativeSectionType.hero.cta',
+      stackLabel: 'creativeSectionType.hero.stackLabel',
+      next: 'creativeSectionType.hero.next',
+      frames: [0, 1, 2, 3, 4, 5].map((i) => ({
+        title: `creativeSectionType.hero.frames.${i}.title`,
+        tagline: `creativeSectionType.hero.frames.${i}.tagline`,
+      })),
+    },
     sport: {
       switchLabel: 'creativeSectionType.sport.switchLabel',
       subtitle: 'creativeSectionType.sport.subtitle',
@@ -325,6 +349,13 @@ export const tokens = {
           (i) => `servicesSectionType.items.ads.bullets.${i}`
         ),
       },
+      systems: {
+        title: 'servicesSectionType.items.systems.title',
+        description: 'servicesSectionType.items.systems.description',
+        bullets: [0, 1, 2, 3].map(
+          (i) => `servicesSectionType.items.systems.bullets.${i}`
+        ),
+      },
       automation: {
         title: 'servicesSectionType.items.automation.title',
         description: 'servicesSectionType.items.automation.description',
@@ -334,7 +365,7 @@ export const tokens = {
       },
     },
     caseEyebrow: 'servicesSectionType.caseEyebrow',
-    cases: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((c) => ({
+    cases: Array.from({ length: 17 }, (_, c) => ({
       title: `servicesSectionType.cases.${c}.title`,
       description: `servicesSectionType.cases.${c}.description`,
       bullets: [0, 1, 2, 3].map(
@@ -342,6 +373,23 @@ export const tokens = {
       ),
     })),
     caseCta: 'servicesSectionType.caseCta',
+    veni: {
+      eyebrow: 'servicesSectionType.veni.eyebrow',
+      title: 'servicesSectionType.veni.title',
+      description: 'servicesSectionType.veni.description',
+      sitesLabel: 'servicesSectionType.veni.sitesLabel',
+      plansTitle: 'servicesSectionType.veni.plansTitle',
+      cta: 'servicesSectionType.veni.cta',
+      whatsappMessage: 'servicesSectionType.veni.whatsappMessage',
+      benefits: [0, 1, 2, 3, 4, 5].map((i) => ({
+        title: `servicesSectionType.veni.benefits.${i}.title`,
+        text: `servicesSectionType.veni.benefits.${i}.text`,
+      })),
+      plans: [0, 1].map((i) => ({
+        name: `servicesSectionType.veni.plans.${i}.name`,
+        detail: `servicesSectionType.veni.plans.${i}.detail`,
+      })),
+    },
     processEyebrow: 'servicesSectionType.processEyebrow',
     processTitle: 'servicesSectionType.processTitle',
     steps: [0, 1, 2, 3].map((i) => ({
@@ -359,6 +407,53 @@ export const tokens = {
     prototypeDescription: 'servicesSectionType.prototypeDescription',
     prototypeCta: 'servicesSectionType.prototypeCta',
     prototypeWhatsappMessage: 'servicesSectionType.prototypeWhatsappMessage',
+    stats: {
+      projects: 'servicesSectionType.stats.projects',
+      sectors: 'servicesSectionType.stats.sectors',
+      prototype: 'servicesSectionType.stats.prototype',
+      languages: 'servicesSectionType.stats.languages',
+    },
+    problemEyebrow: 'servicesSectionType.problemEyebrow',
+    problemTitle: 'servicesSectionType.problemTitle',
+    problemClosing: 'servicesSectionType.problemClosing',
+    problems: [0, 1, 2].map((i) => ({
+      title: `servicesSectionType.problems.${i}.title`,
+      description: `servicesSectionType.problems.${i}.description`,
+    })),
+    examplesLabel: 'servicesSectionType.examplesLabel',
+    sectorsEyebrow: 'servicesSectionType.sectorsEyebrow',
+    sectorsTitle: 'servicesSectionType.sectorsTitle',
+    sectorsCta: 'servicesSectionType.sectorsCta',
+    sectors: {
+      gastro: {
+        title: 'servicesSectionType.sectors.gastro.title',
+        outcome: 'servicesSectionType.sectors.gastro.outcome',
+      },
+      commerce: {
+        title: 'servicesSectionType.sectors.commerce.title',
+        outcome: 'servicesSectionType.sectors.commerce.outcome',
+      },
+      tourism: {
+        title: 'servicesSectionType.sectors.tourism.title',
+        outcome: 'servicesSectionType.sectors.tourism.outcome',
+      },
+      health: {
+        title: 'servicesSectionType.sectors.health.title',
+        outcome: 'servicesSectionType.sectors.health.outcome',
+      },
+      pro: {
+        title: 'servicesSectionType.sectors.pro.title',
+        outcome: 'servicesSectionType.sectors.pro.outcome',
+      },
+    },
+    filterAll: 'servicesSectionType.filterAll',
+    filterLabel: 'servicesSectionType.filterLabel',
+    faqEyebrow: 'servicesSectionType.faqEyebrow',
+    faqTitle: 'servicesSectionType.faqTitle',
+    faq: [0, 1, 2, 3, 4, 5].map((i) => ({
+      question: `servicesSectionType.faq.${i}.question`,
+      answer: `servicesSectionType.faq.${i}.answer`,
+    })),
   },
   fitnessSectionType: {
     eyebrow: 'fitnessSectionType.eyebrow',
@@ -466,5 +561,13 @@ export const tokens = {
       secondaryLabel: 'fitnessSectionType.coach.secondaryLabel',
       secondaryThanks: 'fitnessSectionType.coach.secondaryThanks',
     },
+  },
+  veniPromo: {
+    label: 'veniPromo.label',
+    eyebrow: 'veniPromo.eyebrow',
+    title: 'veniPromo.title',
+    text: 'veniPromo.text',
+    cta: 'veniPromo.cta',
+    close: 'veniPromo.close',
   },
 };

@@ -1,4 +1,7 @@
 public/lotties/
 node_modules/
 .next/
-documents/
+documents/test-results/
+playwright-report/
+vendor/
+tools/narration-recorder/app/narration-data.js

@@ -30,10 +30,10 @@ export type ProjectType = {
   id: string;
   name: string;
   url: string;
-  year: number;
+  year?: number;
   img: string;
   tags: string[];
-  repo: string;
+  repo?: string;
   /** Clip corto que reemplaza a la imagen (la imagen queda de póster). */
   video?: string;
 };

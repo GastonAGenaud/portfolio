@@ -48,13 +48,15 @@ const ProjectCard = ({
           <div className="flex items-center justify-between">
             <p className="font-mono text-xs capitalize">{tags.join(' | ')}</p>
             <div className="flex items-center space-x-1.5">
-              <a
-                href={repo}
-                className="block duration-200 hover:text-accent"
-                target="_blank"
-              >
-                <Icon icon="tabler:brand-github" width={20} height={20} />
-              </a>
+              {repo && (
+                <a
+                  href={repo}
+                  className="block duration-200 hover:text-accent"
+                  target="_blank"
+                >
+                  <Icon icon="tabler:brand-github" width={20} height={20} />
+                </a>
+              )}
               <a
                 href={url}
                 className="block duration-200 hover:text-accent"
@@ -66,7 +68,7 @@ const ProjectCard = ({
           </div>
           <h4 className="flex justify-between font-medium capitalize duration-200 group-hover:text-accent">
             <span>{name}</span>
-            <span className="mr-1">{year}</span>
+            {year && <span className="mr-1">{year}</span>}
           </h4>
         </div>
       </button>

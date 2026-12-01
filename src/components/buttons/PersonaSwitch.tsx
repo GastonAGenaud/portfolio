@@ -1,11 +1,12 @@
 'use client';
 import { FEATURES } from '@/lib/config/features';
-import { usePersona, type Persona } from '@/lib/hooks/use-persona';
+import { type Persona, usePersona } from '@/lib/hooks/use-persona';
 
 import { tokens } from '@/locales/tokens';
 
 import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 type Option = { key: Persona; icon: string; token: string };
@@ -40,12 +41,25 @@ const options = FEATURES.sport
 const PersonaSwitch = ({ className = '' }: { className?: string }) => {
   const { persona, setPersona } = usePersona();
   const { t } = useTranslation();
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // When the header runs out of room the switch scrolls inside its pill
+  // (see the classes below), so keep the selected option in sight.
+  useEffect(() => {
+    listRef.current
+      ?.querySelector('[aria-selected="true"]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [persona]);
 
   return (
     <div
+      ref={listRef}
       role="tablist"
       aria-label="Persona"
-      className={`relative inline-flex items-center rounded-full border border-dark-3/40 bg-bg-secondary/60 p-0.5 sm:p-1 backdrop-blur ${className}`}
+      // min-w-0 + overflow-x-auto: on a narrow screen, or when the logo font
+      // falls back to a wider one or the visitor enlarges the text, the switch
+      // gives up width and scrolls instead of pushing the menu off-screen.
+      className={`relative inline-flex min-w-0 max-w-full items-center overflow-x-auto rounded-full border border-dark-3/40 bg-bg-secondary/60 p-0.5 sm:p-1 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
     >
       {options.map((opt) => {
         const active = persona === opt.key;
@@ -54,8 +68,9 @@ const PersonaSwitch = ({ className = '' }: { className?: string }) => {
             key={opt.key}
             role="tab"
             aria-selected={active}
+            data-testid={`persona-${opt.key}`}
             onClick={() => setPersona(opt.key)}
-            className={`relative z-10 flex items-center gap-1.5 rounded-full px-1.5 min-[360px]:px-2 sm:px-3 py-1.5 text-xs font-medium capitalize transition-colors duration-300 ${
+            className={`relative z-10 flex shrink-0 items-center gap-1.5 rounded-full px-1 min-[390px]:px-1.5 min-[412px]:px-2 sm:px-3 py-1.5 text-xs font-medium capitalize transition-colors duration-300 ${
               active ? 'text-bg' : 'text-text hover:text-accent'
             }`}
           >
@@ -74,14 +89,24 @@ const PersonaSwitch = ({ className = '' }: { className?: string }) => {
         );
       })}
       <a
-        href="https://www.gastongenaudfitness.com/"
+        href="https://veniaver.com/"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Gaston Genaud Fitness"
-        title="Gaston Genaud Fitness"
-        className="relative z-10 flex items-center rounded-full px-1.5 min-[360px]:px-2 sm:px-3 py-1.5 text-text transition-colors duration-300 hover:text-accent"
+        aria-label="Veni a Ver"
+        title="Veni a Ver"
+        className="relative z-10 flex shrink-0 items-center rounded-full px-1 min-[390px]:px-1.5 min-[412px]:px-2 sm:px-3 py-1.5 text-text transition-colors duration-300 hover:text-accent"
       >
-        <Icon icon="ph:barbell-bold" width="15" height="15" />
+        <Icon icon="ph:storefront-bold" width="15" height="15" />
+      </a>
+      <a
+        href="https://thevirginia.site/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="The Virginia"
+        title="The Virginia"
+        className="relative z-10 flex shrink-0 items-center rounded-full px-1 min-[390px]:px-1.5 min-[412px]:px-2 sm:px-3 py-1.5 text-text transition-colors duration-300 hover:text-accent"
+      >
+        <Icon icon="ph:shield-check-bold" width="15" height="15" />
       </a>
     </div>
   );

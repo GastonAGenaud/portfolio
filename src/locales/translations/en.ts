@@ -209,6 +209,10 @@ export const en = {
   [tokens.projectsSectionType.projects[5].name]:
     'Turborepo Monorepo - Full Stack Architecture',
   [tokens.projectsSectionType.projects[6].name]:
+    'Poker Planning - Real-time Scrum Estimation',
+  [tokens.projectsSectionType.projects[7].name]:
+    'QA Harness - Guardrailed AI Agents for QA',
+  [tokens.projectsSectionType.projects[8].name]:
     'TV·REMOTE - Retro remote for Samsung TVs',
 
   // Life Projects Section
@@ -294,6 +298,7 @@ export const en = {
   [tokens.publicationsSectionType.result]: 'guide found',
   [tokens.publicationsSectionType.results]: 'guides found',
   [tokens.publicationsSectionType.noResults]: 'No guides match that search.',
+  [tokens.publicationsSectionType.video]: 'Video guide · narrated with a synthetic voice',
 
   [tokens.newsletterSectionType.title]: 'Newsletter',
   [tokens.newsletterSectionType.subtitle]: 'Useful updates, sorted by category.',
@@ -320,6 +325,32 @@ export const en = {
     'A selection of my photographic work.',
   [tokens.creativeSectionType.albumCta]: 'View full album',
   [tokens.creativeSectionType.scrollHint]: 'Scroll to explore',
+  [tokens.creativeSectionType.hero.hi]: 'Hi, I\'m ',
+  [tokens.creativeSectionType.hero.name]: 'Gastón',
+  [tokens.creativeSectionType.hero.shoot]: '. I shoot ',
+  [tokens.creativeSectionType.hero.subjects]:
+    'portraits, travel and landscapes',
+  [tokens.creativeSectionType.hero.in]: ' from ',
+  [tokens.creativeSectionType.hero.location]: 'Buenos Aires',
+  [tokens.creativeSectionType.hero.outro]:
+    ' and look for photos you would hang on the wall.',
+  [tokens.creativeSectionType.hero.ask]: 'Got an idea? ',
+  [tokens.creativeSectionType.hero.cta]: 'Write to me.',
+  [tokens.creativeSectionType.hero.stackLabel]: 'Photo stack',
+  [tokens.creativeSectionType.hero.next]: 'Show next photo',
+  [tokens.creativeSectionType.hero.frames[0].title]: 'Canal',
+  [tokens.creativeSectionType.hero.frames[0].tagline]:
+    'Tower and water under an open sky',
+  [tokens.creativeSectionType.hero.frames[1].title]: 'Landscape',
+  [tokens.creativeSectionType.hero.frames[1].tagline]: 'Lake and mountains',
+  [tokens.creativeSectionType.hero.frames[2].title]: 'Portrait',
+  [tokens.creativeSectionType.hero.frames[2].tagline]: 'Black and white',
+  [tokens.creativeSectionType.hero.frames[3].title]: 'Night',
+  [tokens.creativeSectionType.hero.frames[3].tagline]: 'Neon at the bar',
+  [tokens.creativeSectionType.hero.frames[4].title]: 'Road',
+  [tokens.creativeSectionType.hero.frames[4].tagline]: 'Forest by the roadside',
+  [tokens.creativeSectionType.hero.frames[5].title]: 'Street',
+  [tokens.creativeSectionType.hero.frames[5].tagline]: 'Wet asphalt',
   [tokens.creativeSectionType.sport.switchLabel]: 'Training',
   [tokens.creativeSectionType.sport.subtitle]: 'Athlete & Coach',
   [tokens.creativeSectionType.sport.title]: 'Training Coaching',
@@ -417,19 +448,19 @@ export const en = {
   // Services (third persona in the switch)
   [tokens.servicesSectionType.switchLabel]: 'Services',
   [tokens.servicesSectionType.eyebrow]:
-    'Services · Websites · Ads · Automation',
+    'Services · Websites · Systems · Ads · AI',
   [tokens.servicesSectionType.title]: 'Your brand online,',
   [tokens.servicesSectionType.titleAccent]: 'working for you.',
   [tokens.servicesSectionType.intro]:
-    'I design and build personal websites, plan the ad strategy that fills them with leads, and automate the repetitive work so you can focus on yours. With the same engineering I bring to enterprise projects.',
+    'I build websites, online stores and custom management systems, plan the ad strategy that fills them with leads, and automate the repetitive work so you can focus on your business. With the same engineering I bring to enterprise projects.',
   [tokens.servicesSectionType.ctaPrimary]: 'Tell me about your project',
-  [tokens.servicesSectionType.ctaSecondary]: 'See a real case',
+  [tokens.servicesSectionType.ctaSecondary]: 'See real cases',
   [tokens.servicesSectionType.offerEyebrow]: 'What I do',
   [tokens.servicesSectionType.offerTitle]:
-    'Three services, one goal: your growth.',
-  [tokens.servicesSectionType.items.web.title]: 'Personal websites',
+    'Four services, one goal: growing your business.',
+  [tokens.servicesSectionType.items.web.title]: 'Websites & online stores',
   [tokens.servicesSectionType.items.web.description]:
-    'Your professional site, custom-built, with your own admin panel so you never depend on anyone to update it.',
+    'Your website or online store, custom-built, with your own admin panel so you never depend on anyone to update it.',
   [tokens.servicesSectionType.items.web.bullets[0]]:
     'Custom, mobile-first design',
   [tokens.servicesSectionType.items.web.bullets[1]]:
@@ -448,6 +479,17 @@ export const en = {
   [tokens.servicesSectionType.items.ads.bullets[2]]:
     'Pixel, events and conversions tracked right',
   [tokens.servicesSectionType.items.ads.bullets[3]]: 'Clear results reporting',
+  [tokens.servicesSectionType.items.systems.title]: 'Custom management systems',
+  [tokens.servicesSectionType.items.systems.description]:
+    'Stock, orders, bookings or students in an app built around how your business works, not the other way around.',
+  [tokens.servicesSectionType.items.systems.bullets[0]]:
+    'Dashboards with what matters: what to restock, what to charge',
+  [tokens.servicesSectionType.items.systems.bullets[1]]:
+    'Role or team-based access, from your phone',
+  [tokens.servicesSectionType.items.systems.bullets[2]]:
+    'Monthly reports you can export to Excel',
+  [tokens.servicesSectionType.items.systems.bullets[3]]:
+    'Works alongside the tools you already use',
   [tokens.servicesSectionType.items.automation.title]: 'Custom automation',
   [tokens.servicesSectionType.items.automation.description]:
     'Solutions that do the repetitive work for you: fewer manual tasks, more time.',
@@ -523,6 +565,117 @@ export const en = {
   [tokens.servicesSectionType.cases[8].bullets[1]]: 'Services, process, results and FAQ sections',
   [tokens.servicesSectionType.cases[8].bullets[2]]: 'Static i18n build with per-language URLs',
   [tokens.servicesSectionType.cases[8].bullets[3]]: 'Spanish, English and Portuguese',
+  [tokens.servicesSectionType.cases[9].title]: 'Pizza Calda — Pizzeria and bodegón in Recoleta',
+  [tokens.servicesSectionType.cases[9].description]:
+    'Digital menu for a neighborhood pizzeria in Buenos Aires: customers browse pizzas, empanadas and daily specials, build their order and send it on WhatsApp or call the shop.',
+  [tokens.servicesSectionType.cases[9].bullets[0]]: 'Full menu with order building on mobile',
+  [tokens.servicesSectionType.cases[9].bullets[1]]: 'WhatsApp checkout or direct call to the shop',
+  [tokens.servicesSectionType.cases[9].bullets[2]]: 'Illustrated pizza that reacts to the cursor',
+  [tokens.servicesSectionType.cases[9].bullets[3]]: 'Spanish and English',
+  [tokens.servicesSectionType.cases[10].title]: 'La Morada — Regional cuisine in Recoleta',
+  [tokens.servicesSectionType.cases[10].description]:
+    'Website for a restaurant-museum with two locations in Buenos Aires: a menu of empanadas, pies and stews with WhatsApp ordering, plus a tour of the walls of the place.',
+  [tokens.servicesSectionType.cases[10].bullets[0]]: 'Menu by category with WhatsApp ordering',
+  [tokens.servicesSectionType.cases[10].bullets[1]]: 'Interactive gallery of the retro museum',
+  [tokens.servicesSectionType.cases[10].bullets[2]]: 'Two locations with opening hours and Google reviews',
+  [tokens.servicesSectionType.cases[10].bullets[3]]: 'Spanish and English',
+  [tokens.servicesSectionType.cases[11].title]: 'Miro — Café-bar in Recoleta',
+  [tokens.servicesSectionType.cases[11].description]:
+    'Website for a classic Buenos Aires café-bar: the menu from breakfast to dinner, a clock showing what is served at each hour, and orders by WhatsApp or phone.',
+  [tokens.servicesSectionType.cases[11].bullets[0]]: 'Menu with dine-in, pickup or delivery orders',
+  [tokens.servicesSectionType.cases[11].bullets[1]]: 'Live clock with open / closed status',
+  [tokens.servicesSectionType.cases[11].bullets[2]]: 'Opening hours, location and reviews',
+  [tokens.servicesSectionType.cases[11].bullets[3]]: 'Spanish and English',
+  [tokens.servicesSectionType.cases[12].title]:
+    'La Tolva — Café on Av. Santa Fe',
+  [tokens.servicesSectionType.cases[12].description]:
+    'Veni a Ver site for a café in Buenos Aires: menu by section, orders and table bookings over WhatsApp, and Google reviews in plain sight.',
+  [tokens.servicesSectionType.cases[12].bullets[0]]:
+    'Menu by section with featured dishes',
+  [tokens.servicesSectionType.cases[12].bullets[1]]:
+    'Orders and table bookings over WhatsApp',
+  [tokens.servicesSectionType.cases[12].bullets[2]]:
+    'Opening hours, map and Google reviews',
+  [tokens.servicesSectionType.cases[12].bullets[3]]: 'Spanish and English',
+  [tokens.servicesSectionType.cases[13].title]:
+    'Óptica La Rochelle — Optician in Recoleta',
+  [tokens.servicesSectionType.cases[13].description]:
+    'Veni a Ver site for an optician: frames and services catalog, stock enquiries over WhatsApp and the shop on the map.',
+  [tokens.servicesSectionType.cases[13].bullets[0]]:
+    'Catalog of frames, lenses and services',
+  [tokens.servicesSectionType.cases[13].bullets[1]]:
+    'Stock enquiries over WhatsApp',
+  [tokens.servicesSectionType.cases[13].bullets[2]]:
+    'Opening hours, map and Google reviews',
+  [tokens.servicesSectionType.cases[13].bullets[3]]: 'Spanish and English',
+  [tokens.servicesSectionType.cases[14].title]:
+    'República del Fuego — Grill in Recoleta',
+  [tokens.servicesSectionType.cases[14].description]:
+    'Veni a Ver site for a parrilla: menu of grilled cuts and dishes to share, orders and table bookings over WhatsApp, and Google reviews in plain sight.',
+  [tokens.servicesSectionType.cases[14].bullets[0]]:
+    'Menu by section with featured dishes',
+  [tokens.servicesSectionType.cases[14].bullets[1]]:
+    'Orders and table bookings over WhatsApp',
+  [tokens.servicesSectionType.cases[14].bullets[2]]:
+    'Opening hours, map and Google reviews',
+  [tokens.servicesSectionType.cases[14].bullets[3]]: 'Spanish and English',
+  [tokens.servicesSectionType.cases[15].title]:
+    'Farmacia San Fernando — Pharmacy on Av. Santa Fe',
+  [tokens.servicesSectionType.cases[15].description]:
+    'Veni a Ver site for a neighborhood pharmacy: catalog by category, a stock check before the visit, and opening hours and map.',
+  [tokens.servicesSectionType.cases[15].bullets[0]]:
+    'Catalog by category with featured products',
+  [tokens.servicesSectionType.cases[15].bullets[1]]:
+    'Stock enquiries over WhatsApp',
+  [tokens.servicesSectionType.cases[15].bullets[2]]:
+    'Opening hours, map and Google reviews',
+  [tokens.servicesSectionType.cases[15].bullets[3]]: 'Spanish and English',
+  [tokens.servicesSectionType.cases[16].title]:
+    'Ferretería Juncal — Hardware store in Recoleta',
+  [tokens.servicesSectionType.cases[16].description]:
+    'Veni a Ver site for a neighborhood hardware store: catalog by category, stock enquiries over WhatsApp, and opening hours and location in plain sight.',
+  [tokens.servicesSectionType.cases[16].bullets[0]]:
+    'Catalog by category with featured products',
+  [tokens.servicesSectionType.cases[16].bullets[1]]:
+    'Stock enquiries over WhatsApp',
+  [tokens.servicesSectionType.cases[16].bullets[2]]:
+    'Opening hours, map and Google reviews',
+  [tokens.servicesSectionType.cases[16].bullets[3]]: 'Spanish and English',
+  [tokens.servicesSectionType.veni.eyebrow]: 'Veni a Ver',
+  [tokens.servicesSectionType.veni.title]:
+    'Your shop\'s website, built from your real data.',
+  [tokens.servicesSectionType.veni.description]:
+    'A line made for cafés, restaurants, pharmacies, opticians, hardware stores and hair salons. I build the site from your business\'s real Google Maps data and it goes online, ready to welcome customers.',
+  [tokens.servicesSectionType.veni.sitesLabel]: 'Live sites',
+  [tokens.servicesSectionType.veni.plansTitle]: 'Two options',
+  [tokens.servicesSectionType.veni.cta]: 'I want my site',
+  [tokens.servicesSectionType.veni.whatsappMessage]:
+    'Hi Gastón, I saw Veni a Ver and I want a site for my business.',
+  [tokens.servicesSectionType.veni.benefits[0].title]: 'Orders over WhatsApp',
+  [tokens.servicesSectionType.veni.benefits[0].text]:
+    'A direct button with a pre-written message: customers reach you in one tap.',
+  [tokens.servicesSectionType.veni.benefits[1].title]: 'Built for mobile',
+  [tokens.servicesSectionType.veni.benefits[1].text]:
+    'A fast site, made for phones, with your location on the map.',
+  [tokens.servicesSectionType.veni.benefits[2].title]:
+    'Your reviews in plain sight',
+  [tokens.servicesSectionType.veni.benefits[2].text]:
+    'Your Google rating and what your real customers say.',
+  [tokens.servicesSectionType.veni.benefits[3].title]: 'Bilingual',
+  [tokens.servicesSectionType.veni.benefits[3].text]:
+    'English version included for tourists.',
+  [tokens.servicesSectionType.veni.benefits[4].title]: 'QR flyer',
+  [tokens.servicesSectionType.veni.benefits[4].text]:
+    'Printable in A5 for the counter or the shop window.',
+  [tokens.servicesSectionType.veni.benefits[5].title]: 'No hassle',
+  [tokens.servicesSectionType.veni.benefits[5].text]:
+    'I keep it updated: prices, photos and opening hours.',
+  [tokens.servicesSectionType.veni.plans[0].name]: 'One-off payment',
+  [tokens.servicesSectionType.veni.plans[0].detail]:
+    'Site + flyer + 1 month of changes',
+  [tokens.servicesSectionType.veni.plans[1].name]: 'Monthly',
+  [tokens.servicesSectionType.veni.plans[1].detail]:
+    'Site + .com.ar domain + unlimited changes',
   [tokens.servicesSectionType.caseCta]: 'Visit the site',
   [tokens.servicesSectionType.processEyebrow]: 'How I work',
   [tokens.servicesSectionType.processTitle]: 'Simple, direct, no surprises.',
@@ -555,4 +708,77 @@ export const en = {
   [tokens.servicesSectionType.prototypeCta]: 'I want my prototype',
   [tokens.servicesSectionType.prototypeWhatsappMessage]:
     "Hi Gaston! I'd like the free 14-day prototype for my portfolio or online store.",
+  [tokens.servicesSectionType.stats.projects]: 'projects in production',
+  [tokens.servicesSectionType.stats.sectors]: 'different industries',
+  [tokens.servicesSectionType.stats.prototype]: 'days of free prototype',
+  [tokens.servicesSectionType.stats.languages]: 'languages on a single site',
+  [tokens.servicesSectionType.problemEyebrow]: 'The problem',
+  [tokens.servicesSectionType.problemTitle]:
+    'Your business works. But everything depends on you.',
+  [tokens.servicesSectionType.problems[0].title]: 'Orders written down by hand',
+  [tokens.servicesSectionType.problems[0].description]:
+    'You read the menu out over WhatsApp, copy addresses, and some order always gets lost.',
+  [tokens.servicesSectionType.problems[1].title]:
+    'Spreadsheets only one person understands',
+  [tokens.servicesSectionType.problems[1].description]:
+    'Stock, prices and bookings live in a spreadsheet with a dozen tabs, and if that person is out, nobody knows anything.',
+  [tokens.servicesSectionType.problems[2].title]:
+    "An Instagram that doesn't convert",
+  [tokens.servicesSectionType.problems[2].description]:
+    'People find you, ask the price and leave because nobody answered in time.',
+  [tokens.servicesSectionType.problemClosing]:
+    "That's what I solve: simple software, built around how your business works.",
+  [tokens.servicesSectionType.examplesLabel]: 'Examples',
+  [tokens.servicesSectionType.sectorsEyebrow]: 'By industry',
+  [tokens.servicesSectionType.sectorsTitle]:
+    'Solutions already working for businesses like yours.',
+  [tokens.servicesSectionType.sectorsCta]: 'See cases',
+  [tokens.servicesSectionType.sectors.gastro.title]: 'Food & drink',
+  [tokens.servicesSectionType.sectors.gastro.outcome]:
+    'Orders arrive ready on WhatsApp, no reading the menu out loud.',
+  [tokens.servicesSectionType.sectors.commerce.title]: 'Retail',
+  [tokens.servicesSectionType.sectors.commerce.outcome]:
+    'Customers build their own order and you just confirm it.',
+  [tokens.servicesSectionType.sectors.tourism.title]: 'Tourism & lodging',
+  [tokens.servicesSectionType.sectors.tourism.outcome]:
+    'Every inquiry arrives knowing which cabin, when and at what price.',
+  [tokens.servicesSectionType.sectors.health.title]: 'Healthcare',
+  [tokens.servicesSectionType.sectors.health.outcome]:
+    'Purchasing knows what to restock without asking each team.',
+  [tokens.servicesSectionType.sectors.pro.title]: 'Professionals & education',
+  [tokens.servicesSectionType.sectors.pro.outcome]:
+    'A site that showcases your work and organizes every inquiry, without depending on Instagram.',
+  [tokens.servicesSectionType.filterAll]: 'All',
+  [tokens.servicesSectionType.filterLabel]: 'Filter cases by industry',
+  [tokens.servicesSectionType.faqEyebrow]: 'FAQ',
+  [tokens.servicesSectionType.faqTitle]: 'What people usually ask me.',
+  [tokens.servicesSectionType.faq[0].question]: 'Do I need to know tech?',
+  [tokens.servicesSectionType.faq[0].answer]:
+    'No. I handle the domain, hosting and launch. You tell me how you work and I turn it into software.',
+  [tokens.servicesSectionType.faq[1].question]:
+    'Can I update prices and content myself?',
+  [tokens.servicesSectionType.faq[1].answer]:
+    'Yes. Every project that needs it comes with its own admin panel for products, prices or services, plus a manual so you never depend on me.',
+  [tokens.servicesSectionType.faq[2].question]:
+    'Does it work with WhatsApp and Excel?',
+  [tokens.servicesSectionType.faq[2].answer]:
+    'Yes, and you keep using them. If your customers message you on WhatsApp or your team lives in Excel, I integrate with that: orders arrive on WhatsApp and reports come out in Excel.',
+  [tokens.servicesSectionType.faq[3].question]:
+    'How long does it take and how much does it cost?',
+  [tokens.servicesSectionType.faq[3].answer]:
+    'It depends on the scope. After our first call I send you scope, timeline and cost in writing, before we start. No surprises.',
+  [tokens.servicesSectionType.faq[4].question]:
+    'How does the free prototype work?',
+  [tokens.servicesSectionType.faq[4].answer]:
+    "I build a first version of your site or store and you use it for 14 days. If it works for you, we keep going; if not, you don't pay anything.",
+  [tokens.servicesSectionType.faq[5].question]: 'What happens after launch?',
+  [tokens.servicesSectionType.faq[5].answer]:
+    'I show you how to use it and stay available. What I ship is tested and deploys itself, so changes go out fast without breaking anything.',
+  [tokens.veniPromo.label]: 'New: Veni a Ver',
+  [tokens.veniPromo.eyebrow]: 'New project',
+  [tokens.veniPromo.title]: 'Veni a Ver now has its own site',
+  [tokens.veniPromo.text]:
+    'Websites for neighborhood businesses, built from their Google Maps data and ready to take orders over WhatsApp.',
+  [tokens.veniPromo.cta]: 'Come and see',
+  [tokens.veniPromo.close]: 'Close',
 };
