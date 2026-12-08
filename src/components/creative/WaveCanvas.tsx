@@ -62,29 +62,33 @@ vec4 sampleImg(sampler2D tex, vec2 uv, vec2 img, float shift) {
     texture2D(tex, p).g,
     texture2D(tex, p - o).b
   );
-  return vec4(c * a, a);
+  // Textures are premultiplied, so an empty one stays transparent.
+  return vec4(c, texture2D(tex, p).a) * a;
 }
 
 void main() {
   float p = uProgress;
-  float swell = sin(p * 3.14159265);
 
   float wave =
-    sin(vUv.y * 11.0 + uTime * 2.1) * 0.55 +
-    sin(vUv.y * 27.0 - uTime * 3.4 + vUv.x * 4.0) * 0.3 +
-    sin(vUv.x * 7.0 + uTime * 1.3) * 0.15;
+    sin(vUv.y * 9.0 + uTime * 2.4) * 0.6 +
+    sin(vUv.y * 23.0 - uTime * 3.1) * 0.25 +
+    sin(vUv.y * 4.0 + uTime * 1.1) * 0.15;
 
-  // Position of the front, with a wavy edge.
+  // A narrow front crosses the frame. Only the band around it is displaced,
+  // so each photo stays sharp until the wave reaches it.
   float x = uDir > 0.0 ? vUv.x : 1.0 - vUv.x;
-  float front = p * 1.5 - 0.25 + wave * 0.07 * swell;
-  float m = smoothstep(front - 0.22, front + 0.22, x);
+  float front = p * 1.5 - 0.25 + wave * 0.05;
+  float dist = x - front;
+  float band = exp(-dist * dist * 18.0) * sin(p * 3.14159265);
+  float m = smoothstep(-0.05, 0.05, dist);
 
-  vec2 dFrom = vec2(wave * 0.06 * p * uDir, wave * 0.02 * p);
-  vec2 dTo = vec2(-wave * 0.06 * (1.0 - p) * uDir, -wave * 0.02 * (1.0 - p));
+  vec2 d = vec2(wave * 0.11 * uDir, wave * 0.025) * band;
+  // The incoming photo is pulled towards the front, the outgoing one away.
+  vec2 pull = vec2(band * 0.12 * uDir, 0.0);
 
-  float shift = 0.006 * swell;
-  vec4 a = sampleImg(uFrom, vUv + dFrom, uFromSize, shift);
-  vec4 b = sampleImg(uTo, vUv + dTo, uToSize, shift);
+  float shift = 0.004 * band;
+  vec4 a = sampleImg(uFrom, vUv + d + pull, uFromSize, shift);
+  vec4 b = sampleImg(uTo, vUv + d - pull, uToSize, shift);
 
   gl_FragColor = mix(b, a, m);
 }`;
@@ -195,6 +199,26 @@ const WaveCanvas = ({
       return { tex, w: img.naturalWidth, h: img.naturalHeight };
     };
 
+    const emptyTexture = () => {
+      const tex = gl.createTexture() as WebGLTexture;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        1,
+        1,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        new Uint8Array([0, 0, 0, 0])
+      );
+      return { tex };
+    };
+
     const draw = (progress: number, time: number) => {
       if (!current) return;
       const to = next ?? current;
@@ -232,7 +256,8 @@ const WaveCanvas = ({
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Above 1.5 the fill cost grows faster than the visible sharpness.
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
       const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -250,15 +275,17 @@ const WaveCanvas = ({
         wanted = url;
         const img = new Image();
         img.decoding = 'async';
-        img.onload = () => {
-          if (disposed || wanted !== url) return;
+        img.src = url;
+        // decode() keeps the JPEG decode off the frame that uploads it.
+        const ready = img.decode ? img.decode() : Promise.reject();
+        const begin = () => {
+          if (disposed || wanted !== url || !img.naturalWidth) return;
           const tex = makeTexture(img);
           cancelAnimationFrame(raf);
           if (!current) {
-            current = tex;
-            draw(0, 0);
+            // First photo: ripple in from an empty frame of the same shape.
+            current = { ...emptyTexture(), w: tex.w, h: tex.h };
             setPainted(true);
-            return;
           }
           // A transition was still running: land on its target first.
           if (next) settle();
@@ -268,7 +295,10 @@ const WaveCanvas = ({
           start = performance.now();
           raf = requestAnimationFrame(tick);
         };
-        img.src = url;
+        ready.then(begin, () => {
+          if (img.complete) begin();
+          else img.onload = begin;
+        });
       },
     };
 

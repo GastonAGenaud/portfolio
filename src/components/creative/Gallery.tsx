@@ -35,7 +35,7 @@ const Gallery = () => {
   const { t } = useTranslation();
   const photos = creativePhotos;
   const real = photos.filter((p) => p.src);
-  const featured = useMemo(() => photos.filter((p) => p.featured), [photos]);
+  const featured = useMemo(() => photos.filter((p) => p.stage), [photos]);
   const [active, setActive] = useState<number | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   // Portal target — the lightbox must escape the persona-transition wrapper,
@@ -160,7 +160,7 @@ const Gallery = () => {
           <AnimatePresence>
             {active !== null && real[active] && (
               <motion.div
-                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-sm"
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}

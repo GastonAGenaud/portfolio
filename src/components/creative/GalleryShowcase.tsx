@@ -61,7 +61,7 @@ const GalleryShowcase = ({ photos, paused = false, onOpen }: Props) => {
   useEffect(() => {
     if (!visible || photos.length < 2) return;
     const img = new Image();
-    img.src = photos[(index + 1) % photos.length].full;
+    img.src = photos[(index + 1) % photos.length].stage ?? '';
   }, [visible, index, photos]);
 
   if (photos.length === 0) return null;
@@ -71,12 +71,12 @@ const GalleryShowcase = ({ photos, paused = false, onOpen }: Props) => {
     <div
       ref={stage}
       data-testid="gallery-showcase"
-      className="group/stage relative mb-3 aspect-[4/5] overflow-hidden rounded-sm bg-black sm:mb-4 sm:aspect-[16/9]"
+      className="group/stage relative mb-3 aspect-[3/2] overflow-hidden rounded-sm bg-black sm:mb-4 sm:aspect-[16/9]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <WaveCanvas
-        src={photo.full}
+        src={photo.stage ?? photo.full}
         alt={photo.alt}
         direction={direction}
         className="absolute inset-0"
@@ -91,13 +91,13 @@ const GalleryShowcase = ({ photos, paused = false, onOpen }: Props) => {
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-white sm:p-8">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/70 sm:text-xs">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 sm:text-xs sm:tracking-[0.3em]">
             {t(tokens.creativeSectionType.showcaseLabel)}
           </p>
           <p className="mt-1 flex items-baseline gap-2 font-serif leading-none">
             <span
               key={index}
-              className="animate-[showcase-count_0.9s_ease-out] text-5xl tracking-tight sm:text-7xl"
+              className="animate-[showcase-count_0.9s_ease-out] text-4xl tracking-tight sm:text-7xl"
             >
               {pad(index + 1)}
             </span>
@@ -112,7 +112,7 @@ const GalleryShowcase = ({ photos, paused = false, onOpen }: Props) => {
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous"
-            className="rounded-full border border-white/30 p-2 text-white/80 backdrop-blur-sm transition-colors hover:border-white hover:text-white"
+            className="rounded-full border border-white/30 p-2 text-white/80 transition-colors hover:border-white hover:text-white"
           >
             <Icon icon="tabler:arrow-left" width="18" height="18" />
           </button>
@@ -120,7 +120,7 @@ const GalleryShowcase = ({ photos, paused = false, onOpen }: Props) => {
             type="button"
             onClick={() => go(1)}
             aria-label="Next"
-            className="rounded-full border border-white/30 p-2 text-white/80 backdrop-blur-sm transition-colors hover:border-white hover:text-white"
+            className="rounded-full border border-white/30 p-2 text-white/80 transition-colors hover:border-white hover:text-white"
           >
             <Icon icon="tabler:arrow-right" width="18" height="18" />
           </button>
