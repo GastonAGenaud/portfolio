@@ -2,6 +2,9 @@ export const tokens = {
   common: {
     languageChanged: 'common.languageChanged',
     resumeFileName: 'common.resumeFileName',
+    language: 'common.language',
+    toggleTheme: 'common.toggleTheme',
+    menu: 'common.menu',
   },
   heroSectionType: {
     subtitle: 'heroSectionType.subtitle',

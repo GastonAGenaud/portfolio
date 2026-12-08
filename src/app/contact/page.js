@@ -144,7 +144,7 @@ const Page = () => {
               },
             }}
           >
-            <Typography sx={{ pb: 3 }} variant="h6">
+            <Typography sx={{ pb: 3 }} variant="h6" color="text.primary">
               Fill the form below
             </Typography>
             <ContactForm onSuccessfulSubmit={openModal} />

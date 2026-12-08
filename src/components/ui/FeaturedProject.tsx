@@ -62,9 +62,13 @@ const FeaturedProject = ({
             blurDataURL={blurImageURL}
           />
         )}
+        {/* Same destination as the title link below, so it stays out of the
+            tab order and the accessibility tree. */}
         <Link
           href={`${url}`}
           target="_blank"
+          tabIndex={-1}
+          aria-hidden="true"
           className="absolute inset-0 z-50 block bg-transparent"
         />
       </div>
@@ -122,23 +126,37 @@ const FeaturedProject = ({
         {repo && (
           <div
             className={cn(
-              'flex lg:justify-end items-center gap-3',
+              'flex lg:justify-end items-center gap-5',
               align === 'left' && 'lg:justify-start'
             )}
           >
             <a
               href={repo}
-              className="block duration-200 hover:text-accent"
+              aria-label={`${name} — GitHub`}
+              className="block p-2.5 -m-2.5 duration-200 hover:text-accent"
               target="_blank"
+              rel="noopener noreferrer"
             >
-              <Icon icon="tabler:brand-github" width={22} height={22} />
+              <Icon
+                icon="tabler:brand-github"
+                width={22}
+                height={22}
+                aria-hidden="true"
+              />
             </a>
             <a
               href={url}
-              className="block duration-200 hover:text-accent"
+              aria-label={name}
+              className="block p-2.5 -m-2.5 duration-200 hover:text-accent"
               target="_blank"
+              rel="noopener noreferrer"
             >
-              <Icon icon="ci:external-link" width={24} height={24} />
+              <Icon
+                icon="ci:external-link"
+                width={24}
+                height={24}
+                aria-hidden="true"
+              />
             </a>
           </div>
         )}

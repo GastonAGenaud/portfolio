@@ -112,7 +112,7 @@ const About = () => {
     <Wrapper id="about" {...getSectionAnimation}>
       <h2 className="heading-secondary">{title}</h2>
 
-      <main className="flex flex-col items-center gap-16 lg:flex-row lg:items-start lg:gap-20">
+      <div className="flex flex-col items-center gap-16 lg:flex-row lg:items-start lg:gap-20">
         <div className="space-y-8 lg:w-3/5">
           <div className="space-y-4 leading-relaxed">
             <p>{t(tokens.aboutSectionType.intro)}</p>
@@ -159,7 +159,7 @@ const About = () => {
             ]}
           />
         </div>
-      </main>
+      </div>
     </Wrapper>
   );
 };

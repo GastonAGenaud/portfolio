@@ -25,13 +25,15 @@ const ProjectCard = ({
 
   return domLoaded ? (
     <motion.div {...rest} className="w-full max-w-[350px]">
-      <button
+      {/* A plain block, not a <button>: it holds links, and interactive
+          elements cannot be nested. Keyboard users reach the links inside. */}
+      <div
         onClick={(e) => {
           // Don't run this if the clicked target is an anchor element
           if ((e.target as HTMLElement).closest('a')) return;
           window.open(url);
         }}
-        className="block w-full overflow-hidden transition-all duration-200 rounded-md shadow-xl group bg-bg-secondary dark:shadow-2xl"
+        className="block w-full overflow-hidden transition-all duration-200 rounded-md shadow-xl cursor-pointer group bg-bg-secondary dark:shadow-2xl"
       >
         <div className="overflow-hidden h-[200px]">
           <Image
@@ -41,7 +43,7 @@ const ProjectCard = ({
             height={450}
             placeholder="blur"
             blurDataURL={blurImageURL}
-            className="object-cover w-full h-full transition-all duration-300 group-hover:scale-110 group-focus:scale-110"
+            className="object-cover w-full h-full transition-all duration-300 group-hover:scale-110 group-focus-within:scale-110"
           />
         </div>
         <div className="p-4 py-3 space-y-1">
@@ -51,27 +53,41 @@ const ProjectCard = ({
               {repo && (
                 <a
                   href={repo}
+                  aria-label={`${name} — GitHub`}
                   className="block duration-200 hover:text-accent"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <Icon icon="tabler:brand-github" width={20} height={20} />
+                  <Icon
+                    icon="tabler:brand-github"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                  />
                 </a>
               )}
               <a
                 href={url}
+                aria-label={name}
                 className="block duration-200 hover:text-accent"
                 target="_blank"
+                rel="noopener noreferrer"
               >
-                <Icon icon="ci:external-link" width={22} height={22} />
+                <Icon
+                  icon="ci:external-link"
+                  width={22}
+                  height={22}
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>
-          <h4 className="flex justify-between font-medium capitalize duration-200 group-hover:text-accent">
+          <h3 className="flex justify-between font-medium capitalize duration-200 group-hover:text-accent">
             <span>{name}</span>
             {year && <span className="mr-1">{year}</span>}
-          </h4>
+          </h3>
         </div>
-      </button>
+      </div>
     </motion.div>
   ) : (
     <></>

@@ -91,7 +91,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="scroll-smooth"
+      className="scroll-smooth motion-reduce:scroll-auto"
       data-persona={initialPersona}
       suppressHydrationWarning
     >

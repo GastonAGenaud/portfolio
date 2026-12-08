@@ -6,6 +6,8 @@ export type NavLinkType = {
 export type SocialLinkType = {
   icon: string;
   url: string;
+  /** Accessible name: the link shows only an icon. */
+  name: string;
 };
 
 export type CTAType = {
