@@ -323,6 +323,7 @@ export const es = {
   [tokens.creativeSectionType.gallerySubtitle]:
     'Una selección de mi trabajo fotográfico.',
   [tokens.creativeSectionType.albumCta]: 'Ver álbum completo',
+  [tokens.creativeSectionType.showcaseLabel]: 'Selección',
   [tokens.creativeSectionType.scrollHint]: 'Desliza para ver',
   [tokens.creativeSectionType.hero.hi]: 'Hola, soy ',
   [tokens.creativeSectionType.hero.name]: 'Gastón',

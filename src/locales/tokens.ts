@@ -298,6 +298,7 @@ export const tokens = {
     galleryTitle: 'creativeSectionType.galleryTitle',
     gallerySubtitle: 'creativeSectionType.gallerySubtitle',
     albumCta: 'creativeSectionType.albumCta',
+    showcaseLabel: 'creativeSectionType.showcaseLabel',
     scrollHint: 'creativeSectionType.scrollHint',
     hero: {
       hi: 'creativeSectionType.hero.hi',
