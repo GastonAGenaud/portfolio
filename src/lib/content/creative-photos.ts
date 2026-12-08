@@ -17,8 +17,11 @@ export type CreativePhoto = {
   gridVideo?: string;
   /** Video with sound shown in the lightbox instead of `full`. */
   fullVideo?: string;
-  /** Also shown in the large stage above the grid. Landscape frames crop best there. */
-  featured?: boolean;
+  /**
+   * 1280px WebP for the large stage above the grid; photos that have one are
+   * featured there. Landscape frames crop best.
+   */
+  stage?: string;
 };
 
 /** Full photography portfolio — opened from the gallery CTA. */
@@ -46,7 +49,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'c01',
-    featured: true,
+    stage: '/gallery/stage/cup-01.webp',
     src: '/gallery/grid/cup-01.jpg',
     full: '/gallery/full/cup-01.jpg',
     w: 2048,
@@ -65,7 +68,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'c03',
-    featured: true,
+    stage: '/gallery/stage/cup-03.webp',
     src: '/gallery/grid/cup-03.jpg',
     full: '/gallery/full/cup-03.jpg',
     w: 2048,
@@ -84,7 +87,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'c05',
-    featured: true,
+    stage: '/gallery/stage/cup-05.webp',
     src: '/gallery/grid/cup-05.jpg',
     full: '/gallery/full/cup-05.jpg',
     w: 2048,
@@ -211,7 +214,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p02',
-    featured: true,
+    stage: '/gallery/stage/02.webp',
     src: '/gallery/grid/02.jpg',
     full: '/gallery/full/02.jpg',
     w: 6016,
@@ -221,7 +224,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p03',
-    featured: true,
+    stage: '/gallery/stage/03.webp',
     src: '/gallery/grid/03.jpg',
     full: '/gallery/full/03.jpg',
     w: 6016,
@@ -240,7 +243,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p05',
-    featured: true,
+    stage: '/gallery/stage/05.webp',
     src: '/gallery/grid/05.jpg',
     full: '/gallery/full/05.jpg',
     w: 6016,
@@ -277,7 +280,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p09',
-    featured: true,
+    stage: '/gallery/stage/09.webp',
     src: '/gallery/grid/09.jpg',
     full: '/gallery/full/09.jpg',
     w: 6016,
