@@ -90,13 +90,14 @@ test.describe('persona switch', () => {
     await expect(
       page.locator('#case-fergus').getByRole('link').first()
     ).toHaveAttribute('href', 'https://fergus-pancheria.vercel.app');
-    await expect(offer.getByRole('link', { name: 'Fergus' })).toHaveAttribute(
-      'href',
-      'https://fergus.veniaver.com'
-    );
+    // The full list of sites is collapsed until asked for.
+    await offer.getByText(/^Live sites \(\d+\)/).click();
+    await expect(
+      offer.getByRole('link', { name: 'Fergus', exact: true })
+    ).toHaveAttribute('href', 'https://fergus.veniaver.com');
     // Sites without a case card open the live site.
     await expect(
-      offer.getByRole('link', { name: 'Toro Café' })
+      offer.getByRole('link', { name: 'Toro Café', exact: true })
     ).toHaveAttribute('href', 'https://toro-cafe.veniaver.com');
     // Rates only go in the proposal PDF.
     await expect(offer).not.toContainText('$');
