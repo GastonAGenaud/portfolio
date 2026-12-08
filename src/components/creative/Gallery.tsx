@@ -214,7 +214,8 @@ const Gallery = () => {
                   </motion.div>
                 )}
                 {/* Wide side zones change the photo; a video keeps its
-                    controls free, so its zones stay narrow. */}
+                    controls free, so its zones stay narrow and stop short of
+                    the corners where the native controls sit. */}
                 {(
                   [
                     [-1, 'Previous', 'left-0 justify-start', 'chevron-left'],
@@ -223,8 +224,10 @@ const Gallery = () => {
                 ).map(([dir, label, side, icon]) => (
                   <button
                     key={label}
-                    className={`absolute inset-y-0 flex items-center px-2 text-white/60 transition-colors hover:text-white sm:px-5 ${side} ${
-                      real[active].fullVideo ? 'w-14' : 'w-[30%]'
+                    className={`absolute flex items-center px-2 text-white/60 transition-colors hover:text-white sm:px-5 ${side} ${
+                      real[active].fullVideo
+                        ? 'inset-y-[30%] w-14'
+                        : 'inset-y-0 w-[30%]'
                     }`}
                     onClick={(e) => {
                       e.stopPropagation();
