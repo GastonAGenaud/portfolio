@@ -6,6 +6,7 @@ import {
 } from '@/lib/content/creative-photos';
 
 import GalleryShowcase from '@/components/creative/GalleryShowcase';
+import { useSwipe } from '@/components/creative/use-swipe';
 import WaveCanvas from '@/components/creative/WaveCanvas';
 
 import { tokens } from '@/locales/tokens';
@@ -55,6 +56,17 @@ const Gallery = () => {
     },
     [real.length]
   );
+
+  const swipe = useSwipe(go);
+
+  // Fetch the neighbours so the next step starts at once.
+  useEffect(() => {
+    if (active === null || real.length < 2) return;
+    for (const dir of [1, -1]) {
+      const photo = real[(active + dir + real.length) % real.length];
+      if (!photo.fullVideo) new Image().src = photo.full;
+    }
+  }, [active, real]);
 
   useEffect(() => {
     if (active === null) return;
@@ -165,24 +177,8 @@ const Gallery = () => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={close}
+                {...swipe}
               >
-                <button
-                  className="absolute right-5 top-5 text-white/70 transition-colors hover:text-white"
-                  onClick={close}
-                  aria-label="Close"
-                >
-                  <Icon icon="tabler:x" width="28" height="28" />
-                </button>
-                <button
-                  className="absolute left-3 text-white/60 transition-colors hover:text-white sm:left-6"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    go(-1);
-                  }}
-                  aria-label="Previous"
-                >
-                  <Icon icon="tabler:chevron-left" width="36" height="36" />
-                </button>
                 {real[active].fullVideo ? (
                   <motion.video
                     key={real[active].id}
@@ -212,20 +208,39 @@ const Gallery = () => {
                       alt={real[active].alt}
                       fit="contain"
                       direction={direction}
-                      duration={1100}
+                      duration={600}
                       className="relative h-full w-full"
                     />
                   </motion.div>
                 )}
+                {/* Wide side zones change the photo; a video keeps its
+                    controls free, so its zones stay narrow. */}
+                {(
+                  [
+                    [-1, 'Previous', 'left-0 justify-start', 'chevron-left'],
+                    [1, 'Next', 'right-0 justify-end', 'chevron-right'],
+                  ] as const
+                ).map(([dir, label, side, icon]) => (
+                  <button
+                    key={label}
+                    className={`absolute inset-y-0 flex items-center px-2 text-white/60 transition-colors hover:text-white sm:px-5 ${side} ${
+                      real[active].fullVideo ? 'w-14' : 'w-[30%]'
+                    }`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      go(dir);
+                    }}
+                    aria-label={label}
+                  >
+                    <Icon icon={`tabler:${icon}`} width="36" height="36" />
+                  </button>
+                ))}
                 <button
-                  className="absolute right-3 text-white/60 transition-colors hover:text-white sm:right-6"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    go(1);
-                  }}
-                  aria-label="Next"
+                  className="absolute right-1 top-1 p-4 text-white/70 transition-colors hover:text-white sm:right-2 sm:top-2"
+                  onClick={close}
+                  aria-label="Close"
                 >
-                  <Icon icon="tabler:chevron-right" width="36" height="36" />
+                  <Icon icon="tabler:x" width="28" height="28" />
                 </button>
               </motion.div>
             )}

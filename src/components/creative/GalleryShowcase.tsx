@@ -1,6 +1,7 @@
 'use client';
 import { type CreativePhoto } from '@/lib/content/creative-photos';
 
+import { useSwipe } from '@/components/creative/use-swipe';
 import WaveCanvas from '@/components/creative/WaveCanvas';
 
 import { tokens } from '@/locales/tokens';
@@ -48,6 +49,8 @@ const GalleryShowcase = ({ photos, paused = false, onOpen }: Props) => {
     return () => observer.disconnect();
   }, []);
 
+  const swipe = useSwipe(go);
+
   const playing = visible && !hovered && !paused && photos.length > 1;
 
   useEffect(() => {
@@ -74,18 +77,21 @@ const GalleryShowcase = ({ photos, paused = false, onOpen }: Props) => {
       className="group/stage relative mb-3 aspect-[3/2] overflow-hidden rounded-sm bg-black sm:mb-4 sm:aspect-[16/9]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      {...swipe}
     >
       <WaveCanvas
         src={photo.stage ?? photo.full}
         alt={photo.alt}
         direction={direction}
+        duration={800}
         className="absolute inset-0"
       />
+      {/* The middle opens the photo; each side quarter changes it. */}
       <button
         type="button"
         onClick={() => onOpen(photo)}
         aria-label={photo.alt}
-        className="absolute inset-0 cursor-zoom-in"
+        className="absolute inset-y-0 left-1/4 right-1/4 cursor-zoom-in"
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 to-transparent" />
 
@@ -106,26 +112,26 @@ const GalleryShowcase = ({ photos, paused = false, onOpen }: Props) => {
             </span>
           </p>
         </div>
-
-        <div className="pointer-events-auto flex items-center gap-1 sm:gap-2">
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            aria-label="Previous"
-            className="rounded-full border border-white/30 p-2 text-white/80 transition-colors hover:border-white hover:text-white"
-          >
-            <Icon icon="tabler:arrow-left" width="18" height="18" />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            aria-label="Next"
-            className="rounded-full border border-white/30 p-2 text-white/80 transition-colors hover:border-white hover:text-white"
-          >
-            <Icon icon="tabler:arrow-right" width="18" height="18" />
-          </button>
-        </div>
       </div>
+
+      {(
+        [
+          [-1, 'Previous', 'left-0 justify-start', 'tabler:arrow-left'],
+          [1, 'Next', 'right-0 justify-end', 'tabler:arrow-right'],
+        ] as const
+      ).map(([dir, label, side, icon]) => (
+        <button
+          key={label}
+          type="button"
+          onClick={() => go(dir)}
+          aria-label={label}
+          className={`group/zone absolute inset-y-0 flex w-1/4 items-center px-3 text-white sm:px-5 ${side}`}
+        >
+          <span className="rounded-full border border-white/30 bg-black/20 p-2 text-white/70 transition-colors group-hover/zone:border-white group-hover/zone:bg-black/40 group-hover/zone:text-white sm:p-3">
+            <Icon icon={icon} width="20" height="20" />
+          </span>
+        </button>
+      ))}
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/20">
         <div
