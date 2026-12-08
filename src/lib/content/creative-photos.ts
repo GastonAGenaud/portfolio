@@ -17,6 +17,8 @@ export type CreativePhoto = {
   gridVideo?: string;
   /** Video with sound shown in the lightbox instead of `full`. */
   fullVideo?: string;
+  /** Also shown in the large stage above the grid. */
+  featured?: boolean;
 };
 
 /** Full photography portfolio — opened from the gallery CTA. */
@@ -43,6 +45,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p02',
+    featured: true,
     src: '/gallery/grid/02.jpg',
     full: '/gallery/full/02.jpg',
     w: 6016,
@@ -70,6 +73,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p05',
+    featured: true,
     src: '/gallery/grid/05.jpg',
     full: '/gallery/full/05.jpg',
     w: 6016,
@@ -106,6 +110,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p09',
+    featured: true,
     src: '/gallery/grid/09.jpg',
     full: '/gallery/full/09.jpg',
     w: 6016,
@@ -151,6 +156,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p14',
+    featured: true,
     src: '/gallery/grid/14.jpg',
     full: '/gallery/full/14.jpg',
     w: 6016,
