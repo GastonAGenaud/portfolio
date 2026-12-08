@@ -17,6 +17,7 @@ interface LinkProps extends DefaultProps {
 }
 
 interface ButtonProps extends DefaultProps {
+  id?: string;
   onClick?: (event: React.MouseEvent) => void;
 }
 
@@ -75,9 +76,9 @@ const Button = (props: Props & MotionProps) => {
   }
 
   if (type == 'button') {
-    // Forward aria-* / data-* so callers can label and target the button.
+    // Forward id / aria-* / data-* so callers can label and target the button.
     const passthrough = Object.fromEntries(
-      Object.entries(props).filter(([key]) => /^(aria|data)-/.test(key))
+      Object.entries(props).filter(([key]) => /^(id$|aria-|data-)/.test(key))
     );
 
     return (

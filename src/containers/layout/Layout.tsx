@@ -3,6 +3,11 @@ import { usePersona } from '@/lib/hooks/use-persona';
 
 import { Email, Footer, Navbar, Social } from '@/containers';
 
+// Every page that uses the layout needs the translations (the navbar reads
+// them); without this the 404 page showed raw keys such as "header.about".
+import '@/locales/i18n';
+import { MotionConfig } from 'framer-motion';
+
 type Props = {
   children: React.ReactNode;
   className?: string;
@@ -12,7 +17,9 @@ const Layout = ({ children, className = '' }: Props) => {
   const { isCreative } = usePersona();
 
   return (
-    <>
+    // reducedMotion="user": visitors who ask their system for less motion get
+    // the fades without the slides and scales.
+    <MotionConfig reducedMotion="user">
       <Navbar />
       <main
         className={
@@ -26,7 +33,7 @@ const Layout = ({ children, className = '' }: Props) => {
       {!isCreative && <Footer />}
       <Social />
       <Email />
-    </>
+    </MotionConfig>
   );
 };
 

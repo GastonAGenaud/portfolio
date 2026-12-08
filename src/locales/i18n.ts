@@ -14,3 +14,11 @@ i18n.use(initReactI18next).init({
     escapeValue: false,
   },
 });
+
+// Keep <html lang> in step with the language picked in the navbar, so screen
+// readers and the browser's translator know which language the page is in.
+i18n.on('languageChanged', (language) => {
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = language;
+  }
+});

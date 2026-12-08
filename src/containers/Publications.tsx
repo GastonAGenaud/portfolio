@@ -163,7 +163,7 @@ const Publications = () => {
             type="button"
             onClick={() => setShowAll((value) => !value)}
             aria-expanded={showAll}
-            className="px-5 py-2 font-mono text-sm duration-200 border rounded-md border-accent text-accent hover:bg-accent-light focus:bg-accent-light focus:outline-none"
+            className="min-h-[44px] px-5 py-2 font-mono text-sm duration-200 border rounded-md border-accent text-accent hover:bg-accent-light focus:bg-accent-light"
           >
             {showAll
               ? t(tokens.publicationsSectionType.showLess)

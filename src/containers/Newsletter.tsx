@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 const t$ = tokens.newsletterSectionType;
 
 const chipClass = (active: boolean) =>
-  `px-3 py-1 font-mono text-xs rounded-full border transition-colors duration-200 ${
+  `min-h-[44px] px-4 py-1 font-mono text-xs rounded-full border transition-colors duration-200 ${
     active
       ? 'border-accent bg-accent-light text-accent'
       : 'border-dark-3/30 hover:border-accent hover:text-accent'
@@ -52,6 +52,7 @@ const Newsletter = () => {
       <div className="flex flex-wrap gap-2 mb-8 sm:mb-10">
         <button
           type="button"
+          aria-pressed={category === 'all'}
           className={chipClass(category === 'all')}
           onClick={() => setCategory('all')}
         >
@@ -61,6 +62,7 @@ const Newsletter = () => {
           <button
             key={c}
             type="button"
+            aria-pressed={category === c}
             className={chipClass(category === c)}
             onClick={() => setCategory(c)}
           >

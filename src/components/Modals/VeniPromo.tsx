@@ -73,7 +73,7 @@ const VeniPromo = () => {
             type="button"
             onClick={close}
             aria-label={t(t$.close)}
-            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-dark-3 bg-bg-secondary text-lg leading-none text-dark-1 transition-colors hover:border-accent"
+            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-dark-3 bg-bg-secondary text-lg leading-none text-dark-1 transition-colors before:absolute before:-inset-1.5 before:content-[''] hover:border-accent"
           >
             ×
           </button>
