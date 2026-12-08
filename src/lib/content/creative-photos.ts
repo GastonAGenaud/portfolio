@@ -17,7 +17,7 @@ export type CreativePhoto = {
   gridVideo?: string;
   /** Video with sound shown in the lightbox instead of `full`. */
   fullVideo?: string;
-  /** Also shown in the large stage above the grid. */
+  /** Also shown in the large stage above the grid. Landscape frames crop best there. */
   featured?: boolean;
 };
 
@@ -27,7 +27,8 @@ export const lightroomAlbumUrl =
   'https://lightroom.adobe.com/shares/45147027c45043718f1a32ba10bdef66';
 
 /**
- * Imported from the Lightroom album. Grid images live in
+ * Imported from the Lightroom album; the `cup-*` set comes from a Drive
+ * folder (BA Cup, classic physique). Grid images live in
  * `public/gallery/grid` (640px) and full-size in `public/gallery/full` (2048px).
  * To refresh: re-export from Lightroom and replace the files, keeping names.
  */
@@ -44,6 +45,171 @@ export const creativePhotos: CreativePhoto[] = [
     alt: 'Video by Gaston Genaud',
   },
   {
+    id: 'c01',
+    featured: true,
+    src: '/gallery/grid/cup-01.jpg',
+    full: '/gallery/full/cup-01.jpg',
+    w: 2048,
+    h: 1367,
+    span: 'wide',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c02',
+    src: '/gallery/grid/cup-02.jpg',
+    full: '/gallery/full/cup-02.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c03',
+    featured: true,
+    src: '/gallery/grid/cup-03.jpg',
+    full: '/gallery/full/cup-03.jpg',
+    w: 2048,
+    h: 1367,
+    span: 'wide',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c04',
+    src: '/gallery/grid/cup-04.jpg',
+    full: '/gallery/full/cup-04.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c05',
+    featured: true,
+    src: '/gallery/grid/cup-05.jpg',
+    full: '/gallery/full/cup-05.jpg',
+    w: 2048,
+    h: 1367,
+    span: 'wide',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c06',
+    src: '/gallery/grid/cup-06.jpg',
+    full: '/gallery/full/cup-06.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c07',
+    src: '/gallery/grid/cup-07.jpg',
+    full: '/gallery/full/cup-07.jpg',
+    w: 1367,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c08',
+    src: '/gallery/grid/cup-08.jpg',
+    full: '/gallery/full/cup-08.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c09',
+    src: '/gallery/grid/cup-09.jpg',
+    full: '/gallery/full/cup-09.jpg',
+    w: 1367,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c10',
+    src: '/gallery/grid/cup-10.jpg',
+    full: '/gallery/full/cup-10.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c11',
+    src: '/gallery/grid/cup-11.jpg',
+    full: '/gallery/full/cup-11.jpg',
+    w: 1367,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c12',
+    src: '/gallery/grid/cup-12.jpg',
+    full: '/gallery/full/cup-12.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c13',
+    src: '/gallery/grid/cup-13.jpg',
+    full: '/gallery/full/cup-13.jpg',
+    w: 1367,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c14',
+    src: '/gallery/grid/cup-14.jpg',
+    full: '/gallery/full/cup-14.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c15',
+    src: '/gallery/grid/cup-15.jpg',
+    full: '/gallery/full/cup-15.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c16',
+    src: '/gallery/grid/cup-16.jpg',
+    full: '/gallery/full/cup-16.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c17',
+    src: '/gallery/grid/cup-17.jpg',
+    full: '/gallery/full/cup-17.jpg',
+    w: 1367,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
+    id: 'c18',
+    src: '/gallery/grid/cup-18.jpg',
+    full: '/gallery/full/cup-18.jpg',
+    w: 1536,
+    h: 2048,
+    span: 'tall',
+    alt: 'Photograph by Gaston Genaud',
+  },
+  {
     id: 'p02',
     featured: true,
     src: '/gallery/grid/02.jpg',
@@ -55,6 +221,7 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p03',
+    featured: true,
     src: '/gallery/grid/03.jpg',
     full: '/gallery/full/03.jpg',
     w: 6016,
@@ -156,7 +323,6 @@ export const creativePhotos: CreativePhoto[] = [
   },
   {
     id: 'p14',
-    featured: true,
     src: '/gallery/grid/14.jpg',
     full: '/gallery/full/14.jpg',
     w: 6016,
