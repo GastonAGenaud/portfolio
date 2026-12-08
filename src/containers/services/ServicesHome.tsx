@@ -333,7 +333,7 @@ const VisitLink = ({ url }: { url: string }) => {
       href={url}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+      className="-my-3 inline-flex items-center gap-2 py-3 text-sm font-semibold text-accent hover:underline"
     >
       {t(t$.caseCta)}
       <Icon icon="ph:arrow-up-right-bold" />
@@ -346,7 +346,7 @@ const FeaturedCase = ({ c, flip }: { c: Case; flip: boolean }) => {
   return (
     <div
       id={`case-${c.slug}`}
-      className="grid scroll-mt-24 items-center gap-10 lg:grid-cols-[1.35fr_1fr]"
+      className="grid scroll-mt-24 grid-cols-1 items-center gap-10 lg:grid-cols-[1.35fr_1fr]"
     >
       <motion.div {...fadeUp} className={flip ? 'lg:order-2' : ''}>
         <BrowserFrame c={c} sizes="(min-width: 1024px) 580px, 100vw" />
@@ -632,7 +632,7 @@ const ServicesHome = () => {
               type="button"
               aria-pressed={sector === key}
               onClick={() => setSector(key)}
-              className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+              className={`min-h-[44px] rounded-full border px-4 py-2 text-sm transition-colors ${
                 sector === key
                   ? 'border-accent bg-accent text-bg'
                   : 'border-dark-3 text-dark-2 hover:border-accent hover:text-accent'

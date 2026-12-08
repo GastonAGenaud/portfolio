@@ -122,7 +122,10 @@ export const renderBlock = (block: Block, i: number) => {
               <summary className="font-mono text-xs cursor-pointer text-accent">
                 {block.textVersion.label}
               </summary>
-              <pre className="p-4 mt-2 overflow-x-auto font-mono text-xs leading-relaxed border rounded-md bg-bg-secondary border-dark-3/30 text-dark-2">
+              <pre
+                tabIndex={0}
+                className="p-4 mt-2 overflow-x-auto font-mono text-xs leading-relaxed border rounded-md bg-bg-secondary border-dark-3/30 text-dark-2"
+              >
                 <code>{block.textVersion.text}</code>
               </pre>
             </details>
@@ -133,7 +136,11 @@ export const renderBlock = (block: Block, i: number) => {
     case 'code':
       return (
         <figure key={i} className="my-6">
-          <pre className="p-4 overflow-x-auto font-mono text-xs leading-relaxed border rounded-md sm:text-sm bg-bg-secondary border-dark-3/30 text-dark-2">
+          {/* Focusable so keyboard users can scroll long lines sideways. */}
+          <pre
+            tabIndex={0}
+            className="p-4 overflow-x-auto font-mono text-xs leading-relaxed border rounded-md sm:text-sm bg-bg-secondary border-dark-3/30 text-dark-2"
+          >
             <code>{block.code}</code>
           </pre>
           {block.caption && (

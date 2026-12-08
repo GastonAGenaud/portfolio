@@ -3,6 +3,9 @@ import { tokens } from '../tokens';
 export const en = {
   [tokens.common.languageChanged]: 'Language changed',
   [tokens.common.resumeFileName]: 'resume_en.pdf',
+  [tokens.common.language]: 'Language',
+  [tokens.common.toggleTheme]: 'Toggle dark mode',
+  [tokens.common.menu]: 'Menu',
 
   // Header
   [tokens.header.about]: 'about',

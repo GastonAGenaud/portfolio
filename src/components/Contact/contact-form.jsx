@@ -79,6 +79,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
         <Grid xs={12} sm={6}>
           <FormControl fullWidth>
             <FormLabel
+              htmlFor="contact-name"
               sx={{
                 color: 'text.primary',
                 mb: 1,
@@ -87,6 +88,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
               Full Name *
             </FormLabel>
             <OutlinedInput
+              id="contact-name"
               name="name"
               required
               onChange={updateValue}
@@ -97,6 +99,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
         <Grid xs={12} sm={6}>
           <FormControl fullWidth>
             <FormLabel
+              htmlFor="contact-company"
               sx={{
                 color: 'text.primary',
                 mb: 1,
@@ -105,6 +108,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
               Company Name*
             </FormLabel>
             <OutlinedInput
+              id="contact-company"
               name="company"
               required
               onChange={updateValue}
@@ -115,6 +119,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
         <Grid xs={12} sm={12}>
           <FormControl fullWidth>
             <FormLabel
+              htmlFor="contact-email"
               sx={{
                 color: 'text.primary',
                 mb: 1,
@@ -123,6 +128,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
               Work Email *
             </FormLabel>
             <OutlinedInput
+              id="contact-email"
               name="email"
               type="email"
               required
@@ -134,6 +140,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
         <Grid xs={12}>
           <FormControl fullWidth>
             <FormLabel
+              id="contact-subject-label"
               sx={{
                 color: 'text.primary',
                 mb: 1,
@@ -142,6 +149,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
               Subject
             </FormLabel>
             <Select
+              labelId="contact-subject-label"
               fullWidth
               required
               value={subject}
@@ -156,6 +164,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
         <Grid xs={12}>
           <FormControl fullWidth>
             <FormLabel
+              htmlFor="contact-message"
               sx={{
                 color: 'text.primary',
                 mb: 1,
@@ -164,6 +173,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
               Message
             </FormLabel>
             <OutlinedInput
+              id="contact-message"
               fullWidth
               name="message"
               required
@@ -188,6 +198,7 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
           variant="contained"
           className="text-white hover:text-white bg-gradient-to-r from-orange-400 to-red-600  hover:from-red-400 hover:to-red-600"
           type="submit"
+          disabled={loading}
         >
           {loading ? 'Sending..' : `Let's Talk`}
         </Button>
@@ -196,9 +207,12 @@ export const ContactForm = ({ onSuccessfulSubmit }) => {
         I appreciate your interest and am looking forward to hearing from you
         soon!
       </Typography>
+      {/* role="status": the result of sending is announced to screen readers.
+          The explicit colour keeps it readable on the white panel. */}
       <p
-        className={`text-md lg:text-base mt-6 ${
-          !outputMessage ? 'animate-pulse' : ''
+        role="status"
+        className={`text-md lg:text-base mt-6 text-slate-600 ${
+          !outputMessage ? 'animate-pulse motion-reduce:animate-none' : ''
         }`}
       >
         {outputMessage || 'Awaiting Submission...'}

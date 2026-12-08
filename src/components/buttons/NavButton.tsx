@@ -3,16 +3,21 @@ type Props = {
   onClick: (event: React.MouseEvent) => void;
   className?: string;
   navbarCollapsed: boolean;
+  label: string;
 };
 
-const NavButton = ({ onClick, className, navbarCollapsed }: Props) => {
+const NavButton = ({ onClick, className, navbarCollapsed, label }: Props) => {
   const classes = `bg-accent h-0.5 duration-200 ${
     navbarCollapsed ? 'absolute' : ''
   }`;
 
   return (
     <button
-      className={`${className} w-7 h-7 group transition focus:outline-none`}
+      type="button"
+      aria-label={label}
+      aria-expanded={navbarCollapsed}
+      // The ::before widens the tap area to 44px tall without moving the icon.
+      className={`${className} relative w-7 h-7 group transition before:absolute before:-inset-x-1 before:-inset-y-2 before:content-['']`}
       onClick={onClick}
     >
       <div

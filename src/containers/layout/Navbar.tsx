@@ -13,6 +13,7 @@ import {
   PersonaSwitch,
 } from '@/components';
 
+import { tokens } from '@/locales/tokens';
 import { fadeIn, slideIn } from '@/styles/animations';
 
 import { Icon } from '@iconify/react';
@@ -138,7 +139,9 @@ const Navbar = () => {
     return cleanup;
   }, [navbarCollapsed]);
 
-  const showDevNav = isEngineer && (navbarCollapsed || windowWidth > lg);
+  // >= to match Tailwind's `lg:` (min-width: 1024px): at exactly 1024px the
+  // hamburger is already hidden, so the links must show.
+  const showDevNav = isEngineer && (navbarCollapsed || windowWidth >= lg);
 
   return (
     <motion.header
@@ -173,7 +176,7 @@ const Navbar = () => {
                 </NavItem>
               ))}
 
-              <div className="flex items-center justify-between gap-5 lg:gap-3 xl:gap-4">
+              <li className="flex items-center justify-between gap-5 lg:gap-3 xl:gap-4">
                 {cta && (
                   <Button
                     type="link"
@@ -198,7 +201,7 @@ const Navbar = () => {
                   initial="hidden"
                   animate="show"
                 />
-              </div>
+              </li>
             </ul>
           </nav>
         )}
@@ -209,7 +212,9 @@ const Navbar = () => {
         {/* Language menu — available in every persona */}
         <div className="shrink-0">
           <Button
+            id="language-button"
             data-testid="language-button"
+            aria-label={t(tokens.common.language)}
             aria-controls={open ? 'language-menu' : undefined}
             aria-haspopup="true"
             aria-expanded={open ? 'true' : undefined}
@@ -221,9 +226,11 @@ const Navbar = () => {
               width="18"
               height="18"
               className="2xl:hidden"
-              aria-label={t('Language')}
+              aria-hidden="true"
             />
-            <span className="hidden 2xl:inline">{t('Language')}</span>
+            <span className="hidden 2xl:inline">
+              {t(tokens.common.language)}
+            </span>
           </Button>
           <Menu
             id="language-menu"
@@ -234,10 +241,16 @@ const Navbar = () => {
               'aria-labelledby': 'language-button',
             }}
           >
-            <MenuItem onClick={() => handleChangeLanguage('en')}>
+            <MenuItem
+              selected={i18n.language === 'en'}
+              onClick={() => handleChangeLanguage('en')}
+            >
               English
             </MenuItem>
-            <MenuItem onClick={() => handleChangeLanguage('es')}>
+            <MenuItem
+              selected={i18n.language === 'es'}
+              onClick={() => handleChangeLanguage('es')}
+            >
               Spanish
             </MenuItem>
           </Menu>
@@ -250,6 +263,7 @@ const Navbar = () => {
               setNavbarCollapsed((prev) => !prev);
             }}
             navbarCollapsed={navbarCollapsed}
+            label={t(tokens.common.menu)}
             className="shrink-0 lg:hidden"
           />
         )}

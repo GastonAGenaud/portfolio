@@ -16,7 +16,9 @@
     /* Light Theme */
     --color-bg: theme(colors.slate.50);
     --color-bg-secondary: theme(colors.white);
-    --color-accent: theme(colors.sky.500);
+    /* sky-700, not sky-500: accent text needs 4.5:1 on the light background
+       (sky-500 gave 2.6:1). The dark theme keeps sky-400. */
+    --color-accent: theme(colors.sky.700);
     --color-accent-light: theme(colors.sky.500/0.1);
     --color-accent-torch: theme(colors.blue.700/0.15);
     --color-text: theme(colors.slate.600);
@@ -189,4 +191,12 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Keyboard focus ring. Many components reset the outline with
+   `focus:outline-none`, which also removed it for keyboard users; this brings
+   it back for them only (mouse and touch never match :focus-visible here). */
+:is(a, button, summary, pre, [role='tab'], [role='button']):focus-visible {
+  outline: 3px dashed var(--color-accent) !important;
+  outline-offset: 4px !important;
 }
