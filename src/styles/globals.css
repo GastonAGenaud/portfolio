@@ -169,3 +169,24 @@
     animation-range: entry 0% entry 90%;
   }
 }
+
+/* Gallery showcase (creative persona) */
+@keyframes showcase-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes showcase-count {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

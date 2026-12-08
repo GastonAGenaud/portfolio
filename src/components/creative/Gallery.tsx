@@ -5,11 +5,14 @@ import {
   type PhotoSpan,
 } from '@/lib/content/creative-photos';
 
+import GalleryShowcase from '@/components/creative/GalleryShowcase';
+import WaveCanvas from '@/components/creative/WaveCanvas';
+
 import { tokens } from '@/locales/tokens';
 
 import { Icon } from '@iconify/react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -32,7 +35,9 @@ const Gallery = () => {
   const { t } = useTranslation();
   const photos = creativePhotos;
   const real = photos.filter((p) => p.src);
+  const featured = useMemo(() => photos.filter((p) => p.featured), [photos]);
   const [active, setActive] = useState<number | null>(null);
+  const [direction, setDirection] = useState<1 | -1>(1);
   // Portal target — the lightbox must escape the persona-transition wrapper,
   // whose blur filter would otherwise become the containing block for `fixed`.
   const [mounted, setMounted] = useState(false);
@@ -40,12 +45,14 @@ const Gallery = () => {
 
   const close = useCallback(() => setActive(null), []);
   const go = useCallback(
-    (dir: number) =>
+    (dir: 1 | -1) => {
+      setDirection(dir);
       setActive((cur) =>
         cur === null || real.length === 0
           ? cur
           : (cur + dir + real.length) % real.length
-      ),
+      );
+    },
     [real.length]
   );
 
@@ -87,6 +94,12 @@ const Gallery = () => {
           />
         </a>
       </div>
+
+      <GalleryShowcase
+        photos={featured}
+        paused={active !== null}
+        onOpen={(photo) => setActive(real.findIndex((r) => r.id === photo.id))}
+      />
 
       <div className="gap-3 [column-fill:_balance] sm:gap-4 columns-2 md:columns-3">
         {photos.map((photo, i) => {
@@ -187,17 +200,22 @@ const Gallery = () => {
                     onClick={(e) => e.stopPropagation()}
                   />
                 ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <motion.img
-                    key={real[active].id}
-                    src={real[active].full}
-                    alt={real[active].alt}
-                    className="max-h-[85vh] max-w-[90vw] object-contain"
+                  // Clicks fall through to the backdrop, which closes.
+                  <motion.div
+                    className="pointer-events-none h-[85vh] w-[90vw]"
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    onClick={(e) => e.stopPropagation()}
-                  />
+                  >
+                    <WaveCanvas
+                      src={real[active].full}
+                      alt={real[active].alt}
+                      fit="contain"
+                      direction={direction}
+                      duration={1100}
+                      className="relative h-full w-full"
+                    />
+                  </motion.div>
                 )}
                 <button
                   className="absolute right-3 text-white/60 transition-colors hover:text-white sm:right-6"
