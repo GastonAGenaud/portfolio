@@ -62,17 +62,17 @@ const VeniPromo = () => {
       {open && (
         <motion.aside
           aria-label={t(t$.label)}
-          initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={reduceMotion ? undefined : { opacity: 0, y: 28 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="fixed bottom-4 left-4 right-4 z-50 max-h-[80svh] overflow-y-auto rounded-2xl border border-accent bg-bg-secondary shadow-2xl sm:bottom-5 sm:left-auto sm:right-5 sm:w-[340px]"
+          exit={reduceMotion ? undefined : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.32, ease: 'easeOut' }}
+          className="veni-paper fixed bottom-4 left-4 right-4 z-50 max-h-[80svh] overflow-y-auto rounded-lg shadow-2xl sm:bottom-5 sm:left-auto sm:right-5 sm:w-[340px]"
         >
           <button
             type="button"
             onClick={close}
             aria-label={t(t$.close)}
-            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-dark-3 bg-bg-secondary text-lg leading-none text-dark-1 transition-colors before:absolute before:-inset-1.5 before:content-[''] hover:border-accent"
+            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#a79d8e] text-lg leading-none transition-colors before:absolute before:-inset-1.5 before:content-[''] hover:border-[#173e32]"
           >
             ×
           </button>
@@ -87,19 +87,19 @@ const VeniPromo = () => {
             >
               <VeniLogo className="h-5 sm:h-6" />
             </a>
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent">
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#97391f]">
               {t(t$.eyebrow)}
             </p>
-            <h2 className="hidden text-lg font-bold tracking-tight text-dark-1 sm:block">
+            <h2 className="hidden font-serif text-4xl font-semibold tracking-tight sm:block">
               {t(t$.title)}
             </h2>
-            <p className="text-sm leading-relaxed text-text">{t(t$.text)}</p>
+            <p className="text-sm leading-relaxed sm:text-base">{t(t$.text)}</p>
             <a
               href={VENI_PREVIEW_URL}
               target="_blank"
               rel="noreferrer"
               onClick={close}
-              className="inline-flex min-h-[44px] sm:mt-2 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+              className="inline-flex min-h-[44px] sm:mt-2 items-center justify-center gap-2 rounded-full bg-[#173e32] px-5 py-2.5 text-sm font-semibold text-[#fff6df] motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
             >
               {t(t$.cta)} ↗
             </a>

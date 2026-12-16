@@ -8,7 +8,7 @@ import { tokens } from '@/locales/tokens';
 
 import veniSiteList from './veni-sites.json';
 import { Icon } from '@iconify/react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -396,6 +396,8 @@ const CaseCard = ({ c }: { c: Case }) => {
 
 const ServicesHome = () => {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
+  const reveal = reduceMotion ? { initial: false as const } : fadeUp;
   const [sector, setSector] = useState<SectorKey | 'all'>('all');
   const mailto = `mailto:${author.email}?subject=${encodeURIComponent(
     t(t$.mailSubject)
@@ -417,74 +419,102 @@ const ServicesHome = () => {
   return (
     <div className="pb-24">
       {/* Hero */}
-      <section className="flex min-h-[86vh] flex-col justify-start pb-16 pt-32 sm:justify-center sm:py-24">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-accent"
-        >
-          {t(t$.eyebrow)}
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.05 }}
-          className="text-[2.6rem] font-bold leading-[1.04] tracking-tight text-dark-1 sm:text-7xl"
-        >
-          {t(t$.title)}
-          <br />
-          <span className="text-accent">{t(t$.titleAccent)}</span>
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.12 }}
-          className="mt-8 max-w-2xl text-lg leading-relaxed text-text"
-        >
-          {t(t$.intro)}
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
-        >
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg transition-transform hover:-translate-y-0.5"
+      <section className="flex min-h-[86vh] flex-col justify-start pb-16 pt-28 sm:justify-center sm:py-28">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-12">
+          <div>
+            <motion.p
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42 }}
+              className="mb-5 font-mono text-xs font-medium uppercase tracking-[0.13em] text-accent"
+            >
+              {t(t$.eyebrow)}
+            </motion.p>
+            <motion.h1
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, delay: 0.05 }}
+              className="text-[clamp(2.2rem,9.6vw,4.3rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-dark-1 [text-wrap:balance] lg:text-[min(5.15vw,4.3rem)]"
+            >
+              {t(t$.title)}
+              <br />
+              <span className="text-accent">{t(t$.titleAccent)}</span>
+            </motion.h1>
+            <motion.p
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, delay: 0.12 }}
+              className="mt-6 max-w-[52ch] text-base leading-relaxed text-dark-2 sm:text-lg"
+            >
+              {t(t$.intro)}
+            </motion.p>
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.48, delay: 0.25 }}
+              className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+            >
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+              >
+                <Icon icon="mdi:whatsapp" width="18" height="18" />
+                {t(t$.ctaPrimary)}
+              </a>
+              <a
+                href="#caso"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-dark-3 px-6 py-3 text-sm font-medium text-dark-2 transition-colors hover:border-accent hover:text-accent"
+              >
+                {t(t$.ctaSecondary)}
+              </a>
+            </motion.div>
+          </div>
+          <motion.div
+            initial={reduceMotion ? false : { y: 14, opacity: 0, rotate: -2 }}
+            animate={{ y: 0, opacity: 1, rotate: 0 }}
+            transition={{ duration: 0.52, delay: 0.15, ease: 'easeOut' }}
           >
-            <Icon icon="mdi:whatsapp" width="18" height="18" />
-            {t(t$.ctaPrimary)}
-          </a>
-          <a
-            href="#caso"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-dark-3 px-6 py-3 text-sm font-medium text-dark-2 transition-colors hover:border-accent hover:text-accent"
-          >
-            {t(t$.ctaSecondary)}
-          </a>
-        </motion.div>
-        <a
-          href={VENI_PREVIEW_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-6 flex w-fit max-w-full items-center gap-4 rounded-2xl border border-dark-3/60 bg-bg-secondary p-4 text-sm transition-colors hover:border-accent focus-visible:outline-accent"
-        >
-          <VeniLogo className="h-5 sm:h-7" />
-          <span>
-            <span className="block font-semibold text-dark-1">
-              {t(tokens.veniPromo.title)}
-            </span>
-            <span className="text-accent">{t(tokens.veniPromo.cta)} ↗</span>
-          </span>
-        </a>
+            <a
+              href={VENI_PREVIEW_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="veni-paper group grid max-w-sm grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 rounded-md p-4 shadow-xl motion-safe:transition-transform motion-safe:duration-300 lg:block lg:p-5 motion-safe:lg:rotate-2 motion-safe:lg:hover:rotate-0 motion-safe:lg:focus-visible:rotate-0"
+            >
+              <span className="col-span-2 flex items-center justify-between gap-3">
+                <VeniLogo className="h-5 lg:h-6" />
+                <span className="max-w-[17ch] whitespace-pre-line text-right text-xs font-semibold leading-snug text-[#97391f]">
+                  {t(tokens.veniPromo.eyebrow).replace(' · ', '\n')}
+                </span>
+              </span>
+              <Image
+                src="/services/miro-hero.jpg"
+                alt=""
+                width={2160}
+                height={1350}
+                className="my-4 hidden h-auto w-full rounded-sm lg:block"
+              />
+              <span className="col-span-2 block font-serif text-3xl font-semibold leading-tight tracking-tight lg:text-4xl">
+                {t(tokens.veniPromo.title)}
+              </span>
+              <span className="col-span-2 inline-flex min-h-[40px] items-center gap-2 text-base font-semibold text-[#173e32] underline decoration-[#a43820] underline-offset-4">
+                {t(tokens.veniPromo.cta)}
+                <span
+                  aria-hidden="true"
+                  className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1"
+                >
+                  ↗
+                </span>
+              </span>
+            </a>
+          </motion.div>
+        </div>
         <motion.dl
-          initial={{ opacity: 0 }}
+          initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
-          className="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-dark-3/60 pt-8 sm:grid-cols-4"
+          transition={{ duration: 0.48, delay: 0.35 }}
+          className="mt-14 grid w-full grid-cols-2 items-start gap-6 border-t border-dark-3 pt-8 sm:grid-cols-4"
         >
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse">
@@ -678,12 +708,14 @@ const ServicesHome = () => {
 
       {/* Veni a Ver keeps current prices on its own site. */}
       <section id="veni-a-ver" className="scroll-mt-24 py-16">
-        <motion.div {...fadeUp}>
-          <Eyebrow>{t(t$.veni.eyebrow)}</Eyebrow>
-          <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-dark-1 sm:text-4xl">
+        <motion.div {...reveal}>
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#ffd477]">
+            {t(t$.veni.eyebrow)}
+          </p>
+          <h2 className="max-w-[24ch] font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-[#fff6df] [text-wrap:balance] sm:text-6xl">
             {t(t$.veni.title)}
           </h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-text">
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-dark-2">
             {t(t$.veni.description)}
           </p>
           <a
@@ -691,15 +723,15 @@ const ServicesHome = () => {
             target="_blank"
             rel="noreferrer"
             aria-label={`${t(t$.veni.prices)} · ${VENI_DOMAIN}`}
-            className="mt-5 inline-flex items-center gap-3 font-bold text-dark-1 transition-opacity hover:opacity-70"
+            className="mt-5 inline-flex flex-wrap items-center gap-3 font-semibold text-[#ffd477] hover:underline"
           >
-            <VeniLogo className="h-8" />
+            <VeniLogo className="h-6" />
             <span>{t(t$.veni.prices)} ↗</span>
           </a>
           <details className="group mt-6 text-xs text-text">
             <summary className="cursor-pointer font-mono uppercase tracking-wider text-dark-2 hover:text-accent">
               {t(t$.veni.sitesLabel)} ({veniSites.length})
-              <span className="ml-2 inline-block transition-transform group-open:rotate-45">
+              <span className="ml-2 inline-block motion-safe:transition-transform group-open:rotate-45">
                 +
               </span>
             </summary>
@@ -723,32 +755,29 @@ const ServicesHome = () => {
             </p>
           </details>
         </motion.div>
-        <div className="mt-10 grid gap-5 lg:grid-cols-[2fr_1fr]">
-          <motion.ul
-            {...fadeUp}
-            className="grid gap-px overflow-hidden rounded-2xl border border-dark-3/60 bg-dark-3/60 sm:grid-cols-2 lg:grid-cols-3"
-          >
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.8fr_1fr]">
+          <motion.ul {...reveal} className="grid gap-x-8 sm:grid-cols-2">
             {t$.veni.benefits.map((b) => (
-              <li key={b.title} className="bg-bg p-6">
+              <li key={b.title} className="border-t border-dark-3 py-5">
                 <h3 className="font-semibold text-dark-1">{t(b.title)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text">
-                  {t(b.text)}
-                </p>
+                <p className="mt-2 leading-relaxed text-dark-2">{t(b.text)}</p>
               </li>
             ))}
           </motion.ul>
           <motion.div
-            {...fadeUp}
-            className="flex flex-col rounded-2xl border border-accent/30 bg-bg-secondary p-7"
+            {...reveal}
+            className="veni-paper flex flex-col rounded-md p-6 sm:p-7"
           >
-            <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#97391f]">
               {t(t$.veni.plansTitle)}
             </h3>
-            <dl className="mt-4 flex-1 divide-y divide-dark-3/60">
+            <dl className="mt-2 flex-1 divide-y divide-dashed divide-[#ab9d83]">
               {t$.veni.plans.map((plan) => (
                 <div key={plan.name} className="py-4">
-                  <dt className="font-semibold text-dark-1">{t(plan.name)}</dt>
-                  <dd className="mt-1 text-sm text-text">{t(plan.detail)}</dd>
+                  <dt className="font-serif text-3xl font-semibold leading-tight">
+                    {t(plan.name)}
+                  </dt>
+                  <dd className="mt-1 leading-relaxed">{t(plan.detail)}</dd>
                 </div>
               ))}
             </dl>
@@ -756,7 +785,7 @@ const ServicesHome = () => {
               href={veniWhatsapp}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg transition-transform hover:-translate-y-0.5"
+              className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#173e32] px-4 py-3 text-sm font-semibold text-[#fff6df] motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
             >
               <Icon icon="mdi:whatsapp" width="18" height="18" />
               {t(t$.veni.cta)}

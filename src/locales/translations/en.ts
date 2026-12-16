@@ -455,7 +455,7 @@ export const en = {
   [tokens.servicesSectionType.title]: 'Your brand online,',
   [tokens.servicesSectionType.titleAccent]: 'working for you.',
   [tokens.servicesSectionType.intro]:
-    'I build websites, online stores and custom management systems, plan the ad strategy that fills them with leads, and automate the repetitive work so you can focus on your business. With the same engineering I bring to enterprise projects.',
+    'I build websites, online stores and custom systems. I also plan ad campaigns and automate tasks like answering questions and recording orders.',
   [tokens.servicesSectionType.ctaPrimary]: 'Tell me about your project',
   [tokens.servicesSectionType.ctaSecondary]: 'See real cases',
   [tokens.servicesSectionType.offerEyebrow]: 'What I do',
@@ -676,7 +676,7 @@ export const en = {
     'You can review your site with me directly on WhatsApp.',
   [tokens.servicesSectionType.veni.plans[0].name]: 'Monthly',
   [tokens.servicesSectionType.veni.plans[0].detail]:
-    'Hosting and one round of updates each month.',
+    'Hosting and one round of updates each month, up to 30 minutes.',
   [tokens.servicesSectionType.veni.plans[1].name]: 'One-time purchase',
   [tokens.servicesSectionType.veni.plans[1].detail]:
     'You get the source code and account access. You choose and pay for hosting.',
@@ -714,7 +714,8 @@ export const en = {
     "Hi Gaston! I'd like the free 14-day prototype for my portfolio or online store.",
   [tokens.servicesSectionType.stats.projects]: 'projects in production',
   [tokens.servicesSectionType.stats.sectors]: 'different industries',
-  [tokens.servicesSectionType.stats.prototype]: 'days of free prototype',
+  [tokens.servicesSectionType.stats.prototype]:
+    'prototype days for online stores and portfolios',
   [tokens.servicesSectionType.stats.languages]: 'languages on a single site',
   [tokens.servicesSectionType.problemEyebrow]: 'The problem',
   [tokens.servicesSectionType.problemTitle]:

@@ -117,6 +117,23 @@
   }
 }
 
+/* The shop invitation uses the same paper, ink and awning in every persona. */
+.veni-paper {
+  background-color: #f8f1e2;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #a43820 0 15px,
+    #fff6df 15px 30px
+  );
+  background-size: 100% 5px;
+  background-repeat: no-repeat;
+  color: #231f18;
+}
+
+.veni-paper :focus-visible {
+  outline-color: #97391f;
+}
+
 /* TYPOGRAPHY */
 
 .heading-secondary,

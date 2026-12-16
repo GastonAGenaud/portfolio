@@ -368,7 +368,7 @@ export const es = {
   [tokens.servicesSectionType.title]: 'Tu marca online,',
   [tokens.servicesSectionType.titleAccent]: 'trabajando por vos.',
   [tokens.servicesSectionType.intro]:
-    'Diseño webs, tiendas y sistemas de gestión a medida, armo la estrategia de anuncios que los llena de consultas y automatizo lo repetitivo para que te enfoques en tu negocio. Con la misma ingeniería que uso en proyectos enterprise.',
+    'Diseño webs, tiendas online y sistemas a medida. También preparo tus campañas y automatizo tareas como responder consultas o registrar pedidos.',
   [tokens.servicesSectionType.ctaPrimary]: 'Contame tu proyecto',
   [tokens.servicesSectionType.ctaSecondary]: 'Ver casos reales',
   [tokens.servicesSectionType.offerEyebrow]: 'Qué hago',
@@ -592,7 +592,7 @@ export const es = {
     'Hablás conmigo por WhatsApp para revisar tu sitio.',
   [tokens.servicesSectionType.veni.plans[0].name]: 'Mensual',
   [tokens.servicesSectionType.veni.plans[0].detail]:
-    'Incluye alojamiento y una tanda de cambios por mes.',
+    'Incluye alojamiento y una tanda de cambios por mes de hasta 30 minutos.',
   [tokens.servicesSectionType.veni.plans[1].name]: 'Compra única',
   [tokens.servicesSectionType.veni.plans[1].detail]:
     'Te entrego el código y los accesos. Vos elegís y pagás el alojamiento.',
@@ -630,7 +630,8 @@ export const es = {
     'Hola Gaston! Quiero el prototipo sin costo de 14 días para mi portfolio o tienda online.',
   [tokens.servicesSectionType.stats.projects]: 'proyectos en producción',
   [tokens.servicesSectionType.stats.sectors]: 'rubros distintos',
-  [tokens.servicesSectionType.stats.prototype]: 'días de prototipo sin costo',
+  [tokens.servicesSectionType.stats.prototype]:
+    'días de prototipo para tiendas online y portfolios',
   [tokens.servicesSectionType.stats.languages]: 'idiomas en un mismo sitio',
   [tokens.servicesSectionType.problemEyebrow]: 'El problema',
   [tokens.servicesSectionType.problemTitle]:
