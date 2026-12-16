@@ -25,6 +25,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --audit-level=high
+      - run: npm audit --prefix tools/narration-recorder --audit-level=high
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - name: Start production build
