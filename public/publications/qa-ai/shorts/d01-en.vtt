@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.802
+A two hundred dollar cart. A ten percent coupon. How much would you pay?
+
+00:00:05.827 --> 00:00:10.040
+If you thought one hundred and eighty, the AI agrees with you.
+
+00:00:10.065 --> 00:00:12.615
+But take a closer look at the offer.
+
+00:00:12.640 --> 00:00:16.555
+The discount applies to orders over two hundred dollars.
+
+00:00:16.580 --> 00:00:21.284
+Here’s the catch. Does over two hundred include exactly two hundred?
+
+00:00:21.309 --> 00:00:23.944
+Try the boundary. The cart shows two
+
+00:00:23.969 --> 00:00:26.751
+hundred dollars. The discount is zero.
+
+00:00:26.849 --> 00:00:30.872
+Now add ten dollars. This time we take off twenty-one.
+
+00:00:30.897 --> 00:00:33.570
+You pay one hundred and eighty-nine.
+
+00:00:33.669 --> 00:00:36.549
+What if the team meant to include two hundred?
+
+00:00:36.574 --> 00:00:38.759
+Ask the person who wrote the offer.
+
+00:00:38.847 --> 00:00:41.070
+Let the model suggest test cases.
+
+00:00:41.095 --> 00:00:44.613
+Check the expected results against the written rule.
+
+00:00:44.707 --> 00:00:47.131
+Your turn. If the offer said “at least
+
+00:00:47.156 --> 00:00:49.581
+two hundred,” which test would change?

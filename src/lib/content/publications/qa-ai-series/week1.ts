@@ -4,12 +4,12 @@ export const week1: SeriesGuide[] = [
   {
     day: 1,
     title: {
-      es: 'LLMs en QA: el mapa 2026, dónde sirven y dónde no',
-      en: "LLMs in QA: the 2026 map, where they help and where they don't",
+      es: '¿Quién valida las pruebas que propone la IA?',
+      en: 'Who checks the tests that AI suggests?',
     },
     summary: {
-      es: 'Seis usos de LLM en QA que hoy funcionan, tres que no, y una regla simple para decidir cuándo delegar.',
-      en: "Six LLM uses in QA that work today, three that don't, and a simple rule to decide when to delegate.",
+      es: 'Un cupón de descuento alcanza para ver cómo una prueba puede pasar por error. ¿Qué pasa justo en el límite?',
+      en: 'One coupon shows how a test can pass by mistake. What happens right at the discount threshold?',
     },
     pitfall: {
       es: 'Inventa reglas de negocio con mucha seguridad. Sin una fuente de verdad al lado, no sirve de oráculo.',
@@ -47,12 +47,12 @@ export const week1: SeriesGuide[] = [
     },
     intro: {
       es: [
-        'En 2026 casi todos los equipos de QA usan algún LLM, pero pocos pueden decir en qué tareas les ahorra tiempo de verdad y en cuáles les suma riesgo. El resultado típico es usarlo para todo durante dos semanas, encontrarse con casos de prueba inventados y un par de tests frágiles, y volver a trabajar como antes.',
-        'Esta guía ordena ese terreno. No parte de la herramienta sino de tus tareas: cuáles son de texto a texto, cuáles tienen una fuente de verdad contra la que comparar y cuáles se pueden deshacer si salen mal. Con eso alcanza para armar un mapa propio y una regla de decisión que vas a usar durante toda la serie.',
+        'La promoción ofrece un 10 % en compras de más de $200. Un modelo propone probar un carrito de $200 y espera cobrar $180. Si copiás ese valor en el test, una implementación correcta falla.',
+        'Escribí la condición como `importe > 200`. Para $200, el total sigue en $200. Para $210, baja a $189. Usá la misma técnica al revisar cualquier caso generado. Buscá el requisito, calculá el resultado por separado y anotá qué cambiaría si cambia la regla.',
       ],
       en: [
-        'In 2026 almost every QA team uses some LLM, but few can say which tasks it really speeds up and which ones it makes riskier. The usual outcome is to use it for everything for two weeks, run into invented test cases and a couple of brittle tests, and go back to working as before.',
-        "This guide sorts that ground out. It doesn't start from the tool but from your tasks: which are text to text, which have a source of truth to compare against, and which can be undone if they go wrong. That is enough to build your own map and a decision rule you will use for the whole series.",
+        'A promotion gives 10% off orders over $200. A model proposes a $200 cart and expects a total of $180. Copy that value into your test and a correct implementation will fail.',
+        'Write the condition as `amount > 200`. A $200 cart stays at $200. A $210 cart drops to $189. When reviewing generated cases, find the requirement, calculate the expected result independently and note how a rule change would affect it.',
       ],
     },
     details: {
@@ -211,12 +211,12 @@ export const week1: SeriesGuide[] = [
       height: 1882,
     },
     cover: {
-      es: '/publications/qa-ai/covers/d01-es.jpg',
-      en: '/publications/qa-ai/covers/d01-en.jpg',
+      es: '/publications/qa-ai/shorts/d01-es.jpg',
+      en: '/publications/qa-ai/shorts/d01-en.jpg',
     },
     keywords: {
-      es: 'Inventario de tareas reales · Los seis usos que rinden · Los tres usos que fallan · La regla de tres preguntas · Primera prueba con una user story · El registro de aciertos y errores',
-      en: 'Inventory of real tasks · The six uses that pay off · The three uses that fail · The three-question rule · First trial with a user story · The log of hits and misses',
+      es: 'Cupón · descuento · corto animado · Inventario de tareas reales · Los seis usos que rinden · Los tres usos que fallan · La regla de tres preguntas · Primera prueba con una user story · El registro de aciertos y errores',
+      en: 'Coupon · discount · animated short · Inventory of real tasks · The six uses that pay off · The three uses that fail · The three-question rule · First trial with a user story · The log of hits and misses',
     },
   },
   {
@@ -453,12 +453,12 @@ export const week1: SeriesGuide[] = [
     },
     requirements: {
       es: [
-        'Node.js 22 o superior.',
+        'Para Promptfoo 0.128.0, usá Node 22 desde 22.22.2, Node 24 desde 24.15.0 o Node 26 en adelante.',
         'Un test tuyo que compare texto exacto.',
         'Opcional: Ollama con un modelo local.',
       ],
       en: [
-        'Node.js 22 or later.',
+        'For Promptfoo 0.128.0, use Node 22 from 22.22.2, Node 24 from 24.15.0 or Node 26 and up.',
         'One of your tests that compares exact text.',
         'Optional: Ollama with a local model.',
       ],
@@ -483,7 +483,7 @@ export const week1: SeriesGuide[] = [
     },
     snippets: [
       {
-        code: 'node -v\nnpx promptfoo@latest --version',
+        code: 'node -v\nnpx promptfoo@0.128.0 --version',
         lang: 'bash',
       },
     ],
@@ -677,13 +677,13 @@ export const week1: SeriesGuide[] = [
     },
     requirements: {
       es: [
-        'Node.js 22+ y Python 3.10+.',
+        'Node.js 22.23.4 y Python 3.10+.',
         'Git.',
         'Ollama, para correr un modelo local sin costo.',
         'Opcional: API key de un proveedor.',
       ],
       en: [
-        'Node.js 22+ and Python 3.10+.',
+        'Node.js 22.23.4 and Python 3.10+.',
         'Git.',
         'Ollama, to run a local model at no cost.',
         'Optional: a provider API key.',
@@ -691,7 +691,7 @@ export const week1: SeriesGuide[] = [
     },
     steps: {
       es: [
-        'Verificá versiones de Node, Python y Git. Si Node es menor a 22, actualizá primero.',
+        'Verificá versiones de Node, Python y Git. Compará tu versión con `npm view promptfoo@0.128.0 engines`.',
         'Instalá Ollama, bajá `llama3.2` y probá que responde. Con esto tenés un modelo gratis y sin mandar datos afuera.',
         'Creá el repo `qa-ai-lab` con las carpetas `evals`, `tests`, `data` y `prompts`.',
         'Instalá promptfoo y Playwright como dependencias de desarrollo, así las versiones viajan con el repo.',
@@ -699,7 +699,7 @@ export const week1: SeriesGuide[] = [
         'Corré el smoke eval. Si ves un caso en verde en la tabla y en el visor web, el laboratorio está listo.',
       ],
       en: [
-        'Check Node, Python and Git versions. If Node is below 22, upgrade first.',
+        'Check Node, Python and Git versions. Compare your version with `npm view promptfoo@0.128.0 engines`.',
         'Install Ollama, pull `llama3.2` and confirm it replies. You now have a free model with no data leaving your machine.',
         'Create the `qa-ai-lab` repo with `evals`, `tests`, `data` and `prompts` folders.',
         'Install promptfoo and Playwright as dev dependencies so versions travel with the repo.',
@@ -709,7 +709,7 @@ export const week1: SeriesGuide[] = [
     },
     snippets: [
       {
-        code: 'node -v && python3 --version && git --version\nollama pull llama3.2\nollama run llama3.2 "Reply with OK"\n\nmkdir qa-ai-lab && cd qa-ai-lab && git init\nnpm init -y\nnpm i -D promptfoo @playwright/test\nnpx playwright install chromium\nmkdir evals tests data prompts\nprintf ".env\\nnode_modules\\n" > .gitignore',
+        code: 'node -v && python3 --version && git --version\nollama pull llama3.2\nollama run llama3.2 "Reply with OK"\n\nmkdir qa-ai-lab && cd qa-ai-lab && git init\nnpm init -y\nnode -v > .nvmrc\nnpm i -D -E promptfoo@0.128.0 @playwright/test@1.66.0\nnpx playwright install chromium\nmkdir evals tests data prompts\nprintf ".env\\nnode_modules\\n" > .gitignore',
         lang: 'bash',
         caption: {
           es: 'Setup del laboratorio',
@@ -819,10 +819,10 @@ export const week1: SeriesGuide[] = [
     },
     example: {
       es: [
-        'Una tester sigue los pasos en una notebook de trabajo sin placa de video. Node estaba en la versión 18 y la instalación de promptfoo mostraba advertencias; actualiza a la 22 y desaparecen. Baja el modelo local y la primera respuesta tarda varios segundos, lo cual es esperable en esa máquina. Crea el repo, agrega `.env` al `.gitignore` y corre el smoke eval: un caso en verde. Después agrega un segundo test con otro país y lo corre de nuevo. En media hora tiene un entorno que puede clonar en otra máquina y obtener el mismo resultado.',
+        'Una tester sigue los pasos en una notebook de trabajo sin placa de video. Node estaba en la versión 18 y la instalación de promptfoo mostraba advertencias; actualiza a la 22.23.4 y desaparecen. Baja el modelo local y la primera respuesta tarda varios segundos, lo cual es esperable en esa máquina. Crea el repo, agrega `.env` al `.gitignore` y corre el smoke eval: un caso en verde. Después agrega un segundo test con otro país y lo corre de nuevo. En media hora tiene un entorno que puede clonar en otra máquina y obtener el mismo resultado.',
       ],
       en: [
-        'A tester follows the steps on a work laptop with no graphics card. Node was on version 18 and the promptfoo install showed warnings; she upgrades to 22 and they disappear. She pulls the local model and the first reply takes several seconds, which is expected on that machine. She creates the repo, adds `.env` to `.gitignore` and runs the smoke eval: one green case. Then she adds a second test with another country and runs it again. In half an hour she has an environment she can clone on another machine and get the same result.',
+        'A tester follows the steps on a work laptop with no graphics card. Node was on version 18 and the promptfoo install showed warnings; she upgrades to 22.23.4 and they disappear. She pulls the local model and the first reply takes several seconds, which is expected on that machine. She creates the repo, adds `.env` to `.gitignore` and runs the smoke eval: one green case. Then she adds a second test with another country and runs it again. In half an hour she has an environment she can clone on another machine and get the same result.',
       ],
     },
     mistakes: {
@@ -841,13 +841,13 @@ export const week1: SeriesGuide[] = [
     },
     checklist: {
       es: [
-        'Node 22 o superior, Python y Git verificados.',
+        'Node compatible con Promptfoo, Python y Git verificados.',
         'El modelo local responde desde la terminal.',
         'El repo tiene las cuatro carpetas y `.env` ignorado.',
         'El smoke eval muestra dos casos en verde en el visor.',
       ],
       en: [
-        'Node 22 or later, Python and Git verified.',
+        'A supported Node version, Python and Git verified.',
         'The local model replies from the terminal.',
         'The repo has the four folders and `.env` ignored.',
         'The smoke eval shows two green cases in the viewer.',

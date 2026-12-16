@@ -735,7 +735,7 @@ export const week3: SeriesGuide[] = [
     },
     snippets: [
       {
-        code: 'npx promptfoo eval -c evals/mapping.yaml --repeat 5 -o results/run.json',
+        code: 'mkdir -p results\nnpx promptfoo eval -c evals/mapping.yaml --no-cache --repeat 5 -o results/run.json',
         lang: 'bash',
       },
       {
@@ -1199,7 +1199,7 @@ export const week3: SeriesGuide[] = [
         },
       },
       {
-        code: 'npx promptfoo eval -c evals/classifier-regression.yaml --repeat 5\nnpx promptfoo view',
+        code: 'npx promptfoo eval -c evals/classifier-regression.yaml --no-cache --repeat 5\nnpx promptfoo view',
         lang: 'bash',
       },
       {

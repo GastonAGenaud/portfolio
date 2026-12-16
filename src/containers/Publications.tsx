@@ -9,19 +9,22 @@ import type {
   PublicationSummary,
 } from '@/lib/content/publications/types';
 
-import { Wrapper } from '@/components';
-
 import { tokens } from '@/locales/tokens';
-import { getSectionAnimation } from '@/styles/animations';
 
-import Image from 'next/image';
+import FeaturedGuide from './publications/FeaturedGuide';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-// Cards shown before the visitor asks for the full list.
-const INITIAL_COUNT = 6;
-
+const topics = [
+  ['Todas', 'All', 0, 31],
+  ['Fundamentos', 'Foundations', 1, 7],
+  ['Agentes', 'Agents', 8, 14],
+  ['Evaluación', 'Evaluation', 15, 21],
+  ['Riesgos y rendimiento', 'Risk & performance', 22, 27],
+  ['CI y producción', 'CI & production', 28, 31],
+  ['Otros proyectos', 'Other projects', 0, 0],
+] as const;
 // Lowercase and strip accents so "evaluacion" finds "evaluación".
 const normalize = (text: string) =>
   text
@@ -51,31 +54,44 @@ const searchIndex = publications.map((p) => ({ p, text: searchableText(p) }));
 const Publications = () => {
   const { t, i18n } = useTranslation();
   const lang = toLang(i18n.language);
-  const [showAll, setShowAll] = useState(false);
+  const [topic, setTopic] = useState(0);
+  const es = lang === 'es';
   const [query, setQuery] = useState('');
 
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   const searching = terms.length > 0;
-  const matches = searching
-    ? searchIndex
-        .filter(({ text }) => terms.every((term) => text.includes(term)))
-        .map(({ p }) => p)
-    : publications;
-  const visible =
-    searching || showAll ? matches : matches.slice(0, INITIAL_COUNT);
-
+  const [, , from, to] = topics[topic];
+  const matches = searchIndex
+    .filter(
+      ({ p, text }) =>
+        (p.day ?? 0) >= from &&
+        (p.day ?? 0) <= to &&
+        terms.every((term) => text.includes(term))
+    )
+    .map(({ p }) => p);
   return (
-    <Wrapper
-      id="publications"
-      className="max-w-5xl mx-auto"
-      {...getSectionAnimation}
-    >
-      <h2 className="heading-secondary !mb-3">
-        {t(tokens.publicationsSectionType.title)}
+    <section id="publications" className="max-w-5xl mx-auto">
+      <FeaturedGuide lang={lang} />
+      <h2 className="mt-8 mb-4 font-semibold text-dark-1">
+        {es ? 'Explorá por tema' : 'Browse by topic'}
       </h2>
-      <p className="mb-8">{t(tokens.publicationsSectionType.subtitle)}</p>
-
-      <div className="mb-8 sm:mb-10">
+      <div
+        className="guide-options"
+        role="group"
+        aria-label={es ? 'Tema' : 'Topic'}
+      >
+        {topics.map((item, i) => (
+          <button
+            type="button"
+            key={item[0]}
+            aria-pressed={topic === i}
+            onClick={() => setTopic(i)}
+          >
+            {item[es ? 0 : 1]}
+          </button>
+        ))}
+      </div>
+      <div className="mb-4">
         <div className="relative">
           <input
             type="text"
@@ -83,9 +99,11 @@ const Publications = () => {
             enterKeyHint="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={t(tokens.publicationsSectionType.search)}
+            placeholder={
+              es ? 'Buscar tema o herramienta' : 'Search by topic or tool'
+            }
             aria-label={t(tokens.publicationsSectionType.search)}
-            className="w-full px-4 py-3 pr-12 font-mono text-sm duration-200 border rounded-md bg-bg-secondary border-dark-3/30 text-dark-2 placeholder:text-text/60 focus:border-accent focus:outline-none"
+            className="w-full px-4 py-3 pr-12 font-mono text-sm duration-200 border rounded-md bg-bg-secondary border-dark-3/30 text-dark-2 placeholder:text-text focus:border-accent focus:outline-none"
           />
           {searching && (
             <button
@@ -102,79 +120,45 @@ const Publications = () => {
           className="mt-2 font-mono text-xs min-h-[1rem] text-accent"
           aria-live="polite"
         >
-          {searching &&
-            (matches.length > 0
-              ? `${matches.length} ${t(
-                  matches.length === 1
-                    ? tokens.publicationsSectionType.result
-                    : tokens.publicationsSectionType.results
-                )}`
-              : t(tokens.publicationsSectionType.noResults))}
+          {matches.length > 0
+            ? `${matches.length} ${t(
+                matches.length === 1
+                  ? tokens.publicationsSectionType.result
+                  : tokens.publicationsSectionType.results
+              )}`
+            : t(tokens.publicationsSectionType.noResults)}
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {visible.map((p) => (
-          <Link
-            key={p.slug}
-            prefetch={false}
-            href={`${lang === 'es' ? '/es' : ''}/publications/${p.slug}`}
-            className="flex flex-col overflow-hidden transition-all duration-200 border rounded-md shadow-xl group bg-bg-secondary border-dark-3/30 hover:border-accent hover:-translate-y-1 focus:border-accent focus:outline-none dark:shadow-2xl"
-          >
-            {p.cover && (
-              <Image
-                src={p.cover[lang]}
-                alt=""
-                width={1200}
-                height={630}
-                loading="lazy"
-                className="w-full h-auto border-b border-dark-3/30"
-              />
-            )}
-            <div className="flex flex-col flex-1 gap-3 p-6">
-              <p className="font-mono text-xs text-accent">
-                {p.kind[lang]} · {formatPublicationDate(p.date, lang)} ·{' '}
-                {p.readingMinutes} {t(tokens.publicationsSectionType.minutes)}
-              </p>
-              <h3 className="text-xl font-medium duration-200 text-dark-2 group-hover:text-accent">
-                {p.title[lang]}
-              </h3>
-              <p className="text-sm">{p.summary[lang]}</p>
-              <div className="flex flex-wrap gap-2 pt-2 mt-auto">
-                {p.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 font-mono text-xs rounded-full bg-accent-light text-accent"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <span className="font-mono text-sm text-accent">
-                {t(tokens.publicationsSectionType.read)} →
+      <ol className="guide-catalog">
+        {matches.map((p) => (
+          <li key={p.slug}>
+            <Link
+              prefetch={false}
+              href={(es ? '/es' : '') + '/publications/' + p.slug}
+            >
+              <span className="guide-no">
+                {p.day ? String(p.day).padStart(2, '0') : '↗'}
               </span>
-            </div>
-          </Link>
+              <div>
+                <span className="guide-label">
+                  {p.day
+                    ? topics.find(
+                        ([, , start, end], i) =>
+                          i > 0 && start <= (p.day ?? 0) && end >= (p.day ?? 0)
+                      )?.[es ? 0 : 1]
+                    : formatPublicationDate(p.date, lang)}{' '}
+                  · {p.readingMinutes} min
+                </span>
+                <h3>{p.title[lang]}</h3>
+                <p>{p.summary[lang]}</p>
+              </div>
+              <span aria-hidden>→</span>
+            </Link>
+          </li>
         ))}
-      </div>
-
-      {!searching && publications.length > INITIAL_COUNT && (
-        <div className="flex justify-center mt-10">
-          <button
-            type="button"
-            onClick={() => setShowAll((value) => !value)}
-            aria-expanded={showAll}
-            className="min-h-[44px] px-5 py-2 font-mono text-sm duration-200 border rounded-md border-accent text-accent hover:bg-accent-light focus:bg-accent-light"
-          >
-            {showAll
-              ? t(tokens.publicationsSectionType.showLess)
-              : `${t(tokens.publicationsSectionType.showAll)} (${
-                  publications.length
-                })`}
-          </button>
-        </div>
-      )}
-    </Wrapper>
+      </ol>
+    </section>
   );
 };
 

@@ -11,12 +11,10 @@ import { renderBlock } from '@/containers/publications/blocks';
 import { tokens } from '@/locales/tokens';
 
 import '@/locales/i18n';
+import GuideVideo from './GuideVideo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-
-// Each captions track is labelled in its own language.
-const captionsLabel = { es: 'Español', en: 'English' };
 
 // The publication comes from the server page, so the client bundle carries
 // only the article being read.
@@ -27,7 +25,7 @@ const PublicationArticle = ({ publication }: { publication?: Publication }) => {
 
   return (
     <Layout>
-      <article className="max-w-3xl pt-32 pb-24 mx-auto md:pt-40">
+      <article className="guide-reader max-w-3xl pt-24 pb-24 mx-auto md:pt-32">
         <Link
           href={lang === 'es' ? '/es/publications' : '/publications'}
           className="font-mono text-sm text-accent hover:underline"
@@ -37,54 +35,43 @@ const PublicationArticle = ({ publication }: { publication?: Publication }) => {
 
         {publication ? (
           <>
-            <header className="mt-8 mb-10">
+            <header className="mt-5 mb-6">
               <p className="mb-3 font-mono text-xs text-accent">
                 {publication.kind[lang]} ·{' '}
                 {formatPublicationDate(publication.date, lang)} ·{' '}
                 {publication.readingMinutes}{' '}
                 {t(tokens.publicationsSectionType.minutes)}
               </p>
-              <h1 className="text-3xl font-medium leading-tight sm:text-4xl text-dark-2">
+              <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl text-dark-1">
                 {publication.title[lang]}
               </h1>
               <p className="mt-4 text-lg leading-relaxed">
                 {publication.summary[lang]}
               </p>
-              <div className="flex flex-wrap gap-2 mt-5">
-                {publication.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 font-mono text-xs rounded-full bg-accent-light text-accent"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
             </header>
             {video && (
-              <figure className="mb-10">
-                {/* `key` reloads the sources when the language changes. */}
-                <video
-                  key={video.src}
-                  controls
-                  preload="none"
-                  poster={video.poster}
-                  width={1920}
-                  height={1080}
-                  className="w-full h-auto border rounded-md border-dark-3/30"
-                >
-                  <source src={video.src} type="video/mp4" />
-                  <track
-                    kind="captions"
-                    src={video.captions}
-                    srcLang={lang}
-                    label={captionsLabel[lang]}
-                  />
-                </video>
-                <figcaption className="mt-2 font-mono text-xs">
-                  {t(tokens.publicationsSectionType.video)}
-                </figcaption>
-              </figure>
+              <GuideVideo
+                key={video.src}
+                lang={lang}
+                video={video}
+                pilot={publication.day === 1}
+              />
+            )}
+            {publication.day && (
+              <details className="guide-index">
+                <summary>
+                  {lang === 'es' ? 'Ir a una sección' : 'Jump to a section'}
+                </summary>
+                <nav aria-label={lang === 'es' ? 'Índice' : 'Contents'}>
+                  {publication.body[lang].map((block, i) =>
+                    block.type === 'h2' ? (
+                      <a key={i} href={'#section-' + i}>
+                        {block.text}
+                      </a>
+                    ) : null
+                  )}
+                </nav>
+              </details>
             )}
             {!video && publication.cover && (
               <Image

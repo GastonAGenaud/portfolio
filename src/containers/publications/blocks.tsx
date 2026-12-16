@@ -38,9 +38,20 @@ const inline = (text: string): ReactNode[] =>
 
 export const renderBlock = (block: Block, i: number) => {
   switch (block.type) {
+    case 'exercise':
+      return (
+        <div className="coupon-lab" key={i}>
+          <p>{block.question}</p>
+          <details>
+            <summary>{block.label}</summary>
+            <p>{block.answer}</p>
+          </details>
+        </div>
+      );
     case 'h2':
       return (
         <h2
+          id={'section-' + i}
           key={i}
           className="mt-12 mb-4 text-2xl font-medium sm:text-3xl text-dark-2"
         >

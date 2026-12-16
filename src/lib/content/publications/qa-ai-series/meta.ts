@@ -8,20 +8,20 @@ export const seriesMeta: SeriesMeta[] = [
     minutes: 6,
     tags: ['QA', 'LLM', 'AI Testing'],
     title: {
-      es: 'LLMs en QA: el mapa 2026, dónde sirven y dónde no',
-      en: "LLMs in QA: the 2026 map, where they help and where they don't",
+      es: '¿Quién valida las pruebas que propone la IA?',
+      en: 'Who checks the tests that AI suggests?',
     },
     summary: {
-      es: 'Seis usos de LLM en QA que hoy funcionan, tres que no, y una regla simple para decidir cuándo delegar.',
-      en: "Six LLM uses in QA that work today, three that don't, and a simple rule to decide when to delegate.",
+      es: 'Un cupón de descuento alcanza para ver cómo una prueba puede pasar por error. ¿Qué pasa justo en el límite?',
+      en: 'One coupon shows how a test can pass by mistake. What happens right at the discount threshold?',
     },
     cover: {
-      es: '/publications/qa-ai/covers/d01-es.jpg',
-      en: '/publications/qa-ai/covers/d01-en.jpg',
+      es: '/publications/qa-ai/shorts/d01-es.jpg',
+      en: '/publications/qa-ai/shorts/d01-en.jpg',
     },
     keywords: {
-      es: 'Inventario de tareas reales · Los seis usos que rinden · Los tres usos que fallan · La regla de tres preguntas · Primera prueba con una user story · El registro de aciertos y errores',
-      en: 'Inventory of real tasks · The six uses that pay off · The three uses that fail · The three-question rule · First trial with a user story · The log of hits and misses',
+      es: 'Cupón · descuento · corto animado · Inventario de tareas reales · Los seis usos que rinden · Los tres usos que fallan · La regla de tres preguntas · Primera prueba con una user story · El registro de aciertos y errores',
+      en: 'Coupon · discount · animated short · Inventory of real tasks · The six uses that pay off · The three uses that fail · The three-question rule · First trial with a user story · The log of hits and misses',
     },
   },
   {

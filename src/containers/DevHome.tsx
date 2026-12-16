@@ -1,6 +1,6 @@
 'use client';
 import { publicationSummaries } from '@/lib/content/publications/summaries';
-import { localPath, profileTitle, resume } from '@/lib/site';
+import { localPath, profileTitle, resume, vera } from '@/lib/site';
 
 import VeniPromo from '@/components/Modals/VeniPromo';
 import Signature from '@/components/ui/Signature';
@@ -8,6 +8,7 @@ import { Experience, Layout } from '@/containers';
 
 import HomeProducts from './HomeProducts';
 import PhotoSelection from './PhotoSelection';
+import FeaturedGuide from './publications/FeaturedGuide';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 
@@ -44,13 +45,29 @@ export default function DevHome() {
           <p className="gg-role">{profileTitle}</p>
           <p className="statement">
             {es
-              ? 'Encuentro las fallas antes de que lleguen a tus usuarios.'
-              : 'I catch failures before they reach your users.'}
+              ? 'Construyo herramientas e infraestructura para automatizar pruebas.'
+              : 'I build tools and infrastructure for automated testing.'}
           </p>
           <p className="gg-copy">
-            {es
-              ? 'Lidero equipos de QA y llevo más de 8 años automatizando pruebas. Uso Playwright y Kubernetes en AWS para probar en paralelo cada cambio.'
-              : 'I’ve spent over 8 years automating tests. Today I lead QA teams and run tests in parallel with Playwright and Kubernetes on AWS.'}
+            {es ? (
+              <>
+                Llevo más de 8 años en QA. Hoy lidero equipos, diseño{' '}
+                <a href={path('/projects') + '#pipeline'}>
+                  pipelines con Playwright en AWS
+                </a>{' '}
+                y desarrollo <a href={path(vera)}>VERA</a> para analizar los
+                resultados.
+              </>
+            ) : (
+              <>
+                I’ve spent over 8 years in QA. Today I lead teams, build{' '}
+                <a href={path('/projects') + '#pipeline'}>
+                  Playwright pipelines on AWS
+                </a>{' '}
+                and develop <a href={path(vera)}>VERA</a> to analyze test
+                results.
+              </>
+            )}
           </p>
           <div className="gg-actions">
             <a className="gg-primary" href={path('/cv')}>
@@ -107,6 +124,7 @@ export default function DevHome() {
         <h2 className="heading-secondary">
           {es ? 'Guías de QA e IA' : 'QA and AI guides'}
         </h2>
+        <FeaturedGuide lang={lang} />
         {guides.map((p) => (
           <a
             className="gg-item"

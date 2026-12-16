@@ -1,6 +1,7 @@
 export type Lang = 'es' | 'en';
 
 export type Block =
+  | { type: 'exercise'; question: string; answer: string; label: string }
   | { type: 'h2'; text: string }
   | { type: 'h3'; text: string }
   | { type: 'p'; text: string }
@@ -24,6 +25,7 @@ export type Localized<T> = Record<Lang, T>;
 
 export interface Publication {
   slug: string;
+  day?: number;
   date: string; // YYYY-MM-DD
   readingMinutes: number;
   kind: Localized<string>;

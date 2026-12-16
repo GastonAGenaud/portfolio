@@ -108,6 +108,15 @@
   line-height: 1.5;
   text-wrap: pretty;
 }
+.identity .gg-copy a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.identity .gg-copy a:hover {
+  text-decoration-thickness: 2px;
+}
 .identity .gg-actions {
   justify-content: center;
   gap: 6px 20px;

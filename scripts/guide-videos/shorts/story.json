@@ -1,0 +1,26 @@
+{
+  "es": [
+    "Un carrito de doscientos pesos. Un cupón del diez por ciento. ¿Cuánto pagarías?",
+    "Si pensaste en ciento ochenta, coincidís con la inteligencia artificial.",
+    "Pero mirá lo que dice la promoción.",
+    "El descuento se aplica en compras de más de doscientos pesos.",
+    "Ahí está la trampa. ¿Más de doscientos incluye a doscientos?",
+    "Probemos justo en el límite. El carrito marca doscientos. El descuento es cero.",
+    "Ahora sumá diez pesos. Esta vez sí, descontamos veintiuno. Pagás ciento ochenta y nueve.",
+    "¿Y si el equipo quería incluir los doscientos? Esa pregunta va para quien definió la promoción.",
+    "El modelo puede proponerte casos. Vos verificás el resultado contra la regla escrita.",
+    "Tu turno. Si la oferta dijera «a partir de doscientos», ¿qué cambiaría en la prueba?"
+  ],
+  "en": [
+    "A two hundred dollar cart. A ten percent coupon. How much would you pay?",
+    "If you thought one hundred and eighty, the AI agrees with you.",
+    "But take a closer look at the offer.",
+    "The discount applies to orders over two hundred dollars.",
+    "Here’s the catch. Does over two hundred include exactly two hundred?",
+    "Try the boundary. The cart shows two hundred dollars. The discount is zero.",
+    "Now add ten dollars. This time we take off twenty-one. You pay one hundred and eighty-nine.",
+    "What if the team meant to include two hundred? Ask the person who wrote the offer.",
+    "Let the model suggest test cases. Check the expected results against the written rule.",
+    "Your turn. If the offer said “at least two hundred,” which test would change?"
+  ]
+}

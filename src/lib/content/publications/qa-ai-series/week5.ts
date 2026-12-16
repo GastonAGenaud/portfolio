@@ -19,26 +19,26 @@ export const week5: SeriesGuide[] = [
       es: [
         'Un repo con evals (día 8) y golden dataset (día 17).',
         'CI: GitHub Actions o Jenkins.',
-        'Una API key guardada como secreto del CI, con límite de gasto.',
+        'Configurá el proveedor de evals/bug-triage.yaml para el entorno de CI. Si mantenés Ollama como en el día 8, usá el servicio del día 29. El ejemplo con clave requiere un proveedor de OpenAI configurado en el YAML.',
       ],
       en: [
         'A repo with evals (day 8) and a golden dataset (day 17).',
         'CI: GitHub Actions or Jenkins.',
-        'An API key stored as a CI secret, with a spending cap.',
+        'Configure the provider in evals/bug-triage.yaml for CI. For Ollama from day 8, use the service from day 29. The API key example requires an OpenAI provider configured in the YAML.',
       ],
     },
     steps: {
       es: [
-        'Empezá por el nivel PR: un subset chico y rápido que corre solo cuando cambian prompts, evals o código de IA.',
-        'El comando de eval devuelve un código de salida distinto de cero si hay casos que fallan. Eso alcanza para bloquear el merge.',
+        'En cada PR ejecutá un conjunto chico de casos. Reservá la evaluación completa para el proceso nocturno.',
+        'Configurá el job de evaluación como control obligatorio de la rama. Si usás filtros de rutas a nivel de workflow, un PR omitido puede dejar el control pendiente.',
         'Guardá el resultado como artefacto siempre, también cuando falla. Sin el detalle nadie puede diagnosticar.',
         'Controlá el costo: filtro por paths, caché de respuestas, subset en PR y una API key de CI con tope de gasto.',
         'Sumá el nivel nocturno con el set completo, cinco corridas, el juez y el red teaming. Ahí mirás tendencia, no un PR puntual.',
         'En release corré regresión y performance, y dejá la decisión final a una persona con el reporte adelante.',
       ],
       en: [
-        'Start with the PR tier: a small, fast subset that runs only when prompts, evals or AI code change.',
-        "The eval command returns a non-zero exit code when cases fail. That's enough to block the merge.",
+        'Run a small set of cases on each pull request. Save the full evaluation for the nightly run.',
+        "Make the evaluation job a required branch check. A workflow-level path filter can leave the check pending on skipped pull requests.",
         'Always save the result as an artifact, including on failure. Without the detail nobody can diagnose.',
         'Control cost: path filters, response caching, a subset on PRs and a CI API key with a spending cap.',
         "Add the nightly tier with the full set, five runs, the judge and red teaming. That's where you watch the trend, not a single PR.",
@@ -47,7 +47,7 @@ export const week5: SeriesGuide[] = [
     },
     snippets: [
       {
-        code: 'name: evals\non:\n  pull_request:\n    paths: ["prompts/**", "evals/**", "src/ai/**"]\njobs:\n  evals:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 22 }\n      - run: npm ci\n      - name: Run evals\n        env:\n          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}\n          PROMPTFOO_CACHE_PATH: .promptfoo-cache\n        run: npx promptfoo eval -c evals/bug-triage.yaml --repeat 3 -o results.json\n      - uses: actions/upload-artifact@v4\n        if: always()\n        with: { name: eval-results, path: results.json }',
+        code: 'name: evals\non:\n  pull_request:\npermissions: { contents: read }\njobs:\n  evals:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { persist-credentials: false }\n      - uses: actions/setup-node@v7\n        with: { node-version: "22.23.4" }\n      - run: npm ci\n      - name: Run evals\n        env:\n          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}\n          PROMPTFOO_CACHE_PATH: .promptfoo-cache\n        run: npx promptfoo eval -c evals/bug-triage.yaml --repeat 3 -o results.json\n      - uses: actions/upload-artifact@v7\n        if: always()\n        with: { name: eval-results, path: results.json }',
         lang: 'yaml',
         caption: {
           es: '.github/workflows/evals.yml',
@@ -293,7 +293,7 @@ export const week5: SeriesGuide[] = [
     },
     snippets: [
       {
-        code: 'jobs:\n  smoke-evals:\n    runs-on: ubuntu-latest\n    services:\n      ollama:\n        image: ollama/ollama\n        ports: ["11434:11434"]\n    steps:\n      - uses: actions/checkout@v4\n      - run: |\n          curl -s http://localhost:11434/api/pull -d \'{"model":"llama3.2"}\'\n      - uses: actions/setup-node@v4\n        with: { node-version: 22 }\n      - run: npm ci && npx promptfoo eval -c evals/smoke.yaml',
+        code: 'jobs:\n  smoke-evals:\n    runs-on: ubuntu-latest\n    services:\n      ollama:\n        image: ollama/ollama\n        ports: ["11434:11434"]\n    steps:\n      - uses: actions/checkout@v7\n        with: { persist-credentials: false }\n      - run: |\n          curl -fsS --retry 5 --retry-connrefused http://localhost:11434/api/pull -d \'{"model":"llama3.2"}\'\n      - uses: actions/setup-node@v7\n        with: { node-version: "22.23.4" }\n      - run: npm ci && npx promptfoo eval -c evals/smoke.yaml',
         lang: 'yaml',
         caption: {
           es: 'Job de CI con un modelo local como servicio',

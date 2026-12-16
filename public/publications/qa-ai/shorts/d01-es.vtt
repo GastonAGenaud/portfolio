@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.456
+Un carrito de doscientos pesos.
+
+00:00:02.481 --> 00:00:05.460
+Un cupón del diez por ciento. ¿Cuánto pagarías?
+
+00:00:05.549 --> 00:00:10.211
+Si pensaste en ciento ochenta, coincidís con la inteligencia artificial.
+
+00:00:10.236 --> 00:00:12.807
+Pero mirá lo que dice la promoción.
+
+00:00:12.832 --> 00:00:16.768
+El descuento se aplica en compras de más de doscientos pesos.
+
+00:00:16.793 --> 00:00:20.623
+Ahí está la trampa. ¿Más de doscientos incluye a doscientos?
+
+00:00:20.648 --> 00:00:23.031
+Probemos justo en el límite. El carrito
+
+00:00:23.056 --> 00:00:25.440
+marca doscientos. El descuento es cero.
+
+00:00:25.527 --> 00:00:27.739
+Ahora sumá diez pesos. Esta vez sí,
+
+00:00:27.764 --> 00:00:31.063
+descontamos veintiuno. Pagás ciento ochenta y nueve.
+
+00:00:31.152 --> 00:00:33.944
+¿Y si el equipo quería incluir los doscientos?
+
+00:00:33.969 --> 00:00:36.883
+Esa pregunta va para quien definió la promoción.
+
+00:00:36.969 --> 00:00:39.186
+El modelo puede proponerte casos.
+
+00:00:39.211 --> 00:00:42.651
+Vos verificás el resultado contra la regla escrita.
+
+00:00:42.744 --> 00:00:45.158
+Tu turno. Si la oferta dijera «a partir de
+
+00:00:45.183 --> 00:00:47.540
+doscientos», ¿qué cambiaría en la prueba?

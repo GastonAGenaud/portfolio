@@ -1,4 +1,5 @@
 import type { Block, Lang, Publication, PublicationVideo } from '../types';
+import { practice } from './practice';
 import { SERIES_TOTAL, toSummary } from './summary';
 import type { SeriesGuide } from './types';
 
@@ -8,17 +9,17 @@ const labels = {
     diagramAlt: 'Diagrama',
     textVersion: 'Ver el diagrama en texto',
     requirements: 'Requisitos',
-    setup: 'Setup',
+    setup: 'Preparación',
     steps: 'Paso a paso',
-    example: 'Ejemplo ilustrativo',
+    example: 'Ejemplo resuelto',
     mistakes: 'Errores comunes',
-    checklist: 'Checklist: cómo saber que quedó bien',
+    checklist: 'Cómo verificar el resultado',
     faq: 'Preguntas frecuentes',
     pitfall: 'Lo que la IA no hizo bien',
     previous: 'Anterior',
     next: 'Siguiente',
     footer: (day: number) =>
-      `Día ${day} de ${SERIES_TOTAL} de la serie **31 días de QA + IA**. Comandos y versiones revisados en noviembre de 2026: volvé a correrlos antes de usarlos, las herramientas de IA cambian rápido.`,
+      `Día ${day} de ${SERIES_TOTAL} de la serie **31 días de QA + IA**.`,
   },
   en: {
     diagram: 'How it fits together',
@@ -27,15 +28,15 @@ const labels = {
     requirements: 'Requirements',
     setup: 'Setup',
     steps: 'Step by step',
-    example: 'Illustrative example',
+    example: 'Worked example',
     mistakes: 'Common mistakes',
-    checklist: 'Checklist: how to know it is done',
+    checklist: 'How to verify your result',
     faq: 'Frequently asked questions',
     pitfall: 'Where AI fell short',
     previous: 'Previous',
     next: 'Next',
     footer: (day: number) =>
-      `Day ${day} of ${SERIES_TOTAL} of the **31 days of QA + AI** series. Commands and versions reviewed in November 2026: rerun them before relying on them, AI tooling changes fast.`,
+      `Day ${day} of ${SERIES_TOTAL} of the **31 days of QA + AI** series.`,
   },
 };
 
@@ -50,6 +51,32 @@ const video = (day: number, lang: Lang): PublicationVideo => {
     captions: `${base}.vtt`,
     poster: `${base}.jpg`,
   };
+};
+
+const installation = [
+  'Promptfoo',
+  'https://www.promptfoo.dev/docs/installation/',
+];
+const cli = [
+  'Promptfoo CLI',
+  'https://www.promptfoo.dev/docs/usage/command-line/',
+];
+const references: Record<number, string[]> = {
+  3: installation,
+  4: installation,
+  8: cli,
+  10: ['Playwright MCP', 'https://github.com/microsoft/playwright-mcp'],
+  11: ['Playwright Test Agents', 'https://playwright.dev/docs/test-agents'],
+  18: cli,
+  20: cli,
+  28: [
+    'GitHub Actions',
+    'https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax',
+  ],
+  29: [
+    'GitHub Actions',
+    'https://docs.github.com/en/actions/how-tos/write-workflows/build-and-test/building-and-testing-nodejs',
+  ],
 };
 
 const paragraphs = (texts: string[]): Block[] =>
@@ -78,6 +105,23 @@ const body = (
     { type: 'list', items: guide.requirements[lang] },
   ];
 
+  const exercise = practice[guide.day]?.[lang];
+  if (exercise) {
+    blocks.unshift({
+      type: 'exercise',
+      ...exercise,
+      label:
+        lang === 'es' ? 'Ver una posible respuesta' : 'Show a possible answer',
+    });
+  }
+  const reference = references[guide.day];
+  if (reference)
+    blocks.push({
+      type: 'p',
+      text: `[${
+        lang === 'es' ? 'Documentación oficial' : 'Official documentation'
+      } · ${reference[0]}](${reference[1]})`,
+    });
   if (guide.snippets?.length) {
     blocks.push({ type: 'h2', text: l.setup });
     guide.snippets.forEach((snippet) =>
@@ -123,10 +167,11 @@ const body = (
   );
   blocks.push({ type: 'p', text: l.footer(guide.day) });
 
+  const root = lang === 'es' ? '/es/publications' : '/publications';
   const nav = [
     previous &&
-      `← ${l.previous}: [${previous.title[lang]}](/publications/${previous.slug})`,
-    next && `${l.next}: [${next.title[lang]}](/publications/${next.slug}) →`,
+      `← ${l.previous}: [${previous.title[lang]}](${root}/${previous.slug})`,
+    next && `${l.next}: [${next.title[lang]}](${root}/${next.slug}) →`,
   ].filter((text): text is string => Boolean(text));
   blocks.push(...paragraphs(nav));
 

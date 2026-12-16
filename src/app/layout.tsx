@@ -13,6 +13,7 @@ import '../styles/globals.css';
 import '../styles/portfolio.css';
 import '../styles/qa.css';
 import '../styles/home.css';
+import '../styles/guides.css';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 

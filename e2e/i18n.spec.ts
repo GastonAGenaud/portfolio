@@ -3,13 +3,15 @@ import { expect, open, test } from './fixtures';
 test('switching language to Spanish translates the page', async ({ page }) => {
   await open(page);
   await expect(page.locator('#hero')).toContainText(
-    'I catch failures before they reach your users'
+    'I build tools and infrastructure for automated testing'
   );
 
   await page.getByTestId('language-button').click();
   await page.getByRole('menuitem', { name: 'Spanish' }).click();
 
-  await expect(page.locator('#hero')).toContainText('Encuentro las fallas');
+  await expect(page.locator('#hero')).toContainText(
+    'Construyo herramientas e infraestructura'
+  );
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.locator('#hero a[href$=".pdf"]')).toHaveAttribute(
@@ -27,7 +29,9 @@ test('the Spanish home opens without a blocking promo and links to Services', as
   await page.getByTestId('language-button').click();
   await page.getByRole('menuitem', { name: 'Spanish' }).click();
 
-  await expect(page.locator('#hero')).toContainText('Encuentro las fallas');
+  await expect(page.locator('#hero')).toContainText(
+    'Construyo herramientas e infraestructura'
+  );
   await expect(
     page.getByRole('complementary', { name: 'Veni a Ver para comercios' })
   ).toHaveCount(0);

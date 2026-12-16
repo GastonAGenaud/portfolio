@@ -11,6 +11,7 @@ const kind = {
 
 export const toSummary = (meta: SeriesMeta): PublicationSummary => ({
   slug: meta.slug,
+  day: meta.day,
   date: SERIES_DATE,
   readingMinutes: meta.minutes,
   kind: {

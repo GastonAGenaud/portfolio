@@ -18,7 +18,7 @@ test.describe('home (engineer persona)', () => {
     const hero = page.locator('#hero');
     await expect(hero).toContainText('Gaston Genaud');
     await expect(hero).toContainText(
-      'I catch failures before they reach your users'
+      'I build tools and infrastructure for automated testing'
     );
   });
 

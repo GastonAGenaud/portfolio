@@ -55,7 +55,9 @@ function Illustration({ name, play }: { name: string; play: boolean }) {
 export default function HomeProducts({ es }: { es: boolean }) {
   const reduced = useReducedMotion();
   const [override, setOverride] = useState<boolean>();
-  const play = override ?? !reduced;
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const play = override ?? (ready && !reduced);
   const products = [
     {
       title: 'Vení a Ver',

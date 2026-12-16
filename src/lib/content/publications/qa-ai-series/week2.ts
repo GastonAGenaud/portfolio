@@ -61,7 +61,7 @@ export const week2: SeriesGuide[] = [
         },
       },
       {
-        code: 'npx promptfoo eval -c evals/bug-triage.yaml --repeat 3\nnpx promptfoo view',
+        code: 'npx promptfoo eval -c evals/bug-triage.yaml --no-cache --repeat 3\nnpx promptfoo view',
         lang: 'bash',
       },
     ],
@@ -291,7 +291,7 @@ export const week2: SeriesGuide[] = [
         },
       },
       {
-        code: '{\n  "mcpServers": {\n    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] }\n  }\n}',
+        code: '{\n  "mcpServers": {\n    "playwright": { "command": "npx", "args": ["@playwright/mcp@0.0.87"] }\n  }\n}',
         lang: 'json',
         caption: {
           es: '.mcp.json',
@@ -519,7 +519,7 @@ export const week2: SeriesGuide[] = [
     },
     snippets: [
       {
-        code: '# Claude Code\nclaude mcp add playwright npx @playwright/mcp@latest\n\n# Any MCP client: .mcp.json\n# { "mcpServers": { "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] } } }',
+        code: '# Claude Code\nclaude mcp add playwright npx @playwright/mcp@0.0.87\n\n# For clients using mcpServers\n# { "mcpServers": { "playwright": { "command": "npx", "args": ["@playwright/mcp@0.0.87"] } } }',
         lang: 'bash',
         caption: {
           es: 'Conectar el servidor MCP',
@@ -753,7 +753,7 @@ export const week2: SeriesGuide[] = [
     },
     snippets: [
       {
-        code: 'npm i -D @playwright/test@latest\nnpx playwright install chromium\n\n# pick your agent loop\nnpx playwright init-agents --loop=claude\n# npx playwright init-agents --loop=vscode\n# npx playwright init-agents --loop=opencode',
+        code: 'npm i -D -E @playwright/test@1.66.0\nnpx playwright install chromium\n\n# pick your agent loop\nnpx playwright init-agents --loop=codex\n# npx playwright init-agents --loop=claude\n# npx playwright init-agents --loop=vscode\n# npx playwright init-agents --loop=opencode',
         lang: 'bash',
       },
     ],
