@@ -1,0 +1,57 @@
+name: Portfolio QA
+on:
+  pull_request:
+  push:
+    branches: [develop, codex/gg-playground]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: http://127.0.0.1:3471
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Start production build
+        run: |
+          set -euo pipefail
+          npm run start -- -H 127.0.0.1 -p 3471 > "$RUNNER_TEMP/portfolio.log" 2>&1 &
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 2 "$BASE_URL" -o /dev/null
+      - name: Playwright and axe
+        id: suite
+        run: npm run test:ci
+        env:
+          VERA_ENVIRONMENT: ci
+          VERA_URL: ${{ github.event_name == 'push' && github.ref == 'refs/heads/develop' && secrets.VERA_URL || '' }}
+          VERA_API_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/develop' && secrets.VERA_API_KEY || '' }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always() && steps.suite.outputs.artifact != ''
+        with:
+          name: ${{ steps.suite.outputs.artifact }}
+          path: vera-summary.json
+      - name: Lighthouse
+        if: always() && steps.suite.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          npx --yes lighthouse@13.8.0 "$BASE_URL/es/playground" --chrome-flags="--headless --no-sandbox" --quiet --only-categories=performance,accessibility,seo --output=json --output-path=./lighthouse.json
+          node scripts/check-lighthouse.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always() && hashFiles('lighthouse.json') != ''
+        with:
+          name: lighthouse
+          path: lighthouse.json

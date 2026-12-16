@@ -1,3 +1,4 @@
+'use client';
 import { footerSection } from '@/lib/content/footer';
 
 import Signature from '@/components/ui/Signature';
@@ -24,6 +25,12 @@ const Footer = () => {
           The Virginia ↗
         </a>
       </div>
+      <a
+        className="gg-link mr-4"
+        href={i18n.language === 'es' ? '/es/lab' : '/lab'}
+      >
+        Lab
+      </a>
       <SocialLinks className="flex justify-center gap-3 mb-3 md:hidden" />
       <a
         href={footerSection.link}

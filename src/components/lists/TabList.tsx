@@ -17,9 +17,13 @@ const contentVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.35, ease: 'easeOut' },
+    transition: { duration: 0.35, ease: 'easeOut' as const },
   },
-  exit: { opacity: 0, y: -10, transition: { duration: 0.2, ease: 'easeIn' } },
+  exit: {
+    opacity: 0,
+    y: -10,
+    transition: { duration: 0.2, ease: 'easeIn' as const },
+  },
 };
 
 const TabList = ({ experiences }: Props) => {

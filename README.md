@@ -76,14 +76,18 @@ A few frames — explore the full gallery in **Studio** mode on the site.
 
 ## 🛠️ Run it locally
 
-Built with **Next.js 13 (App Router) + TypeScript + Tailwind**, deployed on **Vercel**.
+Built with **Next.js 15 (App Router) + TypeScript + Tailwind**, deployed on **Vercel**.
 
 ```bash
 git clone https://github.com/GastonAGenaud/portfolio.git
 cd portfolio
-npm install
+nvm use
+npm ci
+npx playwright install chromium
 npm run dev   # → http://localhost:3000
 ```
+
+[QA Playground](https://gastongenaud.com/playground) runs two fixed, offline checkout scenarios in Chromium. The terminal answers questions using the public résumé, projects and guides. Run `npm run test:ci` against a local server using `BASE_URL`. See [QA reporting](scripts/qa-snapshot.md).
 
 ## 🔗 Let's connect
 

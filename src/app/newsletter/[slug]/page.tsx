@@ -5,12 +5,12 @@ import NewsletterArticle from '@/containers/newsletter/NewsletterArticle';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
-
-
-export const generateMetadata = ({ params }: Props): Metadata => {
-  const issue = getNewsletterIssue(params.slug);
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const issue = getNewsletterIssue((await params).slug);
   if (!issue) return {};
   return {
     title: `${issue.title} | Gaston Genaud`,
@@ -26,9 +26,9 @@ export const generateMetadata = ({ params }: Props): Metadata => {
   };
 };
 
-const Page = ({ params }: Props) => {
-  if (!getNewsletterIssue(params.slug)) notFound();
-  return <NewsletterArticle slug={params.slug} />;
+const Page = async ({ params }: Props) => {
+  if (!getNewsletterIssue((await params).slug)) notFound();
+  return <NewsletterArticle slug={(await params).slug} />;
 };
 
 export default Page;

@@ -72,6 +72,17 @@ export default function DevHome() {
           </a>
         </div>
       </section>
+      <div className="gg-row">
+        <a href={path('/playground')}>
+          {es
+            ? 'Ejecutar Playwright en QA Playground'
+            : 'Run Playwright in QA Playground'}{' '}
+          →
+        </a>
+        <a href={path('/contact') + '#interview'}>
+          {es ? 'Pedir entrevista' : 'Request an interview'} →
+        </a>
+      </div>
       <Experience />
       <div id="about" className="gg-row">
         <a id="skills" href={path('/cv')}>

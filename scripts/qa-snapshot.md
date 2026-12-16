@@ -1,18 +1,22 @@
 # Resultados de QA del portfolio
 
-El panel de /projects y /es/projects muestra una captura de la suite de Playwright del portfolio. La fecha corresponde al inicio de la corrida en UTC. Las pruebas simulan la API de contacto y no envían mensajes reales. La prueba táctil se omite en el proyecto de escritorio.
+El panel de proyectos y del Playground muestra el último resultado de GitHub Actions en `develop`. Si el resumen de CI no está disponible, usa la última verificación local. El historial del Playground se limita a diez ejecuciones en el navegador del visitante.
+
+El flujo `qa.yml` ejecuta Playwright, axe y Lighthouse. Para enviar la suite al servidor privado de VERA, se usan los secretos de Actions `VERA_URL` y `VERA_API_KEY` únicamente en pushes a `develop`. El panel público lee los totales de los artefactos de GitHub. No necesita credenciales de VERA.
+
+La fecha corresponde al inicio de la corrida en UTC. Las pruebas simulan la API de contacto y no envían mensajes reales. La prueba táctil se omite en el proyecto de escritorio.
 
 Para actualizar la captura, ejecutá la suite completa desde la raíz del repo, sin filtros. Usá una build local de producción y un entorno sin credenciales de VERA.
 
 ```sh
 set -euo pipefail
-yarn build
-yarn start -p 3471 &
+npm run build
+npm run start -- -p 3471 &
 server=$!
 trap 'kill "$server" 2>/dev/null || true' EXIT
 curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3471/ --output /dev/null
 report=$(mktemp)
-BASE_URL=http://127.0.0.1:3471 PLAYWRIGHT_JSON_OUTPUT_FILE="$report" yarn playwright test --reporter=list,json --workers=3 --retries=0
+BASE_URL=http://127.0.0.1:3471 PLAYWRIGHT_JSON_OUTPUT_FILE="$report" npx playwright test --reporter=list,json --workers=2 --retries=0
 node scripts/qa-snapshot.mjs "$report"
 rm "$report"
 ```

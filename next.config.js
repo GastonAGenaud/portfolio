@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
   reactStrictMode: true,
+  serverExternalPackages: ['playwright-core', '@sparticuz/chromium'],
+  outputFileTracingIncludes: {
+    '/api/playground': ['./node_modules/@sparticuz/chromium/bin/**'],
+  },
+  htmlLimitedBots: /.*/,
+
   // Subtitle tracks are crawled as standalone URLs and show up in Search
   // Console as "Crawled - currently not indexed". Mark them noindex.
   async headers() {

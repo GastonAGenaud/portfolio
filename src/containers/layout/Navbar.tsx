@@ -3,6 +3,7 @@ import { localPath, type Section, sections } from '@/lib/site';
 
 import { DarkModeButton } from '@/components';
 
+import Console from './Console';
 import Search from './Search';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -55,6 +56,7 @@ export default function Navbar() {
         Gaston Genaud
       </a>
       <div className="gg-controls">
+        <Console onOpen={() => setOpen(null)} />
         <Search onOpen={() => setOpen(null)} />
         <button
           type="button"
@@ -119,11 +121,12 @@ export default function Navbar() {
         </a>
         {link('/projects')}
         {link('/publications')}
-        {link('/lab')}
+        {link('/playground', 'QA Lab')}
         {link('/studio', 'Studio', 'persona-creative')}
         {link('/servicios', undefined, 'persona-services')}
         {link('/contact')}
         {link('/cv', 'CV')}
+        <span className="lg:hidden">{link('/lab')}</span>
         <DarkModeButton className="!p-2.5" />
       </nav>
     </header>

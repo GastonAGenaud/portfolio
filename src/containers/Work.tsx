@@ -1,18 +1,11 @@
 'use client';
 import { useProjectsSection } from '@/lib/content/projects';
-import results from '@/lib/content/qa-results.json';
 import { harness, localPath, vera } from '@/lib/site';
 
 import Pipeline from './Pipeline';
+import VeraPanel from './VeraPanel';
 import { useTranslation } from 'react-i18next';
 
-const runs: {
-  project: string;
-  date: string;
-  passed: number;
-  failed: number;
-  skipped: number;
-}[] = results;
 export default function Work() {
   const { i18n } = useTranslation(),
     es = i18n.language === 'es';
@@ -72,32 +65,7 @@ export default function Work() {
           </p>
         </details>
       </section>
-      <section id="qa" className="gg-section">
-        <h2 className="gg-sub">{es ? 'Resultados de QA' : 'QA results'}</h2>
-        <p>
-          {es
-            ? 'Última verificación local de la build de producción del portfolio. Playwright con el envío de contacto simulado.'
-            : 'Latest local check of the portfolio production build. Playwright with contact submission mocked.'}
-        </p>
-        {runs.map((run) => (
-          <div key={run.project} className="gg-result">
-            <b>{run.project}</b>
-            <span>
-              {run.passed} {es ? 'pasaron' : 'passed'} · {run.failed}{' '}
-              {es ? 'fallaron' : 'failed'} · {run.skipped}{' '}
-              {es ? 'omitidas' : 'skipped'}
-            </span>
-            <progress
-              aria-label={
-                run.project + (es ? ' · Pruebas aprobadas' : ' · Tests passed')
-              }
-              value={run.passed}
-              max={Math.max(1, run.passed + run.failed)}
-            />
-            <time>{run.date}</time>
-          </div>
-        ))}
-      </section>
+      <VeraPanel compact />
       <section className="gg-section">
         <h2 className="gg-sub">{es ? 'Más proyectos' : 'More projects'}</h2>
         {projects

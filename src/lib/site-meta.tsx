@@ -1,18 +1,18 @@
 import { seoData, socialLinks } from './content/portfolio';
-import { baseUrl, localPath, Section,sections } from './site';
+import { baseUrl, localPath, Section, sections } from './site';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 
-export const language = () =>
-  headers().get('x-portfolio-lang') === 'es' ? 'es' : 'en';
-export function pageMeta(
+export const language = async () =>
+  (await headers()).get('x-portfolio-lang') === 'es' ? 'es' : 'en';
+export async function pageMeta(
   path: string,
   name: string,
   description: string,
   image = seoData.image,
   date?: string
-): Metadata {
-  const es = language() === 'es';
+): Promise<Metadata> {
+  const es = (await language()) === 'es';
   const canonical = baseUrl + localPath(path, es);
   const title =
     path === '/' ? 'Gaston Genaud | ' + name : name + ' | Gaston Genaud';
@@ -39,17 +39,17 @@ export function pageMeta(
     twitter: { ...common, card: 'summary_large_image' },
   };
 }
-export function sectionMeta(path: Section) {
+export async function sectionMeta(path: Section) {
   const info = sections[path],
-    es = language() === 'es';
+    es = (await language()) === 'es';
   return pageMeta(
     path,
     info[es ? 1 : 0],
     info[es ? 3 : 2],
-    '/social/' + (path.slice(1) || 'dev') + '-' + language() + '.png'
+    '/social/' + (path.slice(1) || 'dev') + '-' + (await language()) + '.png'
   );
 }
-export function StructuredData({
+export async function StructuredData({
   article,
 }: {
   article?: {
@@ -72,7 +72,7 @@ export function StructuredData({
         '@type': 'TechArticle',
         ...article,
         author: person,
-        inLanguage: language(),
+        inLanguage: await language(),
       }
     : person;
   return (

@@ -87,13 +87,15 @@ const cardV = {
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: 'easeOut', delay: i * 0.1 },
+    transition: { duration: 0.5, ease: 'easeOut' as const, delay: i * 0.1 },
   }),
 };
 
 const FreeRoutines = () => {
   const { i18n } = useTranslation();
-  const lang: Lang = i18n.language?.toLowerCase().startsWith('en') ? 'en' : 'es';
+  const lang: Lang = i18n.language?.toLowerCase().startsWith('en')
+    ? 'en'
+    : 'es';
   const c = COPY[lang];
 
   return (
@@ -102,7 +104,7 @@ const FreeRoutines = () => {
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.55, ease: 'easeOut' }}
+        transition={{ duration: 0.55, ease: 'easeOut' as const }}
       >
         <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-accent">
           <Icon icon="ph:barbell-fill" width="15" />
@@ -111,7 +113,9 @@ const FreeRoutines = () => {
         <h2 className="mt-3 font-serif text-3xl tracking-tight text-dark-1 sm:text-4xl">
           {c.title}
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text">{c.intro}</p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text">
+          {c.intro}
+        </p>
       </motion.div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -140,7 +144,9 @@ const FreeRoutines = () => {
               />
             </div>
             <h3 className="mt-3 font-serif text-xl text-dark-1">{r.title}</h3>
-            <p className="mt-2 flex-1 text-xs leading-relaxed text-text">{r.desc}</p>
+            <p className="mt-2 flex-1 text-xs leading-relaxed text-text">
+              {r.desc}
+            </p>
             <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
               <span className="font-mono text-[10px] uppercase tracking-wide text-dark-3">
                 {c.days}
@@ -171,10 +177,19 @@ const FreeRoutines = () => {
             <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-dark-3">
               {c.nutrition}
             </span>
-            <Icon icon="tabler:salad" width="20" height="20" className="text-dark-3" />
+            <Icon
+              icon="tabler:salad"
+              width="20"
+              height="20"
+              className="text-dark-3"
+            />
           </div>
-          <h3 className="mt-3 font-serif text-xl text-dark-2">{c.dietsTitle}</h3>
-          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text">{c.dietsDesc}</p>
+          <h3 className="mt-3 font-serif text-xl text-dark-2">
+            {c.dietsTitle}
+          </h3>
+          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text">
+            {c.dietsDesc}
+          </p>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/[0.12] px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-dark-3">
             <Icon icon="tabler:clock" width="12" height="12" />
             {c.soon}

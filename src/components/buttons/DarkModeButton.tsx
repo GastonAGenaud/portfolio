@@ -20,7 +20,7 @@ const DarkModeButton = ({
   const { t } = useTranslation();
 
   const clickHandler = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    onClick && onClick(e);
+    onClick?.(e);
     toggle();
   };
 

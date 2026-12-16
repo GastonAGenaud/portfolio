@@ -5,10 +5,10 @@ import { language, pageMeta, StructuredData } from '@/lib/site-meta';
 import PublicationArticle from '@/containers/publications/PublicationArticle';
 
 import { notFound } from 'next/navigation';
-type Props = { params: { slug: string } };
-export function generateMetadata({ params }: Props) {
-  const p = getPublication(params.slug),
-    lang = language();
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props) {
+  const p = getPublication((await params).slug),
+    lang = await language();
   return p
     ? pageMeta(
         '/publications/' + p.slug,
@@ -19,9 +19,9 @@ export function generateMetadata({ params }: Props) {
       )
     : {};
 }
-export default function Page({ params }: Props) {
-  const p = getPublication(params.slug),
-    lang = language();
+export default async function Page({ params }: Props) {
+  const p = getPublication((await params).slug),
+    lang = await language();
   if (!p) notFound();
   return (
     <>

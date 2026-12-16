@@ -1,6 +1,7 @@
 'use client';
-import { ShowLottie, Link, ListItem, Carousel } from '@/components';
 import { getId } from '@/lib/utils/helper';
+
+import { Carousel, Link, ListItem, ShowLottie } from '@/components';
 
 import { useLifeProjectsSection } from '../lib/content/life-projects';
 import { getSectionAnimation } from '../styles/animations';
@@ -16,14 +17,30 @@ const lotties = [
 
 const tabContentVariants = {
   hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
-  exit: { opacity: 0, y: -10, transition: { duration: 0.2, ease: 'easeIn' } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: 'easeOut' as const },
+  },
+  exit: {
+    opacity: 0,
+    y: -10,
+    transition: { duration: 0.2, ease: 'easeIn' as const },
+  },
 };
 
 const lottieVariants = {
   hidden: { opacity: 0, scale: 0.95 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: 'easeOut' } },
-  exit: { opacity: 0, scale: 0.95, transition: { duration: 0.2, ease: 'easeIn' } },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.4, ease: 'easeOut' as const },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.95,
+    transition: { duration: 0.2, ease: 'easeIn' as const },
+  },
 };
 
 const LifeProjects = () => {
@@ -51,7 +68,9 @@ const LifeProjects = () => {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className={images && images.length > 0 ? 'w-full max-w-[340px]' : ''}
+              className={
+                images && images.length > 0 ? 'w-full max-w-[340px]' : ''
+              }
             >
               {images && images.length > 0 ? (
                 <Carousel images={images} alt={`${company} build photo`} />

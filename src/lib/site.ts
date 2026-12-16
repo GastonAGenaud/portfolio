@@ -1,4 +1,10 @@
 export const sections = {
+  '/playground': [
+    'QA Playground',
+    'QA Playground',
+    'Run Playwright in Chromium, inspect results and diagnose a checkout regression.',
+    'Ejecutá Playwright en Chromium y detectá una regresión en el carrito.',
+  ],
   '/': [
     'Senior SDET, QA Lead & DevOps Engineer',
     'Senior SDET, QA Lead y DevOps Engineer',

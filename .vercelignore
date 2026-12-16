@@ -4,3 +4,6 @@ blob-report/
 coverage/
 *.tsbuildinfo
 .env*.local
+
+vera-summary.json
+lighthouse.json

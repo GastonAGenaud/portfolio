@@ -1,11 +1,20 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export default function Pipeline({ compact = false }: { compact?: boolean }) {
   const { i18n } = useTranslation(),
     es = i18n.language === 'es';
   const [stage, select] = useState(1);
+  const [playing, play] = useState(false);
+  useEffect(() => {
+    if (!playing) return;
+    const id = setTimeout(() => {
+      if (stage < 3) select(stage + 1);
+      else play(false);
+    }, 1800);
+    return () => clearTimeout(id);
+  }, [playing, stage]);
   const steps = [
     [
       'GitHub Actions',
@@ -36,7 +45,10 @@ export default function Pipeline({ compact = false }: { compact?: boolean }) {
     <button
       type="button"
       aria-pressed={stage === index}
-      onClick={() => select(index)}
+      onClick={() => {
+        play(false);
+        select(index);
+      }}
     >
       {steps[index][0]}
     </button>
@@ -55,7 +67,7 @@ export default function Pipeline({ compact = false }: { compact?: boolean }) {
           : 'Parallel execution'}{' '}
         · AWS
       </div>
-      <div className="gg-pipe">
+      <div className={playing ? 'gg-pipe active' : 'gg-pipe'} data-step={stage}>
         {node(0)}
         <i />
         {node(1)}
@@ -80,6 +92,22 @@ export default function Pipeline({ compact = false }: { compact?: boolean }) {
         {node(3)}
       </div>
       <p aria-live="polite">{steps[stage][1]}</p>
+      <button
+        className="flow-play"
+        type="button"
+        onClick={() => {
+          if (!playing) select(0);
+          play(!playing);
+        }}
+      >
+        {playing
+          ? es
+            ? 'Pausar'
+            : 'Pause'
+          : es
+          ? 'Animar arquitectura AWS'
+          : 'Animate AWS architecture'}
+      </button>
     </div>
   );
 }

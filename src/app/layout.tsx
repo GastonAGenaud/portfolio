@@ -11,6 +11,7 @@ import Provider from '@/locales/Provider';
 
 import '../styles/globals.css';
 import '../styles/portfolio.css';
+import '../styles/qa.css';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 
@@ -75,23 +76,23 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const path = headers().get('x-portfolio-path');
+  const path = (await headers()).get('x-portfolio-path');
   const initialPersona: Persona =
     path === '/studio'
       ? 'creative'
       : path === '/servicios'
       ? 'services'
       : 'engineer';
-  const lang = language();
+  const lang = await language();
   return (
     <html
       lang={lang}
-      className="scroll-smooth motion-reduce:scroll-auto"
+      className="dark scroll-smooth motion-reduce:scroll-auto"
       data-persona={initialPersona}
       suppressHydrationWarning
     >

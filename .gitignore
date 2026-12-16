@@ -40,3 +40,6 @@ next-env.d.ts
 /blob-report/
 # Local AI runtime state
 .atl/
+
+/vera-summary.json
+/lighthouse.json

@@ -1,8 +1,7 @@
 'use client';
-import { TabList } from '@/components';
-
 import { useExperienceSection } from '../lib/content/experience';
 import { getSectionAnimation } from '../styles/animations';
+import Timeline from './Timeline';
 import { motion } from 'framer-motion';
 
 const Experience = () => {
@@ -13,7 +12,7 @@ const Experience = () => {
       {...getSectionAnimation}
     >
       <h2 className="heading-secondary">{useExperienceSection().title}</h2>
-      <TabList experiences={useExperienceSection().experiences} />
+      <Timeline />
     </motion.section>
   );
 };

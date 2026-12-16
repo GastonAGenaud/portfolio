@@ -18,7 +18,7 @@ export default function Provider({
       resources: { en: { translation: en }, es: { translation: es } },
       lng: lang,
       fallbackLng: 'en',
-      initImmediate: false,
+      initAsync: false,
       interpolation: { escapeValue: false },
     });
     return instance;

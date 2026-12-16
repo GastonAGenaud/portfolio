@@ -1,0 +1,336 @@
+.career {
+  display: grid;
+  grid-template-columns: minmax(180px, 26%) 1fr;
+  gap: clamp(24px, 5vw, 66px);
+}
+.career-order,
+.flow-play {
+  min-height: 44px;
+  color: var(--color-accent);
+  font-size: 14px;
+}
+.flow-play {
+  background: var(--color-bg);
+  padding: 0 14px;
+  border-radius: 6px;
+}
+.career ol {
+  margin: 12px 6px;
+  border-left: 1px solid var(--color-dark-3);
+}
+.career li button {
+  display: grid;
+  text-align: left;
+  position: relative;
+  color: var(--color-dark-2);
+  padding: 10px 0 10px 24px;
+  line-height: 1.4;
+  width: 100%;
+}
+.career li button::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 17px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid currentColor;
+  background: var(--color-bg);
+  border-radius: 50%;
+}
+.career button[aria-pressed='true'],
+.career button:hover,
+.career h3 a {
+  color: var(--color-accent);
+}
+.career button[aria-pressed='true']::before {
+  background: currentColor;
+}
+.career button span,
+.qa-history,
+.qa-dot,
+.qa-list li > span:last-child,
+.qa-status {
+  font: 14px/1.6 ui-monospace, monospace;
+}
+.career h3,
+.qa-heading,
+.qa-console h2 {
+  font-size: clamp(21px, 2.4vw, 30px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.career h3 {
+  margin: 12px 0 22px;
+}
+.career ul {
+  list-style: disc;
+  padding-left: 1.2em;
+  line-height: 1.6;
+  color: var(--color-dark-2);
+}
+.career ul li + li {
+  margin-top: 12px;
+}
+.career-body {
+  padding-top: 12px;
+}
+.gg-pipe[data-step='2'] .gg-pods span {
+  color: var(--color-accent);
+  border-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gg-pipe.active path {
+    stroke-dasharray: 6 5;
+    animation: qa-flow 0.85s linear infinite;
+  }
+  @keyframes qa-flow {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+}
+.interview {
+  grid-column: 1/-1;
+  border-block: 1px solid var(--color-dark-3);
+  padding: 14px 0 24px;
+  min-width: 0;
+}
+.interview legend {
+  color: var(--color-accent);
+  padding-right: 12px;
+}
+.interview .gg-form,
+.interview p[aria-live] {
+  margin-top: 18px;
+}
+.gg-form label,
+.gg-form input {
+  min-width: 0;
+}
+.qa-lead {
+  max-width: 65ch;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.5;
+  color: var(--color-dark-2);
+}
+.qa-console,
+.gg-terminal {
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid var(--color-dark-3);
+  background: var(--color-bg-secondary);
+  border-radius: 12px;
+}
+.qa-console {
+  margin-top: 36px;
+  color: var(--color-dark-1);
+}
+.qa-controls,
+.qa-status,
+.terminal-keys,
+.gg-terminal form,
+.qa-history li,
+.qa-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.qa-controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-left: auto;
+  min-height: 44px;
+}
+.qa-controls input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+.qa-note,
+.qa-list p,
+.gg-terminal p,
+.vera-panel p,
+.qa-history,
+.qa-list li > span:last-child {
+  color: var(--color-dark-2);
+}
+.qa-note,
+.qa-heading {
+  margin: 22px 0 12px;
+}
+.qa-status {
+  padding: 12px 0;
+  color: var(--color-accent);
+  border-bottom: 1px solid var(--color-dark-3);
+}
+.qa-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-dark-3);
+}
+.qa-list p {
+  font-size: 14px;
+}
+.qa-dot {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+}
+[data-status='passed'] .qa-dot {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+[data-status='failed'] .qa-dot {
+  background: #ffb28e;
+  color: #301a16;
+  font-size: 22px;
+}
+.qa-list + .qa-controls {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.qa-console pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.vera-panel .gg-sub {
+  margin: 0;
+}
+.vera-panel .qa-controls {
+  margin-bottom: 16px;
+}
+.qa-summary {
+  margin: 18px 0;
+  gap: 20px;
+  justify-content: flex-start;
+}
+.qa-summary b {
+  display: grid;
+  font-size: clamp(18px, 3vw, 32px);
+  color: var(--color-accent);
+}
+.qa-summary small {
+  font-size: 14px;
+  color: var(--color-dark-2);
+  font-weight: 400;
+}
+.qa-history li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-dark-3);
+}
+.qa-history,
+.vera-panel .gg-primary {
+  margin-bottom: 24px;
+}
+.gg-terminal[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 85dvh;
+  font-size: 16px;
+}
+.terminal-keys {
+  gap: 6px;
+  justify-content: flex-start;
+  font: 14px ui-monospace, monospace;
+}
+.terminal-keys button {
+  padding-inline: 8px;
+  border: 1px solid var(--color-dark-3);
+  border-radius: 6px;
+}
+.console-log {
+  overflow: auto;
+  overflow-wrap: anywhere;
+  min-height: 32px;
+  scrollbar-gutter: stable;
+}
+.console-log b {
+  color: var(--color-accent);
+  font: 16px/2 ui-monospace, monospace;
+}
+.gg-terminal form {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.gg-terminal input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: var(--color-bg);
+  border-radius: 6px;
+}
+.gg-controls .gg-terminal .gg-primary:hover {
+  color: var(--color-bg);
+}
+@media (max-width: 700px) {
+  .career {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .career > div,
+  .career article {
+    min-width: 0;
+  }
+  .career ol {
+    display: flex;
+    overflow: auto;
+    gap: 12px;
+    margin: 0;
+    border-left: none;
+  }
+  .career li button {
+    white-space: nowrap;
+    padding: 8px 6px;
+    border-bottom: 2px solid transparent;
+  }
+  .career button[aria-pressed='true'] {
+    border-bottom-color: currentColor;
+  }
+  .career li button::before {
+    display: none;
+  }
+  .qa-controls label {
+    margin: 0;
+  }
+  .qa-list li {
+    gap: 9px;
+  }
+  .qa-list li > span:last-child {
+    grid-column: 2;
+  }
+  .qa-history li {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .gg-terminal .gg-primary {
+    padding: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .gg-bar {
+    gap: 2px;
+  }
+  .gg-bar .gg-brand {
+    font-size: 16px;
+  }
+  .qa-summary {
+    gap: 12px;
+  }
+}
+
+.qa-controls .gg-primary:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}

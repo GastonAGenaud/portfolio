@@ -29,6 +29,7 @@ export default defineConfig({
   retries: 1,
   reporter: [
     ['list'],
+    ['./scripts/vera-summary.mjs'],
     ['html', { open: 'never' }],
     [
       '@vera/playwright-reporter',
@@ -55,8 +56,8 @@ export default defineConfig({
     ? undefined
     : {
         command: isCI
-          ? `yarn build && yarn start -p ${PORT}`
-          : `yarn dev -p ${PORT}`,
+          ? `npm run build && npm run start -- -p ${PORT}`
+          : `npm run dev -- -p ${PORT}`,
         url: baseURL,
         reuseExistingServer: !isCI,
         timeout: 180_000,

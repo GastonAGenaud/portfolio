@@ -14,11 +14,33 @@ export async function POST(req) {
     )
       return NextResponse.json({ error: 'Invalid fields' }, { status: 400 });
     const { name, email, subject, message } = input;
+    const isInterview = subject === 'Interview';
+    const start = new Date(input.startAt);
+    if (
+      isInterview &&
+      (typeof input.startAt !== 'string' ||
+        !Number.isFinite(start.getTime()) ||
+        start.getTime() <= Date.now() ||
+        !['15', '30', '45', '60'].includes(input.minutes))
+    )
+      return NextResponse.json({ error: 'Invalid time' }, { status: 400 });
     const parsedBody = {
       name,
       email,
       subject,
-      message,
+      message: isInterview
+        ? [
+            'Entrevista solicitada · pendiente de confirmación',
+            start.toLocaleString('es-AR', {
+              timeZone: 'America/Argentina/Buenos_Aires',
+            }) +
+              ' Buenos Aires · ' +
+              input.minutes +
+              ' min',
+            start.toISOString(),
+            message,
+          ].join('\n')
+        : message,
       company:
         typeof input.company === 'string' && input.company.trim()
           ? input.company.trim()

@@ -1,16 +1,23 @@
 'use client';
 import { author } from '@/lib/content/portfolio';
 
+import Interview from '@/containers/Interview';
 import { record } from '@/containers/Metrics';
 import SectionPage from '@/containers/SectionPage';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export default function Contact() {
   const { i18n } = useTranslation(),
     es = i18n.language === 'es';
   const [state, setState] = useState('idle');
+  const [subject, setSubject] = useState('Job offer');
+  const interview = subject === 'Interview';
+  const [requested, setRequested] = useState(false);
+  useEffect(() => {
+    if (location.hash === '#interview') setSubject('Interview');
+  }, []);
   async function submit(e) {
     e.preventDefault();
     if (state === 'sending') return;
@@ -24,7 +31,9 @@ export default function Contact() {
         body: JSON.stringify(data),
       });
       if (!response.ok) throw new Error();
+      setRequested(interview);
       form.reset();
+      setSubject('Job offer');
       setState('sent');
       record('contact_sent');
     } catch {
@@ -63,7 +72,12 @@ export default function Contact() {
         </label>
         <label>
           {es ? 'Asunto' : 'Subject'}
-          <select name="subject">
+          <select
+            name="subject"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+          >
+            <option value="Interview">{es ? 'Entrevista' : 'Interview'}</option>
             <option value="Job offer">
               {es ? 'Propuesta laboral' : 'Job offer'}
             </option>
@@ -74,6 +88,7 @@ export default function Contact() {
             <option value="Other">{es ? 'Otro' : 'Other'}</option>
           </select>
         </label>
+        {interview && <Interview es={es} />}
         <label className="col-span-full">
           {es ? 'Mensaje' : 'Message'} *
           <textarea name="message" rows={5} maxLength={4000} required />
@@ -87,6 +102,10 @@ export default function Contact() {
             ? es
               ? 'Enviando…'
               : 'Sending…'
+            : interview
+            ? es
+              ? 'Pedir entrevista'
+              : 'Request interview'
             : es
             ? 'Enviar mensaje'
             : "Let's Talk"}
@@ -97,7 +116,11 @@ export default function Contact() {
               ? 'No pude enviar el mensaje. Volvé a intentar o escribime por email.'
               : 'There was an error sending the message. Try again or email me.'
             : state === 'sent'
-            ? es
+            ? requested
+              ? es
+                ? 'Pedido enviado. Esperá la confirmación por correo.'
+                : 'Request sent. Please wait for email confirmation.'
+              : es
               ? '¡Gracias! Recibí tu mensaje.'
               : 'Success! Thank you!'
             : ''}
