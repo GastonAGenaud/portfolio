@@ -117,7 +117,8 @@ const Publications = () => {
         {visible.map((p) => (
           <Link
             key={p.slug}
-            href={`/publications/${p.slug}`}
+            prefetch={false}
+            href={`${lang === 'es' ? '/es' : ''}/publications/${p.slug}`}
             className="flex flex-col overflow-hidden transition-all duration-200 border rounded-md shadow-xl group bg-bg-secondary border-dark-3/30 hover:border-accent hover:-translate-y-1 focus:border-accent focus:outline-none dark:shadow-2xl"
           >
             {p.cover && (

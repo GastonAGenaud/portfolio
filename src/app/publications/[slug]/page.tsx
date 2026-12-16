@@ -1,46 +1,43 @@
-import { getPublication, publications } from '@/lib/content/publications';
+import { getPublication } from '@/lib/content/publications';
+import { baseUrl, localPath } from '@/lib/site';
+import { language, pageMeta, StructuredData } from '@/lib/site-meta';
 
 import PublicationArticle from '@/containers/publications/PublicationArticle';
 
-import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-
 type Props = { params: { slug: string } };
-
-export const generateStaticParams = () =>
-  publications.map(({ slug }) => ({ slug }));
-
-export const generateMetadata = ({ params }: Props): Metadata => {
-  const publication = getPublication(params.slug);
-  if (!publication) return {};
-  return {
-    title: `${publication.title.en} | Gaston Genaud`,
-    description: publication.summary.en,
-    alternates: { canonical: `/publications/${publication.slug}` },
-    openGraph: {
-      type: 'article',
-      title: publication.title.en,
-      description: publication.summary.en,
-      publishedTime: publication.date,
-      ...(publication.cover && {
-        images: [{ url: publication.cover.en, width: 1200, height: 630 }],
-      }),
-    },
-    ...(publication.cover && {
-      twitter: {
-        card: 'summary_large_image',
-        title: publication.title.en,
-        description: publication.summary.en,
-        images: [publication.cover.en],
-      },
-    }),
-  };
-};
-
-const Page = ({ params }: Props) => {
-  const publication = getPublication(params.slug);
-  if (!publication) notFound();
-  return <PublicationArticle publication={publication} />;
-};
-
-export default Page;
+export function generateMetadata({ params }: Props) {
+  const p = getPublication(params.slug),
+    lang = language();
+  return p
+    ? pageMeta(
+        '/publications/' + p.slug,
+        p.title[lang],
+        p.summary[lang],
+        p.cover?.[lang] || '/social/publications-' + lang + '.png',
+        p.date
+      )
+    : {};
+}
+export default function Page({ params }: Props) {
+  const p = getPublication(params.slug),
+    lang = language();
+  if (!p) notFound();
+  return (
+    <>
+      <StructuredData
+        article={{
+          headline: p.title[lang],
+          datePublished: p.date,
+          description: p.summary[lang],
+          url: baseUrl + localPath('/publications/' + p.slug, lang === 'es'),
+          image: new URL(
+            p.cover?.[lang] || '/social/publications-' + lang + '.png',
+            baseUrl
+          ).href,
+        }}
+      />
+      <PublicationArticle publication={p} />
+    </>
+  );
+}

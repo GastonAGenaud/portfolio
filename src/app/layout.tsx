@@ -1,14 +1,18 @@
-import { FEATURES } from '@/lib/config/features';
 import { seoData } from '@/lib/content/portfolio';
 import PersonaProvider, { type Persona } from '@/lib/hooks/use-persona';
 import ThemeProvider from '@/lib/hooks/use-theme';
+import { language } from '@/lib/site-meta';
 import fontVariables from '@/lib/utils/fonts';
 
 import Cursor from '@/components/ui/Cursor';
+import Metrics from '@/containers/Metrics';
+
+import Provider from '@/locales/Provider';
 
 import '../styles/globals.css';
+import '../styles/portfolio.css';
 import type { Metadata } from 'next';
-import { cookies } from 'next/headers';
+import { headers } from 'next/headers';
 
 export const metadata: Metadata = {
   title: seoData.title,
@@ -76,21 +80,17 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Resolve the persona on the server from the cookie so the SSR HTML matches
-  // the client's first render (no hydration mismatch for returning Studio users).
-  const cookiePersona = cookies().get('persona')?.value;
+  const path = headers().get('x-portfolio-path');
   const initialPersona: Persona =
-    cookiePersona === 'creative'
+    path === '/studio'
       ? 'creative'
-      : cookiePersona === 'services'
+      : path === '/servicios'
       ? 'services'
-      : cookiePersona === 'training' && FEATURES.sport
-      ? 'training'
       : 'engineer';
-
+  const lang = language();
   return (
     <html
-      lang="en"
+      lang={lang}
       className="scroll-smooth motion-reduce:scroll-auto"
       data-persona={initialPersona}
       suppressHydrationWarning
@@ -99,10 +99,16 @@ export default function RootLayout({
         <script src="/scripts/no-flash.js" async />
       </head>
       <body className={`text-text bg-bg ${fontVariables}`}>
+        <a className="gg-skip" href="#main">
+          {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+        </a>
+        <Metrics />
         <Cursor className="hidden dark:lg:block" />
-        <PersonaProvider initialPersona={initialPersona}>
-          <ThemeProvider>{children}</ThemeProvider>
-        </PersonaProvider>
+        <Provider lang={lang}>
+          <PersonaProvider initialPersona={initialPersona}>
+            <ThemeProvider>{children}</ThemeProvider>
+          </PersonaProvider>
+        </Provider>
       </body>
     </html>
   );

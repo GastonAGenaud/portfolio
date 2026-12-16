@@ -75,7 +75,7 @@ const Newsletter = () => {
         {issues.map((issue) => (
           <Link
             key={issue.slug}
-            href={`/newsletter/${issue.slug}`}
+            href={`${lang === 'es' ? '/es' : ''}/newsletter/${issue.slug}`}
             lang={issue.lang}
             className="flex flex-col gap-3 p-6 transition-all duration-200 border rounded-md shadow-xl group bg-bg-secondary border-dark-3/30 hover:border-accent hover:-translate-y-1 focus:border-accent focus:outline-none dark:shadow-2xl"
           >

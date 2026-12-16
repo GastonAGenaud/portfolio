@@ -58,6 +58,7 @@ export default function PersonaProvider({
     // Persist to a cookie so the next server render resolves the same persona.
     document.cookie = `${PERSONA_COOKIE}=${persona}; path=/; max-age=${PERSONA_MAX_AGE}; SameSite=Lax`;
     document.documentElement.dataset.persona = persona;
+    document.documentElement.dataset.hydrated = 'true';
   }, [persona]);
 
   return (

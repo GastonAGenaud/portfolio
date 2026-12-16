@@ -32,9 +32,46 @@ const Placeholder = ({ index }: { index: number }) => (
   </div>
 );
 
+const collections = [
+  ['All', 'Todas'],
+  ['Portraits', 'Retratos'],
+  ['Travel', 'Viajes'],
+  ['Landscapes', 'Paisajes'],
+  ['BA Cup', 'BA Cup'],
+  ['Details', 'Detalles'],
+];
+function photoGroup(id: string) {
+  if (id.startsWith('c')) return 4;
+  const n = Number(id.slice(1));
+  if (id.startsWith('v')) return 5;
+  if (
+    n < 10 ||
+    (n >= 79 && n <= 94) ||
+    [45, 46, 52, 53, 54, 55, 61, 63, 64].includes(n)
+  )
+    return 1;
+  if (n <= 35 || [65, 66, 67].includes(n)) return 2;
+  if ((n >= 39 && n <= 71) || n === 95) return 3;
+  return 5;
+}
 const Gallery = () => {
-  const { t } = useTranslation();
-  const photos = creativePhotos;
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language === 'es' ? 1 : 0;
+  const [group, setGroup] = useState(0);
+  const photos = useMemo(
+    () =>
+      creativePhotos
+        .map((p) => ({
+          ...p,
+          alt:
+            collections[photoGroup(p.id)][lang] +
+            ' · ' +
+            p.id.slice(1) +
+            ' · Gaston Genaud',
+        }))
+        .filter((p) => group === 0 || photoGroup(p.id) === group),
+    [group, lang]
+  );
   const real = photos.filter((p) => p.src);
   const featured = useMemo(() => photos.filter((p) => p.stage), [photos]);
   const [active, setActive] = useState<number | null>(null);
@@ -107,11 +144,36 @@ const Gallery = () => {
         </a>
       </div>
 
-      <GalleryShowcase
-        photos={featured}
-        paused={active !== null}
-        onOpen={(photo) => setActive(real.findIndex((r) => r.id === photo.id))}
-      />
+      <div
+        className="flex flex-wrap gap-3 mb-7"
+        role="group"
+        aria-label={lang ? 'Series de fotos' : 'Photo collections'}
+      >
+        {collections.map((labels, index) => (
+          <button
+            type="button"
+            key={labels[0]}
+            className="min-h-[44px] px-3 border-b border-transparent aria-pressed:border-accent aria-pressed:text-accent hover:text-accent"
+            onClick={() => {
+              setActive(null);
+              setGroup(index);
+            }}
+            aria-pressed={group === index}
+          >
+            {labels[lang]}
+          </button>
+        ))}
+      </div>
+      {featured.length > 0 && (
+        <GalleryShowcase
+          key={group}
+          photos={featured}
+          paused={active !== null}
+          onOpen={(photo) =>
+            setActive(real.findIndex((r) => r.id === photo.id))
+          }
+        />
+      )}
 
       <div className="gap-3 [column-fill:_balance] sm:gap-4 columns-2 md:columns-3">
         {photos.map((photo, i) => {
@@ -141,11 +203,9 @@ const Gallery = () => {
                   width={photo.w}
                   height={photo.h}
                   aria-label={photo.alt}
-                  autoPlay
                   muted
-                  loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               ) : photo.src ? (

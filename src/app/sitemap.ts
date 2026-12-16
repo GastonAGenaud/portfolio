@@ -1,26 +1,23 @@
 import { newsletterIssues } from '@/lib/content/newsletter';
-import { seoData } from '@/lib/content/portfolio';
 import { publications } from '@/lib/content/publications';
+import { baseUrl, localPath, sections } from '@/lib/site';
 
 import type { MetadataRoute } from 'next';
-
-const base = seoData.url.replace(/\/$/, '');
-
-const sitemap = (): MetadataRoute.Sitemap => [
-  { url: `${base}/`, changeFrequency: 'weekly', priority: 1 },
-  { url: `${base}/contact`, changeFrequency: 'yearly', priority: 0.5 },
-  ...publications.map((p) => ({
-    url: `${base}/publications/${p.slug}`,
-    lastModified: p.date,
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
-  })),
-  ...newsletterIssues.map((issue) => ({
-    url: `${base}/newsletter/${issue.slug}`,
-    lastModified: issue.date,
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  })),
-];
-
-export default sitemap;
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    ...[false, true].flatMap((es) => [
+      ...Object.keys(sections).map((path) => ({
+        url: baseUrl + localPath(path, es),
+        priority: path === '/' ? 1 : 0.8,
+      })),
+      ...publications.map((p) => ({
+        url: baseUrl + localPath('/publications/' + p.slug, es),
+        lastModified: p.date,
+      })),
+    ]),
+    ...newsletterIssues.map((p) => ({
+      url: baseUrl + '/newsletter/' + p.slug,
+      lastModified: p.date,
+    })),
+  ];
+}

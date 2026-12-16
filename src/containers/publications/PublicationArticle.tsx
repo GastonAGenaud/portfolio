@@ -29,7 +29,7 @@ const PublicationArticle = ({ publication }: { publication?: Publication }) => {
     <Layout>
       <article className="max-w-3xl pt-32 pb-24 mx-auto md:pt-40">
         <Link
-          href="/#publications"
+          href={lang === 'es' ? '/es/publications' : '/publications'}
           className="font-mono text-sm text-accent hover:underline"
         >
           ← {t(tokens.publicationsSectionType.back)}

@@ -1,4 +1,4 @@
-import { getNewsletterIssue, newsletterIssues } from '@/lib/content/newsletter';
+import { getNewsletterIssue } from '@/lib/content/newsletter';
 
 import NewsletterArticle from '@/containers/newsletter/NewsletterArticle';
 
@@ -7,8 +7,7 @@ import { notFound } from 'next/navigation';
 
 type Props = { params: { slug: string } };
 
-export const generateStaticParams = () =>
-  newsletterIssues.map(({ slug }) => ({ slug }));
+
 
 export const generateMetadata = ({ params }: Props): Metadata => {
   const issue = getNewsletterIssue(params.slug);

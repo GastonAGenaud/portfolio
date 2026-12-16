@@ -1,10 +1,15 @@
 import { expect, open, test } from './fixtures';
+async function switchTo(page: import('@playwright/test').Page, mode: string) {
+  const menu = page.locator('[aria-controls=navigation]');
+  if (await menu.isVisible()) await menu.click();
+  await page.getByTestId('persona-' + mode).click();
+}
 
 test.describe('persona switch', () => {
   test('studio shows the gallery', async ({ page }) => {
     await open(page);
 
-    await page.getByTestId('persona-creative').click();
+    await switchTo(page, 'creative');
 
     await expect(page.locator('html')).toHaveAttribute(
       'data-persona',
@@ -16,7 +21,7 @@ test.describe('persona switch', () => {
 
   test('studio opens with the photographer hero', async ({ page }) => {
     await open(page);
-    await page.getByTestId('persona-creative').click();
+    await switchTo(page, 'creative');
 
     await expect(
       page.getByRole('heading', { level: 1, name: /I shoot/ })
@@ -26,7 +31,7 @@ test.describe('persona switch', () => {
     // The preloader releases the page once the photos are in.
     await expect(page.locator('[data-split-reveal-overlay]')).toHaveCount(0);
     await expect(
-      page.getByRole('link', { name: 'Write to me.' })
+      page.getByRole('link', { name: 'Book a photo session' })
     ).toHaveAttribute('href', /^mailto:/);
   });
 
@@ -36,7 +41,7 @@ test.describe('persona switch', () => {
   }) => {
     test.skip(!hasTouch, 'Tap-to-drop only applies to touch screens.');
     await open(page);
-    await page.getByTestId('persona-creative').click();
+    await switchTo(page, 'creative');
     await expect(page.locator('[data-split-reveal-overlay]')).toHaveCount(0);
 
     const droppedPhotos = () =>
@@ -55,7 +60,7 @@ test.describe('persona switch', () => {
   test('services shows the offer and client cases', async ({ page }) => {
     await open(page);
 
-    await page.getByTestId('persona-services').click();
+    await switchTo(page, 'services');
 
     await expect(
       page.getByRole('heading', { name: /Four services, one goal/ })
@@ -69,7 +74,7 @@ test.describe('persona switch', () => {
 
   test('services shows the Veni a Ver sites and offer', async ({ page }) => {
     await open(page);
-    await page.getByTestId('persona-services').click();
+    await switchTo(page, 'services');
 
     for (const site of ['La Tolva', 'Óptica La Rochelle']) {
       await expect(
@@ -113,7 +118,7 @@ test.describe('persona switch', () => {
 
   test('services filters cases by industry', async ({ page }) => {
     await open(page);
-    await page.getByTestId('persona-services').click();
+    await switchTo(page, 'services');
 
     const filters = page.getByRole('group', {
       name: 'Filter cases by industry',
@@ -138,10 +143,10 @@ test.describe('persona switch', () => {
 
   test('selected persona survives a reload', async ({ page }) => {
     await open(page);
-    await page.getByTestId('persona-services').click();
+    await switchTo(page, 'services');
     await expect(page.getByTestId('persona-services')).toHaveAttribute(
-      'aria-selected',
-      'true'
+      'aria-current',
+      'page'
     );
 
     await page.reload();

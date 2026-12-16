@@ -9,7 +9,7 @@ const Experience = () => {
   return (
     <motion.section
       id="experience"
-      className="max-w-3xl py-32 mx-auto"
+      className="gg-section"
       {...getSectionAnimation}
     >
       <h2 className="heading-secondary">{useExperienceSection().title}</h2>

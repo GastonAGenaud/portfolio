@@ -21,6 +21,7 @@ import {
   type CSSProperties,
   type ReactNode,
   type RefObject,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -53,7 +54,7 @@ const TRAIL_IMAGES = [
   '76',
 ].map((id) => `/gallery/hero/trail-${id}.webp`);
 const PRINT_IMAGES = PRINTS.map((id) => `/gallery/hero/print-${id}.webp`);
-const PRELOAD_IMAGES = [AVATAR, ...PRINT_IMAGES, ...TRAIL_IMAGES];
+const PRELOAD_IMAGES = [AVATAR, PRINT_IMAGES[0]];
 
 const TONE = {
   mute: 'text-text',
@@ -279,6 +280,12 @@ export default function PhotographerHero() {
   const captionRef = useRef<HTMLDivElement>(null);
   const [preloaderDone, setPreloaderDone] = useState(false);
 
+  // Secondary photos should never delay access to the gallery.
+  useEffect(() => {
+    if (preloaderDone) return;
+    const release = window.setTimeout(() => setPreloaderDone(true), 1800);
+    return () => window.clearTimeout(release);
+  }, [preloaderDone]);
   const items = useMemo<PortfolioItem[]>(
     () =>
       PRINTS.map((id, i) => ({
@@ -346,20 +353,25 @@ export default function PhotographerHero() {
         </CardStack>
       </section>
 
-      <SplitReveal
-        backgroundColor={CANVAS}
-        foregroundColor={INK}
-        zIndex={120}
-        lockScroll
-        onComplete={() => setPreloaderDone(true)}
-      >
-        <SplitReveal.Images urls={PRELOAD_IMAGES} />
-        <SplitReveal.Overlay>
-          <SplitReveal.Shutter side="top" />
-          <SplitReveal.Shutter side="bottom" />
-          <SplitReveal.Progress />
-        </SplitReveal.Overlay>
-      </SplitReveal>
+      {!preloaderDone && (
+        <SplitReveal
+          revealDuration={0.45}
+          progressFadeMs={140}
+          holdMs={60}
+          backgroundColor={CANVAS}
+          foregroundColor={INK}
+          zIndex={120}
+          lockScroll
+          onComplete={() => setPreloaderDone(true)}
+        >
+          <SplitReveal.Images urls={PRELOAD_IMAGES} />
+          <SplitReveal.Overlay>
+            <SplitReveal.Shutter side="top" />
+            <SplitReveal.Shutter side="bottom" />
+            <SplitReveal.Progress />
+          </SplitReveal.Overlay>
+        </SplitReveal>
+      )}
     </>
   );
 }

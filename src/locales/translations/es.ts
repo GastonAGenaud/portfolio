@@ -337,7 +337,7 @@ export const es = {
   [tokens.creativeSectionType.hero.outro]:
     ' y busco imágenes que den ganas de colgar en la pared.',
   [tokens.creativeSectionType.hero.ask]: '¿Tenés una idea? ',
-  [tokens.creativeSectionType.hero.cta]: 'Escribime.',
+  [tokens.creativeSectionType.hero.cta]: 'Consultá por una sesión',
   [tokens.creativeSectionType.hero.stackLabel]: 'Pila de fotos',
   [tokens.creativeSectionType.hero.next]: 'Ver la foto siguiente',
   [tokens.creativeSectionType.hero.frames[0].title]: 'Canal',
@@ -365,8 +365,8 @@ export const es = {
   [tokens.servicesSectionType.switchLabel]: 'Servicios',
   [tokens.servicesSectionType.eyebrow]:
     'Servicios · Webs · Sistemas · Ads · IA',
-  [tokens.servicesSectionType.title]: 'Tu marca online,',
-  [tokens.servicesSectionType.titleAccent]: 'trabajando por vos.',
+  [tokens.servicesSectionType.title]: 'Recibí pedidos por WhatsApp',
+  [tokens.servicesSectionType.titleAccent]: 'sin volver a cargarlos.',
   [tokens.servicesSectionType.intro]:
     'Diseño webs, tiendas online y sistemas a medida. También preparo tus campañas y automatizo tareas como responder consultas o registrar pedidos.',
   [tokens.servicesSectionType.ctaPrimary]: 'Contame tu proyecto',

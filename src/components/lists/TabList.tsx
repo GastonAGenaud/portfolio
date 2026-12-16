@@ -14,7 +14,11 @@ type Props = {
 
 const contentVariants = {
   hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: 'easeOut' },
+  },
   exit: { opacity: 0, y: -10, transition: { duration: 0.2, ease: 'easeIn' } },
 };
 
@@ -33,7 +37,7 @@ const TabList = ({ experiences }: Props) => {
           left: `calc(${activeExperience}*120px)`,
         }
       : {
-          top: `calc(${activeExperience}*2.5rem)`,
+          top: `calc(${activeExperience}*2.75rem)`,
         };
 
   return (
@@ -42,8 +46,9 @@ const TabList = ({ experiences }: Props) => {
       <div className="font-mono text-xs sm:text-sm relative flex justify-start sm:flex-col overflow-scroll sm:overflow-auto sm:min-w-[180px]">
         {experiences.map(({ company }, i) => (
           <button
+            aria-pressed={i === activeExperience}
             key={`tab-${i}`}
-            className={`h-10 min-w-[120px] sm:w-auto sm:px-5 sm:!text-left capitalize hover:bg-accent-light hover:text-accent focus:outline-none focus:bg-accent-light focus:text-accent transition-colors duration-200 ${
+            className={`h-11 min-w-[120px] sm:w-auto sm:px-5 sm:!text-left capitalize hover:bg-accent-light hover:text-accent focus:outline-none focus:bg-accent-light focus:text-accent transition-colors duration-200 ${
               i === activeExperience ? 'text-accent' : ''
             }`}
             onClick={() => setActiveExperience(i)}
@@ -55,7 +60,7 @@ const TabList = ({ experiences }: Props) => {
         <div className="absolute h-0.5 w-full sm:w-0.5 sm:h-full rounded-full bottom-0 sm:inset-0 left-0 bg-dark-3"></div>
         <div
           style={sliderStyle}
-          className="absolute h-0.5 w-[120px] sm:w-0.5 sm:h-10 rounded-full bg-accent bottom-0 left-0 sm:inset-0 transition-all duration-300 ease-in-out"
+          className="absolute h-0.5 w-[120px] sm:w-0.5 sm:h-11 rounded-full bg-accent bottom-0 left-0 sm:inset-0 transition-all duration-300 ease-in-out"
         ></div>
       </div>
 

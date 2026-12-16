@@ -338,7 +338,7 @@ export const en = {
   [tokens.creativeSectionType.hero.outro]:
     ' and look for photos you would hang on the wall.',
   [tokens.creativeSectionType.hero.ask]: 'Got an idea? ',
-  [tokens.creativeSectionType.hero.cta]: 'Write to me.',
+  [tokens.creativeSectionType.hero.cta]: 'Book a photo session',
   [tokens.creativeSectionType.hero.stackLabel]: 'Photo stack',
   [tokens.creativeSectionType.hero.next]: 'Show next photo',
   [tokens.creativeSectionType.hero.frames[0].title]: 'Canal',
@@ -452,8 +452,8 @@ export const en = {
   [tokens.servicesSectionType.switchLabel]: 'Services',
   [tokens.servicesSectionType.eyebrow]:
     'Services · Websites · Systems · Ads · AI',
-  [tokens.servicesSectionType.title]: 'Your brand online,',
-  [tokens.servicesSectionType.titleAccent]: 'working for you.',
+  [tokens.servicesSectionType.title]: 'Take orders on WhatsApp',
+  [tokens.servicesSectionType.titleAccent]: 'without retyping them.',
   [tokens.servicesSectionType.intro]:
     'I build websites, online stores and custom systems. I also plan ad campaigns and automate tasks like answering questions and recording orders.',
   [tokens.servicesSectionType.ctaPrimary]: 'Tell me about your project',

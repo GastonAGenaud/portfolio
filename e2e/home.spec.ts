@@ -6,7 +6,7 @@ const SECTIONS = [
   'skills',
   'experience',
   'projects',
-  'life-projects',
+  'contact',
   'publications',
 ];
 
@@ -16,8 +16,8 @@ test.describe('home (engineer persona)', () => {
 
     await expect(page).toHaveTitle(/Gaston Genaud/);
     const hero = page.locator('#hero');
-    await expect(hero).toContainText('Gaston Genaud.');
-    await expect(hero).toContainText('Quality, CI/CD and infrastructure');
+    await expect(hero).toContainText('Gaston Genaud');
+    await expect(hero).toContainText('Tests your team can trust');
   });
 
   test('renders every main section', async ({ page }) => {

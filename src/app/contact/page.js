@@ -1,158 +1,108 @@
 'use client';
-import { usePageView } from '@/lib/hooks/use-page-view';
+import { author } from '@/lib/content/portfolio';
 
-import { ContactForm } from '@/components/Contact/contact-form';
-import { Modal } from '@/components/Modals/modal';
-import { RouterLink } from '@/components/Shared/Router/router-link';
-import { Seo } from '@/components/Shared/seo';
+import { record } from '@/containers/Metrics';
+import SectionPage from '@/containers/SectionPage';
 
-import {
-  Avatar,
-  Box,
-  Container,
-  Link,
-  Stack,
-  SvgIcon,
-  Typography,
-} from '@mui/material';
-import ArrowLeftIcon from '@untitled-ui/icons-react/build/esm/ArrowLeft';
-import Mail01Icon from '@untitled-ui/icons-react/build/esm/Mail01';
-import React, { useEffect, useState } from 'react';
-const Page = () => {
-  usePageView();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
-  useEffect(() => {}, [isModalOpen]);
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
+export default function Contact() {
+  const { i18n } = useTranslation(),
+    es = i18n.language === 'es';
+  const [state, setState] = useState('idle');
+  async function submit(e) {
+    e.preventDefault();
+    if (state === 'sending') return;
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setState('sending');
+    try {
+      const response = await fetch('/api/contactForm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error();
+      form.reset();
+      setState('sent');
+      record('contact_sent');
+    } catch {
+      setState('error');
+    }
+  }
   return (
-    <>
-      {isModalOpen && <Modal onClose={() => setIsModalOpen(false)} />}
-      <Seo title="Contact" />
-      <Box
-        component="main"
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: {
-            lg: 'repeat(2, 1fr)',
-            xs: 'repeat(1, 1fr)',
-          },
-          flexGrow: 1,
-        }}
-      >
-        <Box
-          id="here"
-          className="bg-[#121212]"
-          sx={{
-            backgroundColor: (theme) =>
-              theme.palette.mode === 'dark' ? 'neutral.800' : 'neutral.50',
-            py: 8,
-          }}
+    <SectionPage path="/contact">
+      <p>
+        {es
+          ? 'Contame qué necesitás o escribime a '
+          : 'Tell me about your project or email '}
+        <a className="underline" href={'mailto:' + author.email}>
+          {author.email}
+        </a>
+        .
+      </p>
+      <form className="gg-form" onSubmit={submit}>
+        <label>
+          {es ? 'Nombre' : 'Full name'} *
+          <input name="name" autoComplete="name" required maxLength={120} />
+        </label>
+        <label>
+          Email *
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            maxLength={254}
+          />
+        </label>
+        <label>
+          {es ? 'Empresa (opcional)' : 'Company (optional)'}
+          <input name="company" autoComplete="organization" maxLength={160} />
+        </label>
+        <label>
+          {es ? 'Asunto' : 'Subject'}
+          <select name="subject">
+            <option value="Job offer">
+              {es ? 'Propuesta laboral' : 'Job offer'}
+            </option>
+            <option value="Project">{es ? 'Proyecto' : 'Project'}</option>
+            <option value="Photography">
+              {es ? 'Fotografía' : 'Photography'}
+            </option>
+            <option value="Other">{es ? 'Otro' : 'Other'}</option>
+          </select>
+        </label>
+        <label className="col-span-full">
+          {es ? 'Mensaje' : 'Message'} *
+          <textarea name="message" rows={5} maxLength={4000} required />
+        </label>
+        <button
+          type="submit"
+          disabled={state === 'sending'}
+          className="gg-primary"
         >
-          <Container maxWidth="md" sx={{ pl: { lg: 15 } }}>
-            <Stack spacing={3}>
-              <div>
-                <Link
-                  color="text.primary"
-                  component={RouterLink}
-                  href="/"
-                  sx={{
-                    alignItems: 'center',
-                    display: 'inline-flex',
-                  }}
-                  underline="hover"
-                >
-                  <SvgIcon sx={{ mr: 1, backgroundColor: '#f97316' }}>
-                    <ArrowLeftIcon />
-                  </SvgIcon>
-                  <Typography
-                    variant="subtitle2"
-                    className="text-orange-500 font-extrabold"
-                  >
-                    Home
-                  </Typography>
-                </Link>
-              </div>
-              <Typography variant="h3">Contact</Typography>
-            </Stack>
-            <Stack
-              alignItems="center"
-              direction="row"
-              spacing={2}
-              sx={{
-                mb: 6,
-                mt: 8,
-              }}
-            >
-              <Avatar
-                sx={{
-                  backgroundColor: 'primary.main',
-                  color: 'primary.contrastText',
-                }}
-                variant="rounded"
-              >
-                <SvgIcon>
-                  <Mail01Icon />
-                </SvgIcon>
-              </Avatar>
-              <Typography variant="overline">
-                gastongenaudar@gmail.com
-              </Typography>
-            </Stack>
-            <Typography sx={{ mb: 3 }} variant="h1">
-              Hello!
-            </Typography>
-            <Typography sx={{ mb: 3 }} variant="body1">
-              Thank you for considering me for potential opportunities. I am
-              excited to connect with you and discuss how I can contribute to
-              your team or project. Please feel free to get in touch to schedule
-              an interview or to send me a job proposal.
-            </Typography>
-            <Typography color="body2" sx={{ mb: 3 }} variant="h6">
-              For immediate inquiries or urgent matters, please email me
-              directly at gastongenaudar@gmail.com. For less urgent matters,
-              please use the contact form below, and I will get back to you as
-              soon as possible.
-            </Typography>
-            <Stack
-              alignItems="center"
-              direction="row"
-              flexWrap="wrap"
-              gap={4}
-              sx={{
-                color: 'text.primary',
-                '& > *': {
-                  flex: '0 0 auto',
-                },
-              }}
-            ></Stack>
-          </Container>
-        </Box>
-        <Box
-          sx={{
-            backgroundColor: 'background.paper',
-            px: 6,
-            py: 15,
-          }}
-        >
-          <Container
-            maxWidth="md"
-            sx={{
-              pr: {
-                lg: 15,
-              },
-            }}
-          >
-            <Typography sx={{ pb: 3 }} variant="h6" color="text.primary">
-              Fill the form below
-            </Typography>
-            <ContactForm onSuccessfulSubmit={openModal} />
-          </Container>
-        </Box>
-      </Box>
-    </>
+          {state === 'sending'
+            ? es
+              ? 'Enviando…'
+              : 'Sending…'
+            : es
+            ? 'Enviar mensaje'
+            : "Let's Talk"}
+        </button>
+        <p role="status" className="col-span-full text-dark-1">
+          {state === 'error'
+            ? es
+              ? 'No pude enviar el mensaje. Volvé a intentar o escribime por email.'
+              : 'There was an error sending the message. Try again or email me.'
+            : state === 'sent'
+            ? es
+              ? '¡Gracias! Recibí tu mensaje.'
+              : 'Success! Thank you!'
+            : ''}
+        </p>
+      </form>
+    </SectionPage>
   );
-};
-
-export default Page;
+}

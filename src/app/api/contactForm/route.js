@@ -3,15 +3,27 @@ import { NextResponse } from 'next/server';
 
 export async function POST(req) {
   try {
-    const parsedBody = await parseRequestBody(req);
-    verifyRequiredFields(parsedBody, [
-      'name',
-      'company',
-      'email',
-      'subject',
-      'message',
-    ]);
-
+    const input = await req.json().catch(() => null);
+    if (
+      !input ||
+      ['name', 'email', 'subject', 'message'].some(
+        (key) => typeof input[key] !== 'string' || !input[key].trim()
+      ) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email) ||
+      input.message.length > 4000
+    )
+      return NextResponse.json({ error: 'Invalid fields' }, { status: 400 });
+    const { name, email, subject, message } = input;
+    const parsedBody = {
+      name,
+      email,
+      subject,
+      message,
+      company:
+        typeof input.company === 'string' && input.company.trim()
+          ? input.company.trim()
+          : 'N/A',
+    };
     const { CONTACT_FORM_ENDPOINT, CONTACT_FORM_API_KEY } = process.env;
     verifyEnvironmentVariables(CONTACT_FORM_ENDPOINT, CONTACT_FORM_API_KEY);
 
@@ -21,36 +33,9 @@ export async function POST(req) {
       parsedBody
     );
 
-    console.log('Mensaje enviado con éxito.');
-    return new NextResponse(
-      JSON.stringify({ message: 'Success! Thank you for your message!' }),
-      { status: 200 }
-    );
-  } catch (err) {
-    console.error('Error:', err.message);
-    return new NextResponse(
-      err.message ||
-        'There was an unexpected error processing your request. Please try again later.',
-      { status: 500 }
-    );
-  }
-}
-
-async function parseRequestBody(req) {
-  if (req.body instanceof ReadableStream) {
-    const rawData = await req.body.getReader().read();
-    return JSON.parse(new TextDecoder().decode(rawData.value));
-  }
-  return req.body;
-}
-
-function verifyRequiredFields(parsedBody, requiredFields) {
-  for (const field of requiredFields) {
-    if (!parsedBody[field]) {
-      throw new Error(
-        `Oops! You are missing the ${field} field, please fill it in and retry.`
-      );
-    }
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: 'Unable to submit' }, { status: 502 });
   }
 }
 

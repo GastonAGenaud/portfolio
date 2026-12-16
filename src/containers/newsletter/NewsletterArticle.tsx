@@ -29,7 +29,7 @@ const NewsletterArticle = ({ slug }: { slug: string }) => {
         className="max-w-3xl pt-32 pb-24 mx-auto md:pt-40"
       >
         <Link
-          href="/#newsletter"
+          href="/es/lab#newsletter"
           className="font-mono text-sm text-accent hover:underline"
         >
           ← {t(tokens.publicationsSectionType.back)}

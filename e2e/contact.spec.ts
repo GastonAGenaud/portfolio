@@ -55,7 +55,8 @@ test.describe('contact form', () => {
 
     await page.getByRole('button', { name: "Let's Talk" }).click();
 
-    await expect(page.getByText('Awaiting Submission...')).toBeVisible();
+    await expect(page.locator('form :invalid').first()).toBeVisible();
+    await expect(page.getByRole('status')).toBeEmpty();
     expect(called).toBe(false);
   });
 });

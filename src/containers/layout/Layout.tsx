@@ -22,6 +22,7 @@ const Layout = ({ children, className = '' }: Props) => {
     <MotionConfig reducedMotion="user">
       <Navbar />
       <main
+        id="main"
         className={
           isCreative
             ? `w-full ${className}`
