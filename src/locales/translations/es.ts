@@ -564,7 +564,8 @@ export const es = {
   [tokens.servicesSectionType.veni.title]:
     'El sitio de tu comercio, armado con tus datos reales.',
   [tokens.servicesSectionType.veni.description]:
-    'Una línea pensada para cafeterías, restaurantes, farmacias, ópticas, ferreterías y peluquerías. Armo el sitio con los datos reales de tu negocio en Google Maps y queda online, listo para recibir clientes.',
+    'Elegí un diseño y mirá cómo queda con el nombre de tu local. Revisamos juntos los datos y, cuando me confirmás, lo probás 7 días gratis sin tarjeta. Después elegís si querés seguir.',
+  [tokens.servicesSectionType.veni.prices]: 'Ver planes y precios',
   [tokens.servicesSectionType.veni.sitesLabel]: 'Sitios publicados',
   [tokens.servicesSectionType.veni.plansTitle]: 'Dos modalidades',
   [tokens.servicesSectionType.veni.cta]: 'Quiero mi sitio',
@@ -579,21 +580,22 @@ export const es = {
   [tokens.servicesSectionType.veni.benefits[2].title]: 'Tus reseñas a la vista',
   [tokens.servicesSectionType.veni.benefits[2].text]:
     'Tu puntaje de Google y lo que opinan tus clientes reales.',
-  [tokens.servicesSectionType.veni.benefits[3].title]: 'Bilingüe',
+  [tokens.servicesSectionType.veni.benefits[3].title]:
+    'Tu dirección en internet',
   [tokens.servicesSectionType.veni.benefits[3].text]:
-    'Versión en inglés incluida para turistas.',
-  [tokens.servicesSectionType.veni.benefits[4].title]: 'Flyer con QR',
+    'Si querés dominio propio, te ayudo a registrarlo a tu nombre. El registro y la renovación se pagan aparte.',
+  [tokens.servicesSectionType.veni.benefits[4].title]: 'Un solo enlace',
   [tokens.servicesSectionType.veni.benefits[4].text]:
-    'Imprimible en A5 para el mostrador o la vidriera.',
-  [tokens.servicesSectionType.veni.benefits[5].title]: 'Sin complicaciones',
+    'Compartilo en Instagram, en Google Maps o por mensaje.',
+  [tokens.servicesSectionType.veni.benefits[5].title]: 'Atención directa',
   [tokens.servicesSectionType.veni.benefits[5].text]:
-    'Yo lo actualizo: precios, fotos y horarios.',
-  [tokens.servicesSectionType.veni.plans[0].name]: 'Pago único',
+    'Hablás conmigo por WhatsApp para revisar tu sitio.',
+  [tokens.servicesSectionType.veni.plans[0].name]: 'Mensual',
   [tokens.servicesSectionType.veni.plans[0].detail]:
-    'Sitio + flyer + 1 mes de cambios',
-  [tokens.servicesSectionType.veni.plans[1].name]: 'Mensual',
+    'Incluye alojamiento y una tanda de cambios por mes.',
+  [tokens.servicesSectionType.veni.plans[1].name]: 'Compra única',
   [tokens.servicesSectionType.veni.plans[1].detail]:
-    'Sitio + dominio .com.ar + cambios ilimitados',
+    'Te entrego el código y los accesos. Vos elegís y pagás el alojamiento.',
   [tokens.servicesSectionType.caseCta]: 'Visitar el sitio',
   [tokens.servicesSectionType.processEyebrow]: 'Cómo trabajo',
   [tokens.servicesSectionType.processTitle]: 'Simple, directo y sin sorpresas.',
@@ -780,11 +782,11 @@ export const es = {
   [tokens.fitnessSectionType.coach.secondaryLabel]: 'Apoyo de la primera etapa',
   [tokens.fitnessSectionType.coach.secondaryThanks]:
     'Y gracias a Matías Rosakesque por el acompañamiento de entrenamiento y el pádel en los inicios.',
-  [tokens.veniPromo.label]: 'Novedad: Veni a Ver',
-  [tokens.veniPromo.eyebrow]: 'Nuevo proyecto',
-  [tokens.veniPromo.title]: 'Veni a Ver ya tiene su propio sitio',
+  [tokens.veniPromo.label]: 'Veni a Ver para comercios',
+  [tokens.veniPromo.eyebrow]: '7 días gratis · Sin tarjeta',
+  [tokens.veniPromo.title]: '¿Tenés un local?',
   [tokens.veniPromo.text]:
-    'Sitios para comercios de barrio, armados con sus datos de Google Maps y listos para recibir pedidos por WhatsApp.',
-  [tokens.veniPromo.cta]: 'Vení a ver',
+    'Escribí el nombre de tu local y mirá cómo quedaría tu web con contacto por WhatsApp.',
+  [tokens.veniPromo.cta]: 'Probar un diseño',
   [tokens.veniPromo.close]: 'Cerrar',
 };

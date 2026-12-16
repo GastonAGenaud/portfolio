@@ -382,6 +382,7 @@ export const tokens = {
       title: 'servicesSectionType.veni.title',
       description: 'servicesSectionType.veni.description',
       sitesLabel: 'servicesSectionType.veni.sitesLabel',
+      prices: 'servicesSectionType.veni.prices',
       plansTitle: 'servicesSectionType.veni.plansTitle',
       cta: 'servicesSectionType.veni.cta',
       whatsappMessage: 'servicesSectionType.veni.whatsappMessage',

@@ -99,7 +99,15 @@ test.describe('persona switch', () => {
     await expect(
       offer.getByRole('link', { name: 'Toro Café', exact: true })
     ).toHaveAttribute('href', 'https://toro-cafe.veniaver.com');
-    // Rates only go in the proposal PDF.
+    await expect(
+      page.getByRole('link', { name: /Preview a design/ })
+    ).toHaveAttribute('href', 'https://veniaver.com/generador?ref=portfolio');
+    await expect(
+      offer.getByRole('link', { name: /See plans and prices/ })
+    ).toHaveAttribute('href', 'https://veniaver.com/?ref=portfolio');
+    await expect(offer).toContainText('7-day trial');
+    await expect(offer).toContainText('one round of updates each month');
+    // Keep the live price list on Veni a Ver.
     await expect(offer).not.toContainText('$');
   });
 

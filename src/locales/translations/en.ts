@@ -648,7 +648,8 @@ export const en = {
   [tokens.servicesSectionType.veni.title]:
     'Your shop\'s website, built from your real data.',
   [tokens.servicesSectionType.veni.description]:
-    'A line made for cafés, restaurants, pharmacies, opticians, hardware stores and hair salons. I build the site from your business\'s real Google Maps data and it goes online, ready to welcome customers.',
+    'Pick a design and try it with your shop’s name. We’ll check the details together. Once you confirm, you get a free 7-day trial with no card required. Then you decide whether to keep it.',
+  [tokens.servicesSectionType.veni.prices]: 'See plans and prices',
   [tokens.servicesSectionType.veni.sitesLabel]: 'Live sites',
   [tokens.servicesSectionType.veni.plansTitle]: 'Two options',
   [tokens.servicesSectionType.veni.cta]: 'I want my site',
@@ -664,21 +665,21 @@ export const en = {
     'Your reviews in plain sight',
   [tokens.servicesSectionType.veni.benefits[2].text]:
     'Your Google rating and what your real customers say.',
-  [tokens.servicesSectionType.veni.benefits[3].title]: 'Bilingual',
+  [tokens.servicesSectionType.veni.benefits[3].title]: 'Your web address',
   [tokens.servicesSectionType.veni.benefits[3].text]:
-    'English version included for tourists.',
-  [tokens.servicesSectionType.veni.benefits[4].title]: 'QR flyer',
+    'I can help you register a domain in your name. Registration and renewals cost extra.',
+  [tokens.servicesSectionType.veni.benefits[4].title]: 'One link to share',
   [tokens.servicesSectionType.veni.benefits[4].text]:
-    'Printable in A5 for the counter or the shop window.',
-  [tokens.servicesSectionType.veni.benefits[5].title]: 'No hassle',
+    'Add it to Instagram or Google Maps, or send it in a message.',
+  [tokens.servicesSectionType.veni.benefits[5].title]: 'Personal support',
   [tokens.servicesSectionType.veni.benefits[5].text]:
-    'I keep it updated: prices, photos and opening hours.',
-  [tokens.servicesSectionType.veni.plans[0].name]: 'One-off payment',
+    'You can review your site with me directly on WhatsApp.',
+  [tokens.servicesSectionType.veni.plans[0].name]: 'Monthly',
   [tokens.servicesSectionType.veni.plans[0].detail]:
-    'Site + flyer + 1 month of changes',
-  [tokens.servicesSectionType.veni.plans[1].name]: 'Monthly',
+    'Hosting and one round of updates each month.',
+  [tokens.servicesSectionType.veni.plans[1].name]: 'One-time purchase',
   [tokens.servicesSectionType.veni.plans[1].detail]:
-    'Site + .com.ar domain + unlimited changes',
+    'You get the source code and account access. You choose and pay for hosting.',
   [tokens.servicesSectionType.caseCta]: 'Visit the site',
   [tokens.servicesSectionType.processEyebrow]: 'How I work',
   [tokens.servicesSectionType.processTitle]: 'Simple, direct, no surprises.',
@@ -777,11 +778,11 @@ export const en = {
   [tokens.servicesSectionType.faq[5].question]: 'What happens after launch?',
   [tokens.servicesSectionType.faq[5].answer]:
     'I show you how to use it and stay available. What I ship is tested and deploys itself, so changes go out fast without breaking anything.',
-  [tokens.veniPromo.label]: 'New: Veni a Ver',
-  [tokens.veniPromo.eyebrow]: 'New project',
-  [tokens.veniPromo.title]: 'Veni a Ver now has its own site',
+  [tokens.veniPromo.label]: 'Veni a Ver for local businesses',
+  [tokens.veniPromo.eyebrow]: '7 days free · No card required',
+  [tokens.veniPromo.title]: 'Run a local business?',
   [tokens.veniPromo.text]:
-    'Websites for neighborhood businesses, built from their Google Maps data and ready to take orders over WhatsApp.',
-  [tokens.veniPromo.cta]: 'Come and see',
+    'Preview a site for your shop with your menu or services and a WhatsApp button.',
+  [tokens.veniPromo.cta]: 'Preview a design',
   [tokens.veniPromo.close]: 'Close',
 };

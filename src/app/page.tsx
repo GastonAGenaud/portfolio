@@ -80,7 +80,7 @@ const Home: NextPage = () => {
           )}
         </motion.div>
       </AnimatePresence>
-      <VeniPromo />
+      {persona !== 'services' && <VeniPromo />}
     </Layout>
   );
 };

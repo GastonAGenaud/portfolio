@@ -1,5 +1,5 @@
 'use client';
-import { VENI_DOMAIN, VENI_URL } from '@/lib/config/veni';
+import { VENI_DOMAIN, VENI_PREVIEW_URL, VENI_URL } from '@/lib/config/veni';
 import { author, socialLinks } from '@/lib/content/portfolio';
 
 import VeniLogo from '@/components/ui/VeniLogo';
@@ -466,6 +466,20 @@ const ServicesHome = () => {
             {t(t$.ctaSecondary)}
           </a>
         </motion.div>
+        <a
+          href={VENI_PREVIEW_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-6 flex w-fit max-w-full items-center gap-4 rounded-2xl border border-dark-3/60 bg-bg-secondary p-4 text-sm transition-colors hover:border-accent focus-visible:outline-accent"
+        >
+          <VeniLogo className="h-5 sm:h-7" />
+          <span>
+            <span className="block font-semibold text-dark-1">
+              {t(tokens.veniPromo.title)}
+            </span>
+            <span className="text-accent">{t(tokens.veniPromo.cta)} ↗</span>
+          </span>
+        </a>
         <motion.dl
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -662,7 +676,7 @@ const ServicesHome = () => {
         )}
       </section>
 
-      {/* Veni a Ver: the offer, without prices (they only go in the proposal) */}
+      {/* Veni a Ver keeps current prices on its own site. */}
       <section id="veni-a-ver" className="scroll-mt-24 py-16">
         <motion.div {...fadeUp}>
           <Eyebrow>{t(t$.veni.eyebrow)}</Eyebrow>
@@ -676,11 +690,11 @@ const ServicesHome = () => {
             href={VENI_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label={VENI_DOMAIN}
+            aria-label={`${t(t$.veni.prices)} · ${VENI_DOMAIN}`}
             className="mt-5 inline-flex items-center gap-3 font-bold text-dark-1 transition-opacity hover:opacity-70"
           >
             <VeniLogo className="h-8" />
-            <span>{VENI_DOMAIN} ↗</span>
+            <span>{t(t$.veni.prices)} ↗</span>
           </a>
           <details className="group mt-6 text-xs text-text">
             <summary className="cursor-pointer font-mono uppercase tracking-wider text-dark-2 hover:text-accent">

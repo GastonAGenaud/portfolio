@@ -85,11 +85,6 @@
     "category": "cafeterias"
   },
   {
-    "name": "Óptica Alemana",
-    "url": "https://optica-alemana.veniaver.com",
-    "category": "opticas"
-  },
-  {
     "name": "Optica Concalvo",
     "url": "https://optica-concalvo.veniaver.com",
     "category": "opticas"
@@ -123,11 +118,6 @@
     "name": "Óptica Vision Center",
     "url": "https://optica-vision-center.veniaver.com",
     "category": "opticas"
-  },
-  {
-    "name": "1640 Café Resto",
-    "url": "https://1640-cafe-resto-recoleta.veniaver.com",
-    "category": "cafeterias"
   },
   {
     "name": "Toro Café",
@@ -241,11 +231,6 @@
   },
   {
     "name": "Bodegon",
-    "url": "https://bodegon.veniaver.com",
-    "category": "restaurantes"
-  },
-  {
-    "name": "Bodegon",
     "url": "https://bodegon-2.veniaver.com",
     "category": "restaurantes"
   },
@@ -272,11 +257,6 @@
   {
     "name": "Bodegón Cervantes",
     "url": "https://bodegon-cervantes.veniaver.com",
-    "category": "restaurantes"
-  },
-  {
-    "name": "Bodegón de Buenos Aires Ex Suipacha",
-    "url": "https://bodegon-de-buenos-aires-ex-suipache.veniaver.com",
     "category": "restaurantes"
   },
   {
@@ -565,11 +545,6 @@
     "category": "farmacias"
   },
   {
-    "name": "Farmacia Rp/Callao",
-    "url": "https://farmacia-rp-callao.veniaver.com",
-    "category": "farmacias"
-  },
-  {
     "name": "Farmacia Salvador",
     "url": "https://farmacia-salvador.veniaver.com",
     "category": "farmacias"
@@ -582,11 +557,6 @@
   {
     "name": "Farmacia Vip de la Plaza",
     "url": "https://farmacia-vip-de-la-plaza.veniaver.com",
-    "category": "farmacias"
-  },
-  {
-    "name": "Farmacias ABC Suc. Av. Callao",
-    "url": "https://farmacias-abc-suc-av-callao.veniaver.com",
     "category": "farmacias"
   },
   {
@@ -885,11 +855,6 @@
     "category": "restaurantes"
   },
   {
-    "name": "Lattente Cafe",
-    "url": "https://lattente-cafe.veniaver.com",
-    "category": "cafeterias"
-  },
-  {
     "name": "Lo de Bebe",
     "url": "https://lo-de-bebe.veniaver.com",
     "category": "restaurantes"
@@ -1038,11 +1003,6 @@
     "name": "Ortiz Recoleta",
     "url": "https://ortiz-recoleta.veniaver.com",
     "category": "restaurantes"
-  },
-  {
-    "name": "ÖSSkaffe Recoleta",
-    "url": "https://osskaffe-recoleta.veniaver.com",
-    "category": "cafeterias"
   },
   {
     "name": "Parrilla Bodegon NK ATENEO San Telmo",
@@ -1198,5 +1158,120 @@
     "name": "Villa Crespo barbería",
     "url": "https://villa-crespo-barberia.veniaver.com",
     "category": "peluquerias"
+  },
+  {
+    "name": "4 de copas bodegón",
+    "url": "https://4-de-copas-bodegon.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Fanfarrón Bodegón",
+    "url": "https://fanfarron-bodegon.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Bodegón \"El Patio\"",
+    "url": "https://bodegon-el-patio.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "La Casa del Francés",
+    "url": "https://la-casa-del-frances.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "El Bodegón de Tribunales",
+    "url": "https://el-bodegon-de-tribunales.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "La Impronta - Bodegón Parrillero",
+    "url": "https://la-impronta-bodegon-parrillero.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Bodegón del Norte",
+    "url": "https://bodegon-del-norte.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "La cabaña de Chamigo",
+    "url": "https://la-cabana-de-chamigo.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Restaurant La Nueva Bodeguita",
+    "url": "https://restaurant-la-nueva-bodeguita.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Criollo",
+    "url": "https://criollo.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "La Cacerola Restaurant",
+    "url": "https://la-cacerola-restaurant.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "El Bodegón de Gonzalo",
+    "url": "https://el-bodegon-de-gonzalo.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Bodegón Pirata",
+    "url": "https://bodegon-pirata.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Comedor de Carlos el Pobre - Milanesas y más",
+    "url": "https://comedor-de-carlos-el-pobre-milanesas-y-mas.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "El bodegón de Alberdi",
+    "url": "https://el-bodegon-de-alberdi.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Bodegón Silvestre Valle Escondido",
+    "url": "https://bodegon-silvestre-valle-escondido.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "La Taberna de Omar",
+    "url": "https://la-taberna-de-omar.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Luz de Luna Bodegón",
+    "url": "https://luz-de-luna-bodegon.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Bodegan",
+    "url": "https://bodegan.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Bodegon Cantina",
+    "url": "https://bodegon-cantina.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "La Ruleta de Pancho",
+    "url": "https://la-ruleta-de-pancho.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "El Bodegón \"Almacén de Sabores\"",
+    "url": "https://el-bodegon-almacen-de-sabores.veniaver.com",
+    "category": "restaurantes"
+  },
+  {
+    "name": "Bodegón Don Nuñez",
+    "url": "https://bodegon-don-nunez.veniaver.com",
+    "category": "restaurantes"
   }
 ]

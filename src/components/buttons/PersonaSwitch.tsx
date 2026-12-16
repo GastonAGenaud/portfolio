@@ -1,5 +1,6 @@
 'use client';
 import { FEATURES } from '@/lib/config/features';
+import { VENI_URL } from '@/lib/config/veni';
 import { type Persona, usePersona } from '@/lib/hooks/use-persona';
 
 import { tokens } from '@/locales/tokens';
@@ -96,7 +97,7 @@ const PersonaSwitch = ({ className = '' }: { className?: string }) => {
         })}
       </div>
       <a
-        href="https://veniaver.com/"
+        href={VENI_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Veni a Ver"
