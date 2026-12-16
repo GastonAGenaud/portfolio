@@ -46,6 +46,7 @@ test('terminal answers questions, navigates and clears history', async ({
   await dialog.getByRole('button', { name: 'test', exact: true }).click();
   await dialog.getByRole('link').click();
   await expect(page).toHaveURL(/\/playground$/);
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
   await page.keyboard.press('Alt+Backquote');
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
