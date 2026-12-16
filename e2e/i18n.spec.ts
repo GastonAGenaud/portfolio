@@ -31,6 +31,7 @@ test('the Spanish shop preview stays in Services without blocking Dev', async ({
   await expect(
     page.getByRole('complementary', { name: 'Veni a Ver para comercios' })
   ).toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
   const menu = page.locator('[aria-controls=navigation]');
   if (await menu.isVisible()) await menu.click();
   await page.getByTestId('persona-services').click();

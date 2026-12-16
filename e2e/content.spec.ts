@@ -38,7 +38,10 @@ test.describe('long-form content', () => {
 
   test('every series guide has its video in both languages', async ({
     request,
+    baseURL,
   }) => {
+    // The 186 sequential network requests take longer on a remote deployment.
+    if (baseURL?.startsWith('https://')) test.setTimeout(180_000);
     for (let day = 1; day <= 31; day += 1) {
       for (const lang of ['es', 'en']) {
         const base = `/publications/qa-ai/videos/d${String(day).padStart(

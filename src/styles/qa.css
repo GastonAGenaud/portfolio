@@ -301,6 +301,11 @@
   .career li button::before {
     display: none;
   }
+  .qa-status {
+    display: grid;
+    min-height: 76px;
+    gap: 4px;
+  }
   .qa-controls label {
     margin: 0;
   }
@@ -330,6 +335,9 @@
   }
 }
 
+.qa-controls .gg-primary {
+  min-width: 168px;
+}
 .qa-controls .gg-primary:disabled {
   cursor: wait;
   opacity: 0.75;
