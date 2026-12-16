@@ -3,6 +3,8 @@ async function switchTo(page: import('@playwright/test').Page, mode: string) {
   const menu = page.locator('[aria-controls=navigation]');
   if (await menu.isVisible()) await menu.click();
   await page.getByTestId('persona-' + mode).click();
+  await expect(page.locator('html')).toHaveAttribute('data-persona', mode);
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 }
 
 test.describe('persona switch', () => {
