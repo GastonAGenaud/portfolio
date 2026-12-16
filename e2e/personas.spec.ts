@@ -2,6 +2,13 @@ import { expect, open, test } from './fixtures';
 async function switchTo(page: import('@playwright/test').Page, mode: string) {
   const menu = page.locator('[aria-controls=navigation]');
   if (await menu.isVisible()) await menu.click();
+  if (mode === 'creative') {
+    await page
+      .getByRole('navigation')
+      .getByRole('link', { name: 'Photography' })
+      .click();
+    await expect(page.locator('#photography')).toBeInViewport();
+  }
   await page.getByTestId('persona-' + mode).click();
   await expect(page.locator('html')).toHaveAttribute('data-persona', mode);
   await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');

@@ -17,6 +17,7 @@ export default function Contact() {
   const [requested, setRequested] = useState(false);
   useEffect(() => {
     if (location.hash === '#interview') setSubject('Interview');
+    if (location.hash === '#photography') setSubject('Photography');
   }, []);
   async function submit(e) {
     e.preventDefault();

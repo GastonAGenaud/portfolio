@@ -1,6 +1,6 @@
 'use client';
 import { useProjectsSection } from '@/lib/content/projects';
-import { harness, localPath, vera } from '@/lib/site';
+import { harness, localPath, vera, veraApp } from '@/lib/site';
 
 import Pipeline from './Pipeline';
 import VeraPanel from './VeraPanel';
@@ -45,6 +45,9 @@ export default function Work() {
               : 'Keep the final attempt to avoid counting retries as separate tests.'}
           </span>
           ↗
+        </a>
+        <a className="gg-link" href={veraApp}>
+          {es ? 'Iniciar sesión en VERA' : 'Sign in to VERA'} ↗
         </a>
         <a className="gg-item" href={harness}>
           <span>

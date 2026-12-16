@@ -12,6 +12,7 @@ import Provider from '@/locales/Provider';
 import '../styles/globals.css';
 import '../styles/portfolio.css';
 import '../styles/qa.css';
+import '../styles/home.css';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 

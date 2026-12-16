@@ -1,19 +1,31 @@
 'use client';
-import { resume } from '@/lib/site';
+import { profileTitle, resume } from '@/lib/site';
 
 import { About, Experience, Skills } from '@/containers';
 
+import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 export default function Resume() {
   const { i18n } = useTranslation(),
     es = i18n.language === 'es';
   return (
     <>
-      <h2 className="gg-sub">Gaston Genaud</h2>
-      <p>Senior SDET · QA Lead · DevOps · Buenos Aires</p>
-      <a className="gg-primary mt-6" href={resume(es)}>
-        {es ? 'Descargar CV' : 'Download résumé'} · PDF
-      </a>
+      <div className="resume-owner">
+        <Image
+          alt="Gaston Genaud"
+          src="/about/founder.jpg"
+          priority
+          width={134}
+          height={134}
+        />
+        <div>
+          <h2 className="gg-sub">Gaston Genaud</h2>
+          <p>{profileTitle} · Buenos Aires</p>
+          <a className="gg-primary mt-6" download href={resume(es)}>
+            {es ? 'Descargar CV' : 'Download resume'} · PDF
+          </a>
+        </div>
+      </div>
       <Experience />
       <About />
       <details className="gg-details" id="tools">

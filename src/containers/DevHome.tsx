@@ -1,103 +1,111 @@
 'use client';
 import { publicationSummaries } from '@/lib/content/publications/summaries';
-import { harness, localPath, resume, vera } from '@/lib/site';
+import { localPath, profileTitle, resume } from '@/lib/site';
 
+import VeniPromo from '@/components/Modals/VeniPromo';
+import Signature from '@/components/ui/Signature';
 import { Experience, Layout } from '@/containers';
 
-import Pipeline from './Pipeline';
+import HomeProducts from './HomeProducts';
+import PhotoSelection from './PhotoSelection';
+import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 
 export default function DevHome() {
-  const { i18n } = useTranslation(),
-    es = i18n.language === 'es',
+  const es = useTranslation().i18n.language === 'es',
     lang = es ? 'es' : 'en';
   const path = (url: string) => localPath(url, es);
   const guides = publicationSummaries
     .filter((p) => /^(vera-|qa-ai-28-|qa-ai-29-)/.test(p.slug))
     .reverse();
   return (
-    <Layout>
-      <section id="hero" className="gg-hero">
-        <div className="gg-intro">
-          <div>
-            <p className="gg-kicker">Gaston Genaud · Buenos Aires</p>
-            <h1>
-              {es
-                ? 'Pruebas en las que podés confiar.'
-                : 'Tests your team can trust.'}
-            </h1>
-            <p className="gg-role">Senior SDET · QA Lead · DevOps</p>
-            <p className="gg-copy">
-              {es
-                ? 'Automatizo pruebas hace más de 8 años. Lidero equipos de QA y uso Playwright y Kubernetes en AWS para detectar fallas antes de publicar.'
-                : 'I have 8+ years in test automation. I lead QA teams and use Playwright and Kubernetes on AWS to catch failures before release.'}
-            </p>
-            <div className="gg-actions">
-              <a
-                className="gg-primary"
-                href={resume(es)}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {es ? 'Ver CV en PDF' : 'View My Resume'}
-              </a>
-              <a className="gg-link" href={path('/contact')}>
-                {es ? 'Contactarme' : 'Contact me'} →
-              </a>
-            </div>
-            <p className="mt-4 text-sm">
-              {es ? 'Disponible para trabajo remoto' : 'Open to remote roles'}
-            </p>
-          </div>
-          <div className="gg-visual">
-            <Pipeline compact />
-          </div>
+    <Layout className="personal">
+      <section id="hero" className="identity">
+        <div className="portrait">
+          <Image
+            src="/about/founder.jpg"
+            alt="Gaston Genaud"
+            width={880}
+            height={1100}
+            priority
+          />
+          <Signature className="portrait-sign" aria-hidden="true" />
         </div>
-        <div id="projects" className="gg-cases">
-          <a href={path(vera)}>
-            <strong>VERA ↗</strong>
-            <span>
-              {es
-                ? 'De una ejecución de Playwright a un ranking de pruebas inestables.'
-                : 'From isolated Playwright runs to a ranking of flaky tests.'}
+        <div className="intro-text">
+          <p className="gg-kicker availability">
+            Buenos Aires, Argentina
+            <span className="hidden sm:inline">
+              · {es ? 'Trabajo remoto' : 'Open to remote roles'}
             </span>
-          </a>
-          <a href={harness}>
-            <strong>QA Harness ↗</strong>
-            <span>
-              {es
-                ? 'Aprobación humana antes de que un agente de IA modifique código.'
-                : 'Human approval before AI coding agents can edit a file.'}
-            </span>
+          </p>
+          <h1>
+            Gaston <span>Genaud</span>
+          </h1>
+          <p className="gg-role">{profileTitle}</p>
+          <p className="statement">
+            {es
+              ? 'Encuentro las fallas antes de que lleguen a tus usuarios.'
+              : 'I catch failures before they reach your users.'}
+          </p>
+          <p className="gg-copy">
+            {es
+              ? 'Lidero equipos de QA y llevo más de 8 años automatizando pruebas. Uso Playwright y Kubernetes en AWS para probar en paralelo cada cambio.'
+              : 'I’ve spent over 8 years automating tests. Today I lead QA teams and run tests in parallel with Playwright and Kubernetes on AWS.'}
+          </p>
+          <div className="gg-actions">
+            <a className="gg-primary" href={path('/cv')}>
+              {es ? 'Ver mi CV' : 'View my resume'} →
+            </a>
+            <a className="gg-link" href={path('/contact') + '#interview'}>
+              {es ? 'Pedir entrevista' : 'Request an interview'} ↗
+            </a>
+          </div>
+          <a className="pdf-link" href={resume(es)} download>
+            {es ? 'Descargar CV' : 'Download resume'} (PDF) ↓
           </a>
         </div>
       </section>
-      <div className="gg-row">
+      <div className="jump-row">
+        <a href="#photography" className="jump-photo">
+          <span className="miniprints" aria-hidden>
+            {['54', '35', '92'].map((n) => (
+              <Image
+                key={n}
+                src={'/gallery/hero/print-' + n + '.webp'}
+                alt=""
+                width={48}
+                height={58}
+              />
+            ))}
+          </span>
+          {es ? 'Explorar mi fotografía' : 'Explore my photography'} ↓
+        </a>
         <a href={path('/playground')}>
+          <span aria-hidden className="code-mark">
+            &gt;_
+          </span>
           {es
-            ? 'Ejecutar Playwright en QA Playground'
-            : 'Run Playwright in QA Playground'}{' '}
+            ? 'Ejecutar pruebas en QA Playground'
+            : 'Run tests in QA Playground'}{' '}
           →
         </a>
-        <a href={path('/contact') + '#interview'}>
-          {es ? 'Pedir entrevista' : 'Request an interview'} →
-        </a>
       </div>
-      <Experience />
-      <div id="about" className="gg-row">
-        <a id="skills" href={path('/cv')}>
-          {es
-            ? 'Ver CV interactivo y herramientas'
-            : 'Explore résumé and tools'}{' '}
-          →
-        </a>
-        <a href={path('/projects')}>
-          {es ? 'Casos y resultados de QA' : 'Case studies and QA results'} →
-        </a>
-      </div>
+      <HomeProducts es={es} />
+      <PhotoSelection es={es} />
+      <section id="about" className="work-summary">
+        <Experience />
+        <div id="skills" className="gg-row">
+          <a href={path('/cv') + '#tools'}>
+            {es ? 'Ver mis herramientas' : 'Explore my toolkit'} →
+          </a>
+          <a href={path('/projects') + '#pipeline'}>
+            {es ? 'Recorrer el pipeline en AWS' : 'Explore the AWS pipeline'} →
+          </a>
+        </div>
+      </section>
       <section className="gg-section" id="publications">
         <h2 className="heading-secondary">
-          {es ? 'Guías seleccionadas' : 'Selected guides'}
+          {es ? 'Guías de QA e IA' : 'QA and AI guides'}
         </h2>
         {guides.map((p) => (
           <a
@@ -110,18 +118,24 @@ export default function DevHome() {
           </a>
         ))}
         <a className="gg-link mt-6" href={path('/publications')}>
-          {es ? 'Ver las guías' : 'All guides'} ({publicationSummaries.length})
-          →
+          {es ? 'Explorar las guías' : 'Browse all guides'} (
+          {publicationSummaries.length}) →
         </a>
       </section>
       <section className="gg-section" id="contact">
         <h2 className="heading-secondary">
           {es ? '¿Trabajamos juntos?' : 'Let’s work together'}
         </h2>
-        <a className="gg-primary" href={path('/contact')}>
-          {es ? 'Contactarme' : 'Contact me'} →
-        </a>
+        <div className="gg-actions">
+          <a className="gg-primary" href={path('/contact')}>
+            {es ? 'Contame tu proyecto' : 'Tell me about your project'} →
+          </a>
+          <a className="gg-link" href={path('/contact') + '#interview'}>
+            {es ? 'Proponer una entrevista' : 'Request an interview'} ↗
+          </a>
+        </div>
       </section>
+      <VeniPromo />
     </Layout>
   );
 }

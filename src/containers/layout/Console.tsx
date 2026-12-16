@@ -2,7 +2,7 @@
 import { useExperienceSection } from '@/lib/content/experience';
 import { publicationSummaries } from '@/lib/content/publications/summaries';
 import { type Answer, train } from '@/lib/portfolio-model';
-import { harness, localPath, vera } from '@/lib/site';
+import { harness, localPath, profileTitle, vera } from '@/lib/site';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,13 +23,13 @@ export default function Console({ onOpen }: { onOpen: () => void }) {
           examples:
             'perfil experiencia años who background career years senior sdet qa automation trayectoria perfil roles',
           text: es
-            ? 'Gaston trabaja en automatización desde 2018. Es Senior SDET, QA Lead y DevOps Engineer.'
-            : 'Gaston has worked in automation since 2018. He is a Senior SDET, QA Lead and DevOps Engineer.',
+            ? 'Gaston trabaja en automatización desde 2018. Es Senior SDET, QA Lead y SRE.'
+            : 'Gaston has worked in automation since 2018. He is a Senior SDET, QA Lead and SRE.',
           href: path('/cv'),
         },
         {
           examples:
-            'testkube kubernetes aws cloud devops infrastructure parallel infraestructura nube docker ci cd k8s pipeline',
+            'testkube kubernetes aws cloud sre devops infrastructure parallel infraestructura nube docker ci cd k8s pipeline',
           text: es
             ? 'Migró las pruebas E2E a Kubernetes con Testkube para ejecutarlas en paralelo. También recuperó pipelines de GitHub Actions tras una regresión en Node.js.'
             : 'He moved E2E tests to Kubernetes with Testkube for parallel execution and restored GitHub Actions pipelines after a Node.js toolchain regression.',
@@ -103,11 +103,11 @@ export default function Console({ onOpen }: { onOpen: () => void }) {
       text: help + ' help · whoami · cv · projects · test · contact · clear',
     },
     whoami: {
-      text: 'Gaston Genaud · Senior SDET · QA Lead · DevOps · Buenos Aires',
+      text: 'Gaston Genaud · ' + profileTitle + ' · Buenos Aires',
       href: path('/cv'),
     },
     cv: {
-      text: es ? 'CV interactivo' : 'Interactive résumé',
+      text: es ? 'CV interactivo' : 'Interactive resume',
       href: path('/cv'),
     },
     projects: { text: 'VERA · QA Harness · Testkube', href: path('/projects') },

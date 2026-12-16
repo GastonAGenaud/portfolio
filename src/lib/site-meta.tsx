@@ -1,5 +1,5 @@
 import { seoData, socialLinks } from './content/portfolio';
-import { baseUrl, localPath, Section, sections } from './site';
+import { baseUrl, localPath, profileTitle, Section, sections } from './site';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 
@@ -63,7 +63,8 @@ export async function StructuredData({
   const person = {
     '@type': 'Person',
     name: 'Gaston Genaud',
-    jobTitle: 'Senior SDET, DevOps Engineer & QA Lead',
+    jobTitle: profileTitle,
+    image: baseUrl + '/about/founder.jpg',
     url: baseUrl,
     sameAs: [socialLinks.github, socialLinks.linkedin],
   };

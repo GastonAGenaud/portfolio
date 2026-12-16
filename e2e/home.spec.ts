@@ -17,7 +17,9 @@ test.describe('home (engineer persona)', () => {
     await expect(page).toHaveTitle(/Gaston Genaud/);
     const hero = page.locator('#hero');
     await expect(hero).toContainText('Gaston Genaud');
-    await expect(hero).toContainText('Tests your team can trust');
+    await expect(hero).toContainText(
+      'I catch failures before they reach your users'
+    );
   });
 
   test('renders every main section', async ({ page }) => {
@@ -48,7 +50,7 @@ test.describe('home (engineer persona)', () => {
 
     const href = await page
       .locator('#hero')
-      .getByRole('link', { name: 'View My Resume' })
+      .getByRole('link', { name: /Download resume/ })
       .getAttribute('href');
     expect(href).toBe('/resume_en.pdf');
 

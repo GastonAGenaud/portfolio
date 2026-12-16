@@ -2,14 +2,14 @@
   {
     "project": "chromium",
     "date": "2026-12-16",
-    "passed": 33,
+    "passed": 38,
     "failed": 0,
     "skipped": 1
   },
   {
     "project": "mobile-chrome",
     "date": "2026-12-16",
-    "passed": 34,
+    "passed": 39,
     "failed": 0,
     "skipped": 0
   }

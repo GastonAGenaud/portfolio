@@ -51,6 +51,7 @@ export default function Navbar() {
     <header ref={bar} id="navbar" className="gg-bar">
       <a
         className="font-signature text-accent gg-brand"
+        aria-label="Gaston Genaud"
         href={localPath('/', es)}
       >
         Gaston Genaud
@@ -74,6 +75,12 @@ export default function Navbar() {
             {[false, true].map((spanish) => (
               <a
                 key={String(spanish)}
+                onClick={() => {
+                  document.cookie =
+                    'portfolio-language=' +
+                    (spanish ? 'es' : 'en') +
+                    '; Path=/; Max-Age=31536000; SameSite=Lax';
+                }}
                 role="menuitem"
                 href={
                   localPath(path, spanish) +
@@ -112,20 +119,24 @@ export default function Navbar() {
         id="navigation"
         className={open === 'nav' ? 'gg-nav expanded' : 'gg-nav'}
       >
-        {link('/', 'Dev', 'persona-engineer')}
-        <a
-          onClick={() => setOpen(null)}
-          href={localPath('/', es) + '#experience'}
-        >
-          {es ? 'Experiencia' : 'Experience'}
-        </a>
-        {link('/projects')}
-        {link('/publications')}
+        {[
+          ['projects', es ? 'Productos' : 'Products'],
+          ['photography', es ? 'Fotografía' : 'Photography'],
+          ['experience', es ? 'Experiencia' : 'Experience'],
+          ['publications', es ? 'Guías' : 'Guides'],
+        ].map(([id, label]) => (
+          <a
+            key={id}
+            onClick={() => setOpen(null)}
+            href={localPath('/', es) + '#' + id}
+          >
+            {label}
+          </a>
+        ))}
         {link('/playground', 'QA Lab')}
-        {link('/studio', 'Studio', 'persona-creative')}
         {link('/servicios', undefined, 'persona-services')}
         {link('/contact')}
-        {link('/cv', 'CV')}
+        {link('/cv', es ? 'CV' : 'Resume')}
         <span className="lg:hidden">{link('/lab')}</span>
         <DarkModeButton className="!p-2.5" />
       </nav>

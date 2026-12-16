@@ -39,14 +39,34 @@ const VeniPromo = () => {
 
   useEffect(() => {
     if (wasDismissed()) return;
-    const timer = window.setTimeout(() => setOpen(true), SHOW_DELAY_MS);
-    return () => window.clearTimeout(timer);
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    let timer: number;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        window.clearTimeout(timer);
+        if (entry.intersectionRatio >= 0.15 && !wasDismissed()) {
+          timer = window.setTimeout(() => setOpen(true), SHOW_DELAY_MS);
+        } else setOpen(false);
+      },
+      { rootMargin: '-90px 0px 0px', threshold: 0.15 }
+    );
+    observer.observe(hero);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close();
+      if (
+        event.key === 'Escape' &&
+        !event.defaultPrevented &&
+        !document.querySelector('dialog[open]')
+      )
+        close();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);

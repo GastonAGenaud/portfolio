@@ -20,9 +20,9 @@ export const author = {
 };
 
 export const seoData = {
-  title: 'Gaston Genaud | SDET, DevOps Engineer & Photographer',
+  title: 'Gaston Genaud | Senior SDET · QA Lead · SRE',
   description:
-    'Gaston Genaud is a SDET, DevOps engineer and photographer who specializes in building and designing exceptional automation projects.',
+    'Gaston Genaud is a Senior SDET, QA Lead, SRE and photographer based in Buenos Aires.',
   author: author.name,
   image: 'https://gastongenaud.com/og.png?v=2',
   url: 'https://gastongenaud.com/',
@@ -35,7 +35,7 @@ export const seoData = {
     'Gaston Portfolio ',
     'Gaston Alejandro Genaud Portfolio',
     'SDET',
-    'DevOps',
+    'SRE',
     'Photographer',
   ],
 };

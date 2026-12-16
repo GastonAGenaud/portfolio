@@ -3,31 +3,31 @@ import { expect, open, test } from './fixtures';
 test('switching language to Spanish translates the page', async ({ page }) => {
   await open(page);
   await expect(page.locator('#hero')).toContainText(
-    'Tests your team can trust'
+    'I catch failures before they reach your users'
   );
 
   await page.getByTestId('language-button').click();
   await page.getByRole('menuitem', { name: 'Spanish' }).click();
 
-  await expect(page.locator('#hero')).toContainText('Pruebas en las que');
+  await expect(page.locator('#hero')).toContainText('Encuentro las fallas');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.locator('#hero a[href$=".pdf"]')).toHaveAttribute(
     'href',
     '/resume_es.pdf'
   );
-  await page.locator('#hero a[href="/es/contact"]').click();
+  await page.locator('#hero a[href="/es/contact#interview"]').click();
   await expect(page.locator('h1')).toHaveText('Contacto');
 });
 
-test('the Spanish shop preview stays in Services without blocking Dev', async ({
+test('the Spanish home opens without a blocking promo and links to Services', async ({
   page,
 }) => {
   await open(page);
   await page.getByTestId('language-button').click();
   await page.getByRole('menuitem', { name: 'Spanish' }).click();
 
-  await expect(page.locator('#hero')).toContainText('Pruebas en las que');
+  await expect(page.locator('#hero')).toContainText('Encuentro las fallas');
   await expect(
     page.getByRole('complementary', { name: 'Veni a Ver para comercios' })
   ).toHaveCount(0);

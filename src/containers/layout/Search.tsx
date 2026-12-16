@@ -1,7 +1,8 @@
 'use client';
+import { VENI_URL } from '@/lib/config/veni';
 import { useProjectsSection } from '@/lib/content/projects';
 import { publicationSummaries } from '@/lib/content/publications/summaries';
-import { localPath, sections } from '@/lib/site';
+import { localPath, sections, veraApp } from '@/lib/site';
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +16,13 @@ export default function Search({ onOpen }: { onOpen: () => void }) {
   const { i18n } = useTranslation(),
     es = i18n.language === 'es',
     lang = es ? 'es' : 'en';
+  const [shortcut, setShortcut] = useState('');
+  useEffect(() => {
+    if (!window.matchMedia('(pointer:coarse)').matches)
+      setShortcut(
+        /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
+      );
+  }, []);
   const [query, setQuery] = useState(''),
     dialog = useRef<HTMLDialogElement>(null);
   const { projects } = useProjectsSection();
@@ -36,11 +44,38 @@ export default function Search({ onOpen }: { onOpen: () => void }) {
   }, [onOpen]);
   const title = es ? 'Buscar' : 'Search';
   const entries = [
-    ...Object.entries(sections).map(([url, text]) => ({
-      title: text[es ? 1 : 0],
-      href: localPath(url, es),
-      keywords: text.join(' '),
-    })),
+    {
+      title: 'Vení a Ver',
+      href: VENI_URL,
+      keywords: 'negocios comercios website servicios',
+    },
+    {
+      title: es ? 'VERA · Iniciar sesión' : 'VERA · Sign in',
+      href: veraApp,
+      keywords: 'playwright dashboard',
+    },
+    {
+      title: es ? 'Fotografía · Estudio' : 'Photography · Studio',
+      href: localPath('/studio', es),
+      keywords: 'gallery galería fotos artística',
+    },
+    {
+      title: es ? 'Pedir entrevista' : 'Request an interview',
+      href: localPath('/contact', es) + '#interview',
+      keywords: 'contactar interview',
+    },
+    {
+      title: es ? 'Experiencia' : 'Experience',
+      href: localPath('/', es) + '#experience',
+      keywords: 'career cv trayectoria',
+    },
+    ...Object.entries(sections)
+      .filter(([url]) => url !== '/studio')
+      .map(([url, text]) => ({
+        title: text[es ? 1 : 0],
+        href: localPath(url, es),
+        keywords: text.join(' '),
+      })),
     {
       title: 'Testkube · Kubernetes · GitHub Actions',
       href: localPath('/projects', es) + '#pipeline',
@@ -66,8 +101,11 @@ export default function Search({ onOpen }: { onOpen: () => void }) {
       <button
         type="button"
         onClick={show}
-        aria-label={title + ' ⌘K'}
-        aria-keyshortcuts="Meta+k Control+k"
+        className="site-search"
+        title={title}
+        aria-keyshortcuts={
+          shortcut === '⌘ K' ? 'Meta+k' : shortcut ? 'Control+k' : undefined
+        }
       >
         <svg
           aria-hidden
@@ -81,7 +119,8 @@ export default function Search({ onOpen }: { onOpen: () => void }) {
           <circle cx="10" cy="10" r="7" />
           <path d="m15 15 7 7" />
         </svg>
-        <span className="hidden xl:inline ml-2">⌘K</span>
+        <span>{title}</span>
+        {shortcut && <kbd>{shortcut}</kbd>}
       </button>
       <dialog
         onKeyDown={(e) => {
@@ -98,6 +137,10 @@ export default function Search({ onOpen }: { onOpen: () => void }) {
         }}
       >
         <div className="p-5">
+          <h2 className="text-lg mb-3">
+            {es ? 'Buscar en el sitio' : 'Search this site'}{' '}
+            {shortcut && <kbd className="text-sm ml-2">{shortcut}</kbd>}
+          </h2>
           <div className="flex gap-2">
             <input
               type="search"

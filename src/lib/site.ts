@@ -1,3 +1,5 @@
+export const profileTitle = 'Senior SDET · QA Lead · SRE';
+export const veraApp = 'https://vera.thevirginia.site/';
 export const sections = {
   '/playground': [
     'QA Playground',
@@ -6,8 +8,8 @@ export const sections = {
     'Ejecutá Playwright en Chromium y detectá una regresión en el carrito.',
   ],
   '/': [
-    'Senior SDET, QA Lead & DevOps Engineer',
-    'Senior SDET, QA Lead y DevOps Engineer',
+    profileTitle,
+    profileTitle,
     'Explore QA leadership, Playwright automation, Kubernetes on AWS and practical AI testing with Gaston Genaud.',
     'Conocé cómo lidero equipos de QA, automatizo con Playwright y ejecuto pruebas en Kubernetes sobre AWS.',
   ],
@@ -48,7 +50,7 @@ export const sections = {
     'Contactá a Gaston Genaud por una oportunidad, un proyecto o una colaboración.',
   ],
   '/cv': [
-    'Interactive résumé',
+    'Interactive resume',
     'CV interactivo',
     'Explore experience in test automation, cloud and QA leadership since 2018.',
     'Recorré mi experiencia en automatización, nube y liderazgo de QA desde 2018.',

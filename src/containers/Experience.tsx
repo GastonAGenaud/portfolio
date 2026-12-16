@@ -1,20 +1,20 @@
 'use client';
-import { useExperienceSection } from '../lib/content/experience';
-import { getSectionAnimation } from '../styles/animations';
+import { useExperienceSection } from '@/lib/content/experience';
+
 import Timeline from './Timeline';
-import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
-const Experience = () => {
+export default function Experience() {
+  const es = useTranslation().i18n.language === 'es';
   return (
-    <motion.section
-      id="experience"
-      className="gg-section"
-      {...getSectionAnimation}
-    >
-      <h2 className="heading-secondary">{useExperienceSection().title}</h2>
+    <section id="experience" className="gg-section">
+      <h2 className="gg-sub">{useExperienceSection().title}</h2>
+      <p className="gg-copy">
+        {es
+          ? 'Desde 2018 trabajo en automatización para banca, salud y comercio electrónico. Pasé de escribir pruebas a liderar equipos y definir cómo validamos cada entrega.'
+          : 'Since 2018, I’ve worked in test automation for banking, healthcare and e-commerce. I started by writing tests and now lead teams and define how we verify each release.'}
+      </p>
       <Timeline />
-    </motion.section>
+    </section>
   );
-};
-
-export default Experience;
+}

@@ -24,9 +24,9 @@ export const en = {
     'Quality, CI/CD and infrastructure that scale, with AI in the loop.',
   [tokens.heroSectionType.description]:
     
-    'Senior SDET, DevOps Engineer and QA Lead. 8+ years automating tests and CI/CD in healthcare, banking, e-commerce and gaming. I set QA strategy, mentor teams and run test execution on Kubernetes over AWS. I work with AI agents every day.',
+    'Senior SDET, QA Lead and SRE. 8+ years automating tests and CI/CD in healthcare, banking, e-commerce and gaming. I set QA strategy, mentor teams and run test execution on Kubernetes over AWS. I work with AI agents every day.',
   [tokens.heroSectionType.specialText]:
-    'Open to QA Lead, SDET or DevOps roles where quality and AI-driven automation are part of the product.',
+    'Open to QA Lead, SDET or SRE roles where quality and AI-driven automation are part of the product.',
   [tokens.heroSectionType.ctaTitle]: 'View My Resume',
 
   // About Section (Skills list)
@@ -54,7 +54,7 @@ export const en = {
   [tokens.aboutSectionType.list.items.item20]: 'Scalability',
 
   [tokens.aboutSectionType.intro]:
-    "Hello, I'm Gaston Alejandro Genaud, an SDET and DevOps Engineer passionate about exploring new technologies and stacks to enhance software quality.",
+    "Hello, I'm Gaston Alejandro Genaud, an SDET and SRE passionate about exploring new technologies and stacks to enhance software quality.",
   [tokens.aboutSectionType.history]:
     "Throughout my career, I've had the privilege to collaborate with organizations such as",
   [tokens.aboutSectionType.focus]:
@@ -81,7 +81,7 @@ export const en = {
     'Mentoring and leading QA teams, driving professional growth and continuous improvement.',
   [tokens.skillsSectionType.skill1.points.point6]:
     'Leveraging AI tools and LLMs to accelerate test design, scripting, and results analysis.',
-  [tokens.skillsSectionType.skill2.title]: 'DevOps Engineer',
+  [tokens.skillsSectionType.skill2.title]: 'SRE',
   [tokens.skillsSectionType.skill2.points.point1]:
     'Designing diagrams and workflows with Lucidchart for clear visualizations.',
   [tokens.skillsSectionType.skill2.points.point2]:
@@ -97,7 +97,7 @@ export const en = {
     'Contractor',
   [tokens.experienceSectionType.experiences[0].role]:
     
-    'Senior SDET, DevOps Engineer & QA Lead',
+    'Senior SDET · QA Lead · SRE',
   [tokens.experienceSectionType.experiences[0].started]: 'August 2022',
   [tokens.experienceSectionType.experiences[0].upto]: 'Present',
   [tokens.experienceSectionType.experiences[0].tasks[0]]:
