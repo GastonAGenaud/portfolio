@@ -1,6 +1,5 @@
 import type { Lang, PublicationVideo } from '@/lib/content/publications/types';
 
-import story from '../../../scripts/guide-videos/shorts/story.json';
 import { useRef, useState } from 'react';
 
 function Coupon({ es }: { es: boolean }) {
@@ -49,22 +48,19 @@ function Coupon({ es }: { es: boolean }) {
 export default function GuideVideo({
   lang,
   video,
-  pilot,
+  coupon,
 }: {
   lang: Lang;
   video: PublicationVideo;
-  pilot: boolean;
+  coupon: boolean;
 }) {
   const es = lang === 'es';
-  const [short, setShort] = useState(pilot);
+  const [short, setShort] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [error, setError] = useState(false);
   const player = useRef<HTMLVideoElement>(null);
-  const file = '/publications/qa-ai/shorts/d01-' + lang;
-  const source = short
-    ? { src: file + '.mp4', poster: file + '.jpg', captions: file + '.vtt' }
-    : video;
+  const source = short ? video.short : video;
   const animated = es ? 'Corto animado' : 'Animated short';
   const full = es ? 'Clase completa' : 'Full lesson';
   const toggle = async () => {
@@ -83,32 +79,30 @@ export default function GuideVideo({
   };
   return (
     <div className="guide-media">
-      {pilot && (
-        <div
-          className="guide-options"
-          role="group"
-          aria-label={es ? 'Elegí el video' : 'Choose a video'}
-        >
-          {[true, false].map((mode) => (
-            <button
-              type="button"
-              key={String(mode)}
-              aria-pressed={short === mode}
-              onClick={() => {
-                if (short !== mode) {
-                  player.current?.pause();
-                  setError(false);
-                  setStarted(false);
-                  setPlaying(false);
-                  setShort(mode);
-                }
-              }}
-            >
-              {mode ? animated + (es ? ' · 49 s' : ' · 51 s') : full}
-            </button>
-          ))}
-        </div>
-      )}
+      <div
+        className="guide-options"
+        role="group"
+        aria-label={es ? 'Elegí el video' : 'Choose a video'}
+      >
+        {[true, false].map((mode) => (
+          <button
+            type="button"
+            key={String(mode)}
+            aria-pressed={short === mode}
+            onClick={() => {
+              if (short !== mode) {
+                player.current?.pause();
+                setError(false);
+                setStarted(false);
+                setPlaying(false);
+                setShort(mode);
+              }
+            }}
+          >
+            {mode ? animated + ' · ' + video.short.seconds + ' s' : full}
+          </button>
+        ))}
+      </div>
       <figure>
         <div className="guide-frame">
           <video
@@ -173,10 +167,10 @@ export default function GuideVideo({
       {short && (
         <details>
           <summary>{es ? 'Leer la transcripción' : 'Read transcript'}</summary>
-          <p>{story[lang].join(' ')}</p>
+          <p>{video.short.transcript}</p>
         </details>
       )}
-      {pilot && <Coupon es={es} />}
+      {coupon && <Coupon es={es} />}
     </div>
   );
 }

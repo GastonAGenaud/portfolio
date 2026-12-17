@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.594
+We need a hundred test customers. How can we
+
+00:00:03.619 --> 00:00:06.925
+create them without copying real customer data?
+
+00:00:07.021 --> 00:00:10.372
+First I define each record. A unique number,
+
+00:00:10.397 --> 00:00:13.441
+a sample email address and a valid date.
+
+00:00:13.543 --> 00:00:18.993
+I ask the model for tricky cases, like a last name with an apostrophe.
+
+00:00:19.019 --> 00:00:21.569
+Then I use a generator with a fixed
+
+00:00:21.594 --> 00:00:24.438
+seed so I can reproduce the same batch.
+
+00:00:24.537 --> 00:00:27.677
+I check dates and required fields. Everything
+
+00:00:27.702 --> 00:00:30.772
+looks fine until I count the unique numbers.
+
+00:00:30.867 --> 00:00:34.123
+There are a hundred rows but only ninety-nine
+
+00:00:34.148 --> 00:00:36.820
+distinct numbers. One was used twice.
+
+00:00:36.919 --> 00:00:39.594
+Before importing, save the seed and find
+
+00:00:39.619 --> 00:00:42.024
+the two rows that share that number.

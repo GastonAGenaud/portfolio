@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.810
+Dos agentes reciben el mismo pedido.
+
+00:00:02.835 --> 00:00:06.249
+Uno ejecuta una prueba y el otro lanza toda la suite.
+
+00:00:06.339 --> 00:00:08.671
+Antes de cambiar de modelo, reviso qué
+
+00:00:08.696 --> 00:00:11.215
+instrucciones encontraron en el proyecto.
+
+00:00:11.303 --> 00:00:14.289
+Escribo una regla común. Para un cambio de inicio
+
+00:00:14.314 --> 00:00:17.055
+de sesión, primero corré la prueba de acceso.
+
+00:00:17.141 --> 00:00:19.960
+Guardo en una receta los pasos para crear una
+
+00:00:19.985 --> 00:00:22.551
+cuenta de prueba y limpiarla al terminar.
+
+00:00:22.639 --> 00:00:25.923
+Después conecto al agente con el navegador de pruebas.
+
+00:00:25.948 --> 00:00:28.497
+Le doy solo las herramientas que necesita.
+
+00:00:28.584 --> 00:00:31.190
+Repito el pedido y comparo los registros.
+
+00:00:31.215 --> 00:00:33.949
+Ahora los dos empiezan por la misma prueba.
+
+00:00:34.039 --> 00:00:38.615
+Si mañana cambia el comando, ¿en cuántos lugares tendrías que editarlo?

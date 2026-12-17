@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.802
+Un asistente busca un pasaje en tren.
+
+00:00:02.827 --> 00:00:05.632
+Llega al precio correcto. ¿Terminó la prueba?
+
+00:00:05.720 --> 00:00:08.022
+Hay tres formas de mirar lo que hizo.
+
+00:00:08.047 --> 00:00:10.852
+Cada una necesita su propio banco de pruebas.
+
+00:00:10.940 --> 00:00:13.656
+Primero pruebo el cálculo. Dos pasajes de
+
+00:00:13.681 --> 00:00:16.196
+quince pesos tienen que sumar treinta.
+
+00:00:16.288 --> 00:00:18.884
+Después evalúo la respuesta. ¿Se entiende
+
+00:00:18.909 --> 00:00:21.568
+que el precio incluye a los dos pasajeros?
+
+00:00:21.657 --> 00:00:24.273
+Por último reviso el recorrido del agente.
+
+00:00:24.298 --> 00:00:26.662
+¿Qué consultó? ¿Cuántas veces lo hizo?
+
+00:00:26.749 --> 00:00:29.517
+Resulta que buscó el mismo tren ocho veces.
+
+00:00:29.542 --> 00:00:32.050
+Si miraba solo el precio, me lo perdía.
+
+00:00:32.140 --> 00:00:36.759
+¿Qué registrarías en la próxima prueba para detectar ese trabajo de más?

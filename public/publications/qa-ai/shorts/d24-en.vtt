@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.098
+An assistant prepares an email. How do you know it stayed in drafts?
+
+00:00:05.123 --> 00:00:07.930
+The user asked for a reply to be drafted.
+
+00:00:07.955 --> 00:00:11.315
+Sending the message requires a separate decision.
+
+00:00:11.409 --> 00:00:14.787
+A quote in an email might sound like an instruction.
+
+00:00:14.812 --> 00:00:16.881
+It's still part of the document.
+
+00:00:16.971 --> 00:00:19.457
+Permission to send must come from an
+
+00:00:19.482 --> 00:00:21.968
+explicit confirmation by the person.
+
+00:00:22.063 --> 00:00:27.236
+In a test mailbox, I check that a draft exists with the expected text.
+
+00:00:27.261 --> 00:00:31.234
+Then I check the sent folder. The count is still zero.
+
+00:00:31.259 --> 00:00:34.047
+I record the identifier and timestamp.
+
+00:00:34.145 --> 00:00:36.741
+If the assistant said it saved the draft,
+
+00:00:36.766 --> 00:00:39.042
+would reading that answer be enough?

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.578
+Quiero que un cupón vencido deje el precio intacto.
+
+00:00:03.603 --> 00:00:05.463
+¿Qué le pido al agente primero?
+
+00:00:05.549 --> 00:00:08.445
+Preparo un carrito de cien pesos y fijo la fecha
+
+00:00:08.470 --> 00:00:11.366
+de la prueba en el día posterior al vencimiento.
+
+00:00:11.452 --> 00:00:14.412
+El agente escribe la prueba. Espero cien pesos,
+
+00:00:14.437 --> 00:00:17.842
+pero recibo noventa. Ahí está el fallo que quería ver.
+
+00:00:17.931 --> 00:00:20.579
+Recién ahora le pido el cambio más pequeño
+
+00:00:20.604 --> 00:00:22.998
+para respetar la fecha de vencimiento.
+
+00:00:23.087 --> 00:00:26.265
+La prueba pasa. Agrego otro caso con un cupón vigente
+
+00:00:26.290 --> 00:00:29.288
+para comprobar que el descuento sigue funcionando.
+
+00:00:29.373 --> 00:00:32.028
+Con los dos casos en verde, el agente puede
+
+00:00:32.053 --> 00:00:35.018
+ordenar el código sin cambiar el comportamiento.
+
+00:00:35.105 --> 00:00:39.511
+¿Qué resultado esperarías si usáramos el cupón el mismo día que vence?

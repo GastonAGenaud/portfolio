@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.470
+The dashboard shows that our assistant takes twice as long.
+
+00:00:04.495 --> 00:00:08.059
+We shipped two changes yesterday. Which one mattered?
+
+00:00:08.152 --> 00:00:12.622
+Each trace records the model version and the instruction version.
+
+00:00:12.647 --> 00:00:16.024
+First I group requests that used the same model and
+
+00:00:16.049 --> 00:00:19.225
+separate the old instructions from the new ones.
+
+00:00:19.317 --> 00:00:22.524
+With the new instructions the answers are longer.
+
+00:00:22.549 --> 00:00:24.767
+Does that explain the whole delay?
+
+00:00:24.857 --> 00:00:30.074
+I compare similarly sized requests during periods with similar traffic.
+
+00:00:30.099 --> 00:00:33.043
+I check the wait for the first piece and the
+
+00:00:33.068 --> 00:00:36.079
+total response time. Only the second went up.
+
+00:00:36.172 --> 00:00:38.622
+What information would you add to the
+
+00:00:38.647 --> 00:00:41.364
+alert to speed up the next investigation?

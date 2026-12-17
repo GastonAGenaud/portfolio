@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.270
+This screen has two buttons labeled Save.
+
+00:00:03.295 --> 00:00:05.520
+Which one should the agent click?
+
+00:00:05.613 --> 00:00:08.827
+I use Playwright to connect the agent to a test
+
+00:00:08.852 --> 00:00:11.721
+browser and ask it to describe the screen.
+
+00:00:11.815 --> 00:00:14.394
+One button belongs to the profile.
+
+00:00:14.419 --> 00:00:17.381
+The other is inside the address dialog.
+
+00:00:17.483 --> 00:00:22.549
+I want to save the address. First I locate the dialog by its name.
+
+00:00:22.575 --> 00:00:25.948
+Inside that dialog I look for the Save button.
+
+00:00:25.973 --> 00:00:28.165
+Now there's exactly one match.
+
+00:00:28.264 --> 00:00:31.214
+I ask the agent for a test that saves the
+
+00:00:31.239 --> 00:00:34.261
+change and reopens the dialog to check it.
+
+00:00:34.359 --> 00:00:36.668
+If the buttons change order tomorrow,
+
+00:00:36.693 --> 00:00:39.128
+will the test still pick the right one?

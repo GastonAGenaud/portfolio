@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.423
+We changed the assistant's instructions.
+
+00:00:03.448 --> 00:00:07.328
+It used to pass nine cases out of ten. It still does.
+
+00:00:07.427 --> 00:00:11.494
+It looks like a tie. But each test has an identifier,
+
+00:00:11.519 --> 00:00:13.888
+so I can compare both versions.
+
+00:00:13.991 --> 00:00:18.695
+Under the new instructions the greeting is perfect. It used to fail.
+
+00:00:18.720 --> 00:00:22.784
+But a refund that used to work now shows the wrong amount.
+
+00:00:22.809 --> 00:00:25.138
+We gained one case and lost another.
+
+00:00:25.163 --> 00:00:28.473
+The average stayed the same while the risk went up.
+
+00:00:28.563 --> 00:00:33.693
+I save both versions, the same inputs and both answers for each case.
+
+00:00:33.719 --> 00:00:38.295
+Before releasing, which case would you put first on the regression list?

@@ -3,6 +3,7 @@ import {
   formatPublicationDate,
   toLang,
 } from '@/lib/content/publications/format';
+import { shortSeconds } from '@/lib/content/publications/qa-ai-series/shorts';
 import { publicationSummaries as publications } from '@/lib/content/publications/summaries';
 import type {
   Lang,
@@ -149,6 +150,12 @@ const Publications = () => {
                       )?.[es ? 0 : 1]
                     : formatPublicationDate(p.date, lang)}{' '}
                   · {p.readingMinutes} min
+                  {p.day && (
+                    <span className="guide-clip">
+                      <span aria-hidden>▶ </span>
+                      {es ? 'Corto' : 'Short'} · {shortSeconds(p.day, lang)} s
+                    </span>
+                  )}
                 </span>
                 <h3>{p.title[lang]}</h3>
                 <p>{p.summary[lang]}</p>

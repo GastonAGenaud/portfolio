@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.642
+A safety evaluation returns twelve alerts.
+
+00:00:03.667 --> 00:00:06.281
+Do we have twelve confirmed issues?
+
+00:00:06.381 --> 00:00:10.134
+I'm reviewing a report from an authorized test that
+
+00:00:10.159 --> 00:00:13.615
+used fictional data in an isolated environment.
+
+00:00:13.713 --> 00:00:16.780
+First I identify the expected behavior and
+
+00:00:16.805 --> 00:00:19.944
+compare it with the evidence for each case.
+
+00:00:20.043 --> 00:00:22.759
+Five alerts describe the same incident.
+
+00:00:22.784 --> 00:00:25.359
+I group them and keep the references.
+
+00:00:25.455 --> 00:00:30.180
+One alert doesn't have enough evidence. I mark it for further review.
+
+00:00:30.205 --> 00:00:35.337
+For each confirmed issue, I document the impact and assign an owner.
+
+00:00:35.361 --> 00:00:37.913
+What information would you remove from a
+
+00:00:37.938 --> 00:00:40.812
+screenshot before attaching it to the report?

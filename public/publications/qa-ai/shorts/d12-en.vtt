@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.948
+Forty tests failed this morning. Do we have forty different bugs?
+
+00:00:04.973 --> 00:00:08.622
+I give the model a summary with personal data removed
+
+00:00:08.647 --> 00:00:11.742
+and ask it to group by the first failed step.
+
+00:00:11.836 --> 00:00:16.882
+Twenty-four tests stopped at sign-in. They never even reached the cart.
+
+00:00:16.907 --> 00:00:19.251
+Ten others couldn't find a product.
+
+00:00:19.276 --> 00:00:22.567
+The remaining six failed at payment confirmation.
+
+00:00:22.660 --> 00:00:25.282
+Now I have three groups. I still need to
+
+00:00:25.307 --> 00:00:28.194
+check whether there are really three causes.
+
+00:00:28.285 --> 00:00:31.199
+I rerun one case per group and open its
+
+00:00:31.224 --> 00:00:34.515
+trace to find the first unexpected response.
+
+00:00:34.615 --> 00:00:38.785
+If two groups share a cause, how would you change the report?

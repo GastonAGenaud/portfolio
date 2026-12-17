@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.814
+Una prueba de Playwright está en rojo.
+
+00:00:02.839 --> 00:00:05.953
+El agente la arregla y vuelve a verde. ¿Qué cambió?
+
+00:00:06.040 --> 00:00:08.584
+Rebobinemos. El primer agente armó un plan
+
+00:00:08.609 --> 00:00:11.153
+para verificar la descarga de una factura.
+
+00:00:11.239 --> 00:00:13.912
+El segundo convirtió ese plan en una prueba.
+
+00:00:13.937 --> 00:00:17.161
+Hace clic y comprueba que el archivo tiene contenido.
+
+00:00:17.248 --> 00:00:20.299
+Un cambio en el nombre del botón rompió la prueba.
+
+00:00:20.324 --> 00:00:23.128
+Ahí entra el agente que propone la reparación.
+
+00:00:23.215 --> 00:00:25.908
+Reviso las diferencias. Actualizó el botón,
+
+00:00:25.933 --> 00:00:28.879
+pero también borró la comprobación del archivo.
+
+00:00:28.968 --> 00:00:32.198
+Restauro esa condición y simulo una factura vacía.
+
+00:00:32.223 --> 00:00:34.802
+La prueba vuelve a detectar el problema.
+
+00:00:34.892 --> 00:00:36.840
+Antes de aceptar una reparación,
+
+00:00:36.865 --> 00:00:39.492
+probala con el defecto que querés detectar.

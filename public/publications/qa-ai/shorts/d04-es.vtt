@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.417
+Vamos a armar un laboratorio de pruebas con una
+
+00:00:03.442 --> 00:00:06.422
+sola pregunta. ¿Cuál es la capital de Argentina?
+
+00:00:06.509 --> 00:00:09.152
+Antes de instalar nada, anoto las versiones
+
+00:00:09.177 --> 00:00:11.323
+de las herramientas que voy a usar.
+
+00:00:11.409 --> 00:00:14.239
+Arranco el modelo local y le hago la pregunta
+
+00:00:14.264 --> 00:00:16.840
+desde la terminal. Responde Buenos Aires.
+
+00:00:16.928 --> 00:00:19.187
+Guardo la pregunta en un archivo y la
+
+00:00:19.212 --> 00:00:21.656
+respuesta esperada en un caso de prueba.
+
+00:00:21.743 --> 00:00:24.521
+Ahora conecto el evaluador al mismo modelo.
+
+00:00:24.546 --> 00:00:27.128
+Quiero ver un caso ejecutado y aprobado.
+
+00:00:27.219 --> 00:00:29.681
+Para comprobar que el evaluador funciona,
+
+00:00:29.706 --> 00:00:33.078
+cambio la respuesta esperada por Lima. Tiene que fallar.
+
+00:00:33.164 --> 00:00:36.239
+Restauro Buenos Aires y vuelvo a correr la prueba.
+
+00:00:36.264 --> 00:00:39.214
+¿Qué revisarías si solo funciona en la terminal?

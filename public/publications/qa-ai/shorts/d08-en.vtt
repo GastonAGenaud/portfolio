@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.607
+Would you send a typo and a blocked payment to the same queue?
+
+00:00:04.632 --> 00:00:07.845
+I'll test a bug classifier with Promptfoo.
+
+00:00:07.870 --> 00:00:10.390
+First I write the priority rules.
+
+00:00:10.492 --> 00:00:13.655
+If nobody can pay, the issue is critical.
+
+00:00:13.680 --> 00:00:16.377
+A missing accent gets low priority.
+
+00:00:16.480 --> 00:00:19.588
+I save ten reports that I've already labeled.
+
+00:00:19.613 --> 00:00:22.651
+The model sees the text without the answers.
+
+00:00:22.745 --> 00:00:26.644
+I check two things separately. Can I parse the output?
+
+00:00:26.669 --> 00:00:29.041
+Does the priority match my label?
+
+00:00:29.139 --> 00:00:32.345
+I run every case three times. If the same
+
+00:00:32.370 --> 00:00:35.577
+payment changes priority, I want to know.
+
+00:00:35.681 --> 00:00:40.407
+Now add a second model. How many results should you have in total?

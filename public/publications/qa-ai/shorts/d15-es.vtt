@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.128
+Ayer un modelo acertaba siete de cada diez
+
+00:00:03.153 --> 00:00:05.781
+preguntas. Hoy acierta nueve. ¿Qué mejoró?
+
+00:00:05.869 --> 00:00:09.353
+Reviso la configuración. Cambiamos el modelo y también la
+
+00:00:09.378 --> 00:00:12.923
+temperatura, que influye en la variedad de las respuestas.
+
+00:00:13.009 --> 00:00:15.914
+Con dos cambios a la vez es difícil atribuir
+
+00:00:15.940 --> 00:00:18.778
+el resultado. Volvamos al punto de partida.
+
+00:00:18.869 --> 00:00:20.559
+Guardo las diez preguntas,
+
+00:00:20.584 --> 00:00:23.593
+las instrucciones y la configuración original.
+
+00:00:23.684 --> 00:00:27.071
+Ahora cambio solo el modelo. Uso la misma temperatura
+
+00:00:27.096 --> 00:00:29.711
+en ambos y repito la prueba varias veces.
+
+00:00:29.800 --> 00:00:33.180
+Después dejo fijo el modelo y varío la temperatura.
+
+00:00:33.205 --> 00:00:36.251
+Comparo aciertos y diferencias entre corridas.
+
+00:00:36.343 --> 00:00:38.671
+¿Qué datos tendrías que guardar para
+
+00:00:38.696 --> 00:00:41.024
+repetir mañana la misma comparación?

@@ -14,6 +14,9 @@ test('switching language to Spanish translates the page', async ({ page }) => {
   );
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('#hero .availability')).toHaveText(
+    'Buenos Aires, Argentina'
+  );
   await expect(page.locator('#hero a[href$=".pdf"]')).toHaveAttribute(
     'href',
     '/resume_es.pdf'

@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.552
+Yesterday a model got seven out of ten questions right.
+
+00:00:04.577 --> 00:00:07.072
+Today it gets nine. What improved?
+
+00:00:07.171 --> 00:00:10.531
+I check the settings. We changed both the model and
+
+00:00:10.556 --> 00:00:14.048
+the temperature, which affects how much answers vary.
+
+00:00:14.140 --> 00:00:17.988
+Two changes at once make it hard to explain the result.
+
+00:00:18.013 --> 00:00:20.523
+Let's go back to the starting point.
+
+00:00:20.619 --> 00:00:25.387
+I save the ten questions, the instructions and the original settings.
+
+00:00:25.412 --> 00:00:29.626
+Now I change only the model. I use the same temperature
+
+00:00:29.651 --> 00:00:32.941
+for both and repeat the test several times.
+
+00:00:33.043 --> 00:00:36.918
+Next I keep the model fixed and vary the temperature.
+
+00:00:36.943 --> 00:00:40.745
+I compare correct answers and variation across runs.
+
+00:00:40.844 --> 00:00:44.887
+What would you need to save to repeat the comparison tomorrow?

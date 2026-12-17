@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.696
+En esta pantalla hay dos botones que dicen guardar.
+
+00:00:03.721 --> 00:00:05.717
+¿Cuál tiene que tocar el agente?
+
+00:00:05.805 --> 00:00:08.645
+Con Playwright conecto el agente a un navegador
+
+00:00:08.670 --> 00:00:11.388
+de prueba y le pido que describa la pantalla.
+
+00:00:11.473 --> 00:00:14.360
+Un botón está en el perfil. El otro pertenece
+
+00:00:14.385 --> 00:00:16.753
+al diálogo para cambiar la dirección.
+
+00:00:16.843 --> 00:00:21.184
+Quiero guardar la dirección. Primero ubico el diálogo por su nombre.
+
+00:00:21.209 --> 00:00:24.036
+Dentro de ese diálogo busco el botón guardar.
+
+00:00:24.061 --> 00:00:26.064
+Ahora hay una sola coincidencia.
+
+00:00:26.152 --> 00:00:28.653
+Le pido al agente una prueba que guarde el
+
+00:00:28.678 --> 00:00:31.479
+cambio y vuelva a abrir el diálogo para leerlo.
+
+00:00:31.564 --> 00:00:33.976
+Si mañana cambia el orden de los botones,
+
+00:00:34.001 --> 00:00:36.294
+¿la prueba sigue eligiendo el correcto?

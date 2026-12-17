@@ -41,7 +41,11 @@ export interface Publication {
   video?: Localized<PublicationVideo>;
 }
 
-export interface PublicationVideo {
+export interface PublicationVideo extends MediaSource {
+  short: MediaSource & { transcript: string; seconds: number };
+}
+
+interface MediaSource {
   src: string;
   // WebVTT captions of the narration.
   captions: string;

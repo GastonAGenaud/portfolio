@@ -33,12 +33,7 @@ export default function DevHome() {
           <Signature className="portrait-sign" aria-hidden="true" />
         </div>
         <div className="intro-text">
-          <p className="gg-kicker availability">
-            Buenos Aires, Argentina
-            <span className="hidden sm:inline">
-              · {es ? 'Trabajo remoto' : 'Open to remote roles'}
-            </span>
-          </p>
+          <p className="gg-kicker availability">Buenos Aires, Argentina</p>
           <h1>
             Gaston <span>Genaud</span>
           </h1>

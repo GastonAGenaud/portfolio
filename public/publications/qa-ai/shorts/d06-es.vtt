@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.717
+Necesitamos cien clientes de prueba.
+
+00:00:02.742 --> 00:00:06.081
+¿Cómo los creamos sin copiar datos de personas reales?
+
+00:00:06.168 --> 00:00:08.791
+Primero defino la forma de cada registro.
+
+00:00:08.816 --> 00:00:12.472
+Un número único, un correo de ejemplo y una fecha válida.
+
+00:00:12.561 --> 00:00:15.502
+Le pido al modelo que proponga casos difíciles,
+
+00:00:15.527 --> 00:00:17.459
+como un apellido con apóstrofo.
+
+00:00:17.547 --> 00:00:20.154
+Después uso un generador con una semilla
+
+00:00:20.179 --> 00:00:22.654
+fija para poder repetir el mismo lote.
+
+00:00:22.745 --> 00:00:25.562
+Reviso las fechas y los campos obligatorios.
+
+00:00:25.587 --> 00:00:28.985
+Todo parece bien hasta que cuento los números únicos.
+
+00:00:29.075 --> 00:00:33.992
+Hay cien filas y solo noventa y nueve números distintos. Se repitió uno.
+
+00:00:34.017 --> 00:00:36.904
+Antes de importar, guardá la semilla y localizá
+
+00:00:36.929 --> 00:00:39.257
+las dos filas que comparten el número.

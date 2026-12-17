@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.245
+The average response takes two seconds.
+
+00:00:03.270 --> 00:00:05.731
+Is that enough to pass a load test?
+
+00:00:05.827 --> 00:00:11.192
+Before measuring with k6, we agree on a target for a test environment.
+
+00:00:11.217 --> 00:00:14.160
+At least ninety-five out of every hundred
+
+00:00:14.185 --> 00:00:17.706
+responses must arrive in less than three seconds.
+
+00:00:17.803 --> 00:00:22.123
+I sort a hundred response times from fastest to slowest.
+
+00:00:22.148 --> 00:00:25.438
+Only ninety meet the target. Ten take too long,
+
+00:00:25.463 --> 00:00:27.976
+even though the average looked good.
+
+00:00:28.072 --> 00:00:31.136
+I save the result along with the number of
+
+00:00:31.161 --> 00:00:34.004
+responses and the size of the requests.
+
+00:00:34.103 --> 00:00:38.551
+What's the maximum number of slow responses this test could accept?

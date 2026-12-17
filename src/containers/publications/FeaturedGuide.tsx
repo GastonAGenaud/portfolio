@@ -1,4 +1,5 @@
 import { seriesMeta } from '@/lib/content/publications/qa-ai-series/meta';
+import { shortSeconds } from '@/lib/content/publications/qa-ai-series/shorts';
 import type { Lang } from '@/lib/content/publications/types';
 
 import Image from 'next/image';
@@ -22,7 +23,7 @@ export default function FeaturedGuide({ lang }: { lang: Lang }) {
       />
       <span className="guide-text">
         <span className="guide-label">
-          {es ? 'Corto animado · 49 s' : 'Animated short · 51 s'}
+          {es ? 'Corto animado' : 'Animated short'} · {shortSeconds(1, lang)} s
         </span>
         <strong>
           {es

@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.119
+Cuarenta pruebas fallaron esta mañana. ¿Hay cuarenta errores distintos?
+
+00:00:05.144 --> 00:00:08.188
+Le paso al modelo un resumen sin datos personales
+
+00:00:08.213 --> 00:00:11.194
+y le pido que agrupe por el primer paso fallido.
+
+00:00:11.281 --> 00:00:14.581
+Veinticuatro pruebas se frenaron al iniciar sesión.
+
+00:00:14.606 --> 00:00:16.667
+Ni siquiera llegaron al carrito.
+
+00:00:16.757 --> 00:00:19.198
+Otras diez no encontraron un producto.
+
+00:00:19.223 --> 00:00:22.378
+Las seis restantes fallaron al confirmar el pago.
+
+00:00:22.468 --> 00:00:24.972
+Ya tengo tres grupos. Todavía me falta
+
+00:00:24.997 --> 00:00:27.767
+comprobar si realmente tienen tres causas.
+
+00:00:27.859 --> 00:00:30.766
+Repito un caso de cada grupo y abro su traza
+
+00:00:30.791 --> 00:00:33.499
+para ver la primera respuesta inesperada.
+
+00:00:33.591 --> 00:00:38.145
+Si dos grupos comparten la misma causa, ¿cómo cambiarías el informe?

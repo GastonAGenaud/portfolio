@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.651
+Two agents get the same request. One runs a
+
+00:00:03.676 --> 00:00:06.901
+single test. The other runs the whole suite.
+
+00:00:07.000 --> 00:00:09.568
+Before switching models, I check what
+
+00:00:09.593 --> 00:00:12.722
+instructions each agent found in the project.
+
+00:00:12.817 --> 00:00:18.013
+I write a shared rule. For a login change, run the sign-in test first.
+
+00:00:18.037 --> 00:00:20.495
+I save a recipe for creating a test
+
+00:00:20.520 --> 00:00:23.119
+account and cleaning it up afterward.
+
+00:00:23.215 --> 00:00:26.378
+Next I connect the agent to the test browser.
+
+00:00:26.403 --> 00:00:28.786
+I give it only the tools it needs.
+
+00:00:28.883 --> 00:00:31.958
+I repeat the request and compare the logs.
+
+00:00:31.983 --> 00:00:34.985
+Now both agents start with the same test.
+
+00:00:35.084 --> 00:00:39.831
+If the command changes tomorrow, how many places would you need to edit?

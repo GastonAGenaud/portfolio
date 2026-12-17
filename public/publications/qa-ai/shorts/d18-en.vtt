@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.156
+The model got it right. I tried again and it failed.
+
+00:00:04.181 --> 00:00:06.563
+What number belongs in the report?
+
+00:00:06.659 --> 00:00:10.595
+I keep the question, model and instructions the same.
+
+00:00:10.620 --> 00:00:14.200
+I make five separate requests and save every answer,
+
+00:00:14.225 --> 00:00:16.556
+including the one that went wrong.
+
+00:00:16.651 --> 00:00:19.322
+Four correct answers in five attempts.
+
+00:00:19.347 --> 00:00:23.012
+For this sample, the success rate is eighty percent.
+
+00:00:23.108 --> 00:00:25.900
+That describes these five runs. We still know
+
+00:00:25.925 --> 00:00:29.030
+little about what will happen in the next hundred.
+
+00:00:29.117 --> 00:00:32.835
+I open the failed case. Mixing up a greeting and mixing
+
+00:00:32.860 --> 00:00:36.101
+up a payment amount have different consequences.
+
+00:00:36.193 --> 00:00:38.485
+Which mistake would make you stop a
+
+00:00:38.510 --> 00:00:41.066
+release even with a high average score?

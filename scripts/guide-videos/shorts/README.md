@@ -1,22 +1,29 @@
-# El caso del cupón
+# Cortos de las 31 guías
 
-El corto del día 1 tiene dos ediciones, español e inglés. El guion de `story.json` también se usa para la transcripción en la página. La clase completa sigue en `public/publications/qa-ai/videos`.
+Cada guía tiene un corto en español y otro en inglés. El guion del día 1 está en `story.json`. Los días 2 a 31 están en `episodes.json`, con una frase por escena. El sitio usa esos mismos textos para la transcripción. Las clases completas se conservan en `public/publications/qa-ai/videos`.
 
-## Render local
+## Regenerar un corto
 
-Desde la raíz, con Node 22, Python 3.11, FFmpeg con libx264 y la fuente Arial disponible, descargá [los archivos del modelo Kokoro v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) en un directorio temporal. Se usan `kokoro-v1.0.int8.onnx` y `voices-v1.0.bin`. Las voces sintéticas son `em_alex` y `am_michael`.
+Desde la raíz del repositorio, con Node 22, Python 3.11, FFmpeg con libx264, ffprobe y la fuente Arial. Descargá [los archivos de Kokoro v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) y guardá `kokoro-v1.0.int8.onnx` y `voices-v1.0.bin` en la carpeta indicada por `VOICE_MODELS`. Las voces sintéticas son `em_alex` y `am_michael`.
 
 ```bash
 set -euo pipefail
-export VOICE_MODELS=/tmp/gg4voices
+export VOICE_MODELS="$HOME/.cache/kokoro"
 export SOUND_CACHE="$(mktemp -d)"
 python3.11 -m venv "$SOUND_CACHE/env"
 "$SOUND_CACHE/env/bin/pip" install kokoro-onnx==0.6.1
 npm install --prefix "$SOUND_CACHE" @napi-rs/canvas@1.2.1
 export NODE_PATH="$SOUND_CACHE/node_modules"
-"$SOUND_CACHE/env/bin/python" scripts/guide-videos/shorts/voice.py
-node scripts/guide-videos/shorts/film.cjs --preview
-node scripts/guide-videos/shorts/film.cjs
+shorts=scripts/guide-videos/shorts
+"$SOUND_CACHE/env/bin/python" "$shorts/voice.py" 2
+node "$shorts/film.cjs" 2 --preview
+node "$shorts/film.cjs" 2
+node "$shorts/verify.mjs" --write
 ```
 
-`voice.py` sintetiza cada frase, mide la amplitud para animar la boca y compone la música y los efectos. `film.cjs` dibuja las escenas cuadro a cuadro a 24 fps. El modo de vista previa guarda una captura por escena en el directorio temporal y actualiza las portadas. Si cambiás los tiempos, revisá las duraciones que muestran FeaturedGuide y GuideVideo. Los únicos archivos multimedia necesarios en producción son los MP4, JPG y VTT de `public/publications/qa-ai/shorts`.
+Los dos generadores aceptan uno o más días. Para procesar toda la serie pasá `{1..31}` en Bash. En macOS podés usar `VIDEO_ENCODER=videotoolbox` para codificar en H.264 por hardware.
+
+- `voice.py` sintetiza cada frase, mide la amplitud para animar la boca, compone la música y los efectos, y genera los subtítulos.
+- `boards.json` asocia cada frase con un dibujo y dos rótulos, uno por idioma. El signo `~` separa las líneas y la barra `/` separa elementos de listas.
+- `film.cjs` dibuja cada cuadro a 24 fps. Con `--preview` guarda una captura por escena en la carpeta temporal y actualiza las portadas. Sin ese parámetro también genera los MP4.
+- `verify.mjs` comprueba los 62 videos y compara los subtítulos con el guion. Con `--write` también actualiza las duraciones del catálogo en `src/lib/content/publications/qa-ai-series/short-durations.json`.

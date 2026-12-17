@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.757
+Una evaluación de seguridad devuelve doce alertas.
+
+00:00:03.782 --> 00:00:06.120
+¿Tenemos doce problemas confirmados?
+
+00:00:06.211 --> 00:00:09.212
+Trabajo con el informe de una prueba autorizada
+
+00:00:09.236 --> 00:00:12.173
+que usó datos ficticios en un entorno aislado.
+
+00:00:12.263 --> 00:00:15.125
+Primero identifico el comportamiento esperado
+
+00:00:15.150 --> 00:00:17.884
+y lo comparo con la evidencia de cada caso.
+
+00:00:17.973 --> 00:00:20.865
+Cinco alertas describen el mismo incidente.
+
+00:00:20.890 --> 00:00:23.442
+Las agrupo y conservo sus referencias.
+
+00:00:23.535 --> 00:00:28.409
+Una alerta no tiene evidencia suficiente. La dejo pendiente de revisión.
+
+00:00:28.435 --> 00:00:31.350
+Para cada problema confirmado documento el
+
+00:00:31.375 --> 00:00:34.221
+impacto y asigno una persona responsable.
+
+00:00:34.316 --> 00:00:38.508
+¿Qué dato sacarías de una captura antes de adjuntarla al informe?

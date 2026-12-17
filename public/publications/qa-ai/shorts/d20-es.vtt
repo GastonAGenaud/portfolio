@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.150
+Cambiamos las instrucciones del asistente.
+
+00:00:03.175 --> 00:00:06.335
+Antes aprobaba nueve casos de diez. Ahora también.
+
+00:00:06.424 --> 00:00:09.197
+Parece un empate. Pero cada prueba tiene un
+
+00:00:09.222 --> 00:00:12.386
+identificador y puedo comparar las dos versiones.
+
+00:00:12.476 --> 00:00:16.882
+Con las instrucciones nuevas, el saludo sale perfecto. Antes fallaba.
+
+00:00:16.907 --> 00:00:19.763
+En cambio, una devolución que antes funcionaba
+
+00:00:19.788 --> 00:00:22.017
+ahora muestra un importe incorrecto.
+
+00:00:22.105 --> 00:00:24.259
+Ganamos un caso y perdimos otro.
+
+00:00:24.284 --> 00:00:27.254
+El promedio quedó igual y el riesgo aumentó.
+
+00:00:27.347 --> 00:00:29.920
+Guardo ambas versiones, los mismos datos
+
+00:00:29.945 --> 00:00:32.583
+de entrada y las dos respuestas por caso.
+
+00:00:32.673 --> 00:00:34.829
+Antes de publicar, ¿qué caso pondrías
+
+00:00:34.854 --> 00:00:36.892
+primero en la lista de regresiones?

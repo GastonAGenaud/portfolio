@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.056
+La respuesta promedio tarda dos segundos.
+
+00:00:03.081 --> 00:00:05.952
+¿Eso alcanza para aprobar una prueba de carga?
+
+00:00:06.040 --> 00:00:10.808
+Antes de medir con k6, acordamos un objetivo para un entorno de prueba.
+
+00:00:10.833 --> 00:00:13.822
+Al menos noventa y cinco de cada cien respuestas
+
+00:00:13.847 --> 00:00:16.585
+tienen que llegar en menos de tres segundos.
+
+00:00:16.672 --> 00:00:20.438
+Ordeno cien tiempos, desde el más rápido hasta el más lento.
+
+00:00:20.463 --> 00:00:23.837
+Solo noventa cumplen. Diez tardan más de lo permitido,
+
+00:00:23.862 --> 00:00:25.914
+aunque el promedio parecía bueno.
+
+00:00:26.003 --> 00:00:28.485
+Guardo el resultado junto con la cantidad
+
+00:00:28.510 --> 00:00:31.115
+de respuestas y el tamaño de las consultas.
+
+00:00:31.201 --> 00:00:35.671
+¿Cuántas respuestas lentas podría aceptar esta prueba como máximo?

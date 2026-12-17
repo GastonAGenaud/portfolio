@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.187
+Un equipo tiene cuarenta pruebas nuevas para
+
+00:00:03.212 --> 00:00:05.591
+el botón de pago. ¿Por cuál empezarías?
+
+00:00:05.677 --> 00:00:08.124
+El modelo ordenó la lista por pantalla.
+
+00:00:08.149 --> 00:00:10.660
+Arriba de todo quedó el color del botón.
+
+00:00:10.748 --> 00:00:13.244
+Más abajo hay un caso que me preocupa.
+
+00:00:13.269 --> 00:00:16.495
+Una persona toca dos veces y le cobran dos veces.
+
+00:00:16.587 --> 00:00:19.073
+Le pido al agente que prepare un carrito
+
+00:00:19.098 --> 00:00:21.271
+de prueba y simule esos dos toques.
+
+00:00:21.359 --> 00:00:23.702
+Ahora viene la decisión de ingeniería.
+
+00:00:23.727 --> 00:00:26.256
+¿Cómo comprobamos que hubo un solo cobro?
+
+00:00:26.344 --> 00:00:28.982
+Cruzo el pedido con los movimientos del medio
+
+00:00:29.007 --> 00:00:31.586
+de pago de prueba. Tiene que haber uno solo.
+
+00:00:31.671 --> 00:00:35.561
+El agente escribió los pasos. Yo elegí el riesgo y la evidencia.
+
+00:00:35.586 --> 00:00:38.191
+¿Qué revisarías si el pago fuera rechazado?

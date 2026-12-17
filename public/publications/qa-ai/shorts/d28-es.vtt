@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.725
+Una evaluación falló y todavía puedo
+
+00:00:02.750 --> 00:00:05.163
+integrar el cambio. ¿Qué se nos escapó?
+
+00:00:05.251 --> 00:00:07.953
+Reviso el flujo de integración. El trabajo
+
+00:00:07.978 --> 00:00:10.615
+de evaluación se ejecutó y quedó en rojo.
+
+00:00:10.705 --> 00:00:12.981
+Abro la regla de la rama de destino.
+
+00:00:13.006 --> 00:00:15.602
+Ahí figura como obligatorio otro control.
+
+00:00:15.691 --> 00:00:18.190
+Vinculo el control correcto y preparo un
+
+00:00:18.215 --> 00:00:20.652
+cambio de prueba con un fallo conocido.
+
+00:00:20.740 --> 00:00:22.968
+Ahora la integración queda bloqueada.
+
+00:00:22.993 --> 00:00:26.194
+Corrijo el caso y verifico que el bloqueo se levante.
+
+00:00:26.280 --> 00:00:29.535
+También pruebo un cambio que solo toca documentación.
+
+00:00:29.560 --> 00:00:32.629
+No quiero dejar un control pendiente para siempre.
+
+00:00:32.716 --> 00:00:35.290
+¿Qué evaluación rápida exigirías en cada
+
+00:00:35.315 --> 00:00:37.889
+cambio y cuál reservarías para la noche?

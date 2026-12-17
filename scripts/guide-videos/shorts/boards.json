@@ -1,0 +1,352 @@
+{
+  "2": [
+    ["card", "40 pruebas~¿Qué va primero?", "40 tests~Which comes first?"],
+    ["window", "Pagar~¿El color?", "Pay~Button color?"],
+    ["fail", "2 cobros~1 pedido", "2 charges~1 order"],
+    ["flow", "1 carrito~2 toques", "1 cart~2 taps"],
+    ["lens", "¿Qué valido?~El cobro", "What matters?~The charge"],
+    ["pass", "1 pedido~1 solo cobro", "1 order~1 charge"],
+    ["card", "Pago rechazado~¿Y el saldo?", "Declined~What about balance?"]
+  ],
+  "3": [
+    ["chat", "Caso cerrado~¿Seguro?", "Ticket closed~Are you sure?"],
+    ["split", "Cerrado~Resuelto", "Closed~Resolved"],
+    [
+      "fail",
+      "Caso abierto~Mensaje incorrecto",
+      "Ticket open~Incorrect message"
+    ],
+    ["lens", "Caso 42~Estado guardado", "Ticket 42~Saved status"],
+    ["term", "estado = abierto~Falla", "status = open~Failed"],
+    ["chat", "¿Qué cambió?~¿Es verdad?", "What changed?~Is it true?"],
+    ["flow", "Estado~Mensaje", "State~Message"]
+  ],
+  "4": [
+    ["flask", "Laboratorio~Primera prueba", "Test lab~First run"],
+    ["term", "node -v~git --version", "node -v~git --version"],
+    ["chat", "Argentina~Buenos Aires", "Argentina~Buenos Aires"],
+    ["doc", "Pregunta~Respuesta esperada", "Question~Expected answer"],
+    ["pass", "1 de 1~Buenos Aires", "1 of 1~Buenos Aires"],
+    ["fail", "Lima~Error esperado", "Lima~Expected failure"],
+    ["term", "Buenos Aires~¿Mismo modelo?", "Buenos Aires~Same model?"]
+  ],
+  "5": [
+    ["box", "Envío gratis~¿Quién califica?", "Free shipping~Who qualifies?"],
+    ["bot", "3 compras~¿De dónde salió?", "3 orders~Says who?"],
+    ["doc", "Antes de probar~Preguntá", "Before testing~Ask first"],
+    ["rows", "Compras~Plazo/Devoluciones", "Orders~Time frame/Returns"],
+    ["box", "5 compras~En 30 días", "5 orders~In 30 days"],
+    ["range", "4~5/6", "4~5/6"],
+    ["box", "5 − 1~¿Envío gratis?", "5 − 1~Free shipping?"]
+  ],
+  "6": [
+    ["data", "100 clientes~Datos ficticios", "100 customers~Synthetic data"],
+    ["rows", "Número~Correo/Fecha", "Number~Email/Date"],
+    ["doc", "O’Connor~Caso especial", "O’Connor~Edge case"],
+    ["flow", "Semilla 42~Lote A", "Seed 42~Batch A"],
+    ["lens", "Validación~¿Todos únicos?", "Validation~All unique?"],
+    ["split", "100 filas~99 únicos", "100 rows~99 unique"],
+    ["data", "ID 27 × 2~Buscá el duplicado", "ID 27 × 2~Find the duplicate"]
+  ],
+  "7": [
+    ["train", "¿Precio final?~2 pasajeros", "Final fare?~2 passengers"],
+    ["rows", "Cálculo~Respuesta/Acciones", "Calculation~Answer/Actions"],
+    ["pass", "2 × $15~$30", "2 × $15~$30"],
+    ["chat", "Total para dos~$30", "Total for two~$30"],
+    ["lens", "La búsqueda~¿Cuántas veces?", "The search~How many times?"],
+    ["fail", "8 consultas~1 solo tren", "8 searches~1 train"],
+    [
+      "train",
+      "¿Qué medirías?~Acciones y costo",
+      "What to measure?~Actions and cost"
+    ]
+  ],
+  "8": [
+    ["bug", "¿Qué tan grave?~Clasificar errores", "How serious?~Bug triage"],
+    ["doc", "Promptfoo~Reglas de prioridad", "Promptfoo~Priority rules"],
+    [
+      "split",
+      "Pago bloqueado~Falta una tilde",
+      "Payment blocked~Missing accent"
+    ],
+    ["data", "10 reportes~Etiquetas ocultas", "10 reports~Labels hidden"],
+    ["rows", "Leer salida~Comparar/Registrar", "Parse output~Compare/Record"],
+    ["flow", "10 casos~30 resultados", "10 cases~30 results"],
+    ["bot", "2 modelos~¿Cuántas salidas?", "2 models~How many results?"]
+  ],
+  "9": [
+    ["bot", "2 agentes~Un mismo pedido", "2 agents~One request"],
+    ["lens", "Instrucciones~¿Qué leyeron?", "Instructions~What did they read?"],
+    ["doc", "Regla común~Primero el acceso", "Shared rule~Sign-in first"],
+    ["rows", "Crear cuenta~Probar/Limpiar", "Create account~Test/Clean up"],
+    ["window", "Navegador~Solo lo necesario", "Test browser~Only what we need"],
+    ["pass", "2 registros~Mismo inicio", "2 logs~Same first step"],
+    ["term", "1 comando~¿Dónde se define?", "1 command~Where is it defined?"]
+  ],
+  "10": [
+    ["window", "2 botones~¿Cuál guarda?", "2 buttons~Which saves?"],
+    [
+      "bot",
+      "Playwright MCP~Describir pantalla",
+      "Playwright MCP~Describe the screen"
+    ],
+    ["split", "Perfil~Dirección", "Profile~Address"],
+    ["lens", "Diálogo~Cambiar dirección", "Dialog~Edit address"],
+    ["pass", "Guardar~1 coincidencia", "Save~1 match"],
+    ["rows", "Guardar~Reabrir/Verificar", "Save~Reopen/Verify"],
+    ["window", "Otro orden~¿Mismo botón?", "New order~Same button?"]
+  ],
+  "11": [
+    ["bot", "Test Agents~¿Qué cambió?", "Test Agents~What changed?"],
+    ["doc", "Planner~Plan de descarga", "Planner~Download plan"],
+    ["flow", "Generator~Verificar archivo", "Generator~Check file"],
+    ["bug", "Healer~Nombre nuevo", "Healer~New name"],
+    [
+      "fail",
+      "Sin verificación~Archivo sin validar",
+      "Check removed~File unchecked"
+    ],
+    ["term", "0 bytes~Fallo detectado", "0 bytes~Failure caught"],
+    [
+      "lens",
+      "Antes de aprobar~Probá el defecto",
+      "Before approval~Try the defect"
+    ]
+  ],
+  "12": [
+    ["bug", "40 fallos~¿40 causas?", "40 failures~40 causes?"],
+    ["bot", "Agrupar por~Primer fallo", "Group by~First failure"],
+    ["window", "24 casos~Inicio de sesión", "24 cases~Sign-in"],
+    [
+      "rows",
+      "24 accesos~10 productos/6 pagos",
+      "24 sign-ins~10 products/6 payments"
+    ],
+    ["lens", "3 grupos~¿3 causas?", "3 groups~3 causes?"],
+    ["flow", "Repetir~Leer la traza", "Rerun~Read trace"],
+    ["doc", "Informe~¿Causa compartida?", "Report~Shared cause?"]
+  ],
+  "13": [
+    ["card", "Cupón vencido~Primero la prueba", "Expired coupon~Test first"],
+    ["time", "Precio $100~Un día después", "Price $100~One day late"],
+    ["fail", "Espero $100~Recibo $90", "Expected $100~Actual $90"],
+    ["term", "¿Vencido?~Sin descuento", "Expired?~No discount"],
+    ["pass", "Cupón vigente~$90", "Valid coupon~$90"],
+    ["rows", "Falla~Pasa/Refactor", "Red~Green/Refactor"],
+    ["time", "El mismo día~¿Cuánto pagás?", "Same day~How much?"]
+  ],
+  "14": [
+    [
+      "flask",
+      "Prueba de mutación~¿Detecta el cambio?",
+      "Mutation test~Catch the change?"
+    ],
+    ["box", "Envío gratis~Desde $50", "Free shipping~From $50"],
+    ["flow", "≥ 50~> 50", "≥ 50~> 50"],
+    ["pass", "$40 y $60~Falta un caso", "$40 and $60~Missing a case"],
+    ["fail", "Exactamente $50~Cambio detectado", "Exactly $50~Change caught"],
+    ["range", "$40~$50/$60", "$40~$50/$60"],
+    [
+      "bot",
+      "Probá la prueba~¿Qué cambiarías?",
+      "Test the test~What would you edit?"
+    ]
+  ],
+  "15": [
+    ["chart", "7 → 9 aciertos~¿Qué mejoró?", "7 → 9 correct~What changed?"],
+    ["rows", "Modelo~Temperatura/Resultados", "Model~Temperature/Results"],
+    ["lens", "2 cambios~¿Cuál influyó?", "2 changes~Which mattered?"],
+    ["data", "10 preguntas~Una referencia", "10 questions~One baseline"],
+    ["flow", "Modelo A~Modelo B", "Model A~Model B"],
+    ["term", "Mismo modelo~Variar temperatura", "Same model~Vary temperature"],
+    ["doc", "Repetir mañana~¿Qué guardás?", "Repeat tomorrow~What to save?"]
+  ],
+  "16": [
+    ["bot", "9 de 10~¿Coinciden?", "9 out of 10~Do they agree?"],
+    ["card", "Caso 4~Precio inventado", "Case 4~Made-up price"],
+    ["chat", "Caso 7~Muy breve", "Case 7~Too short"],
+    ["split", "90 % aprobado~80 % de acuerdo", "90% pass rate~80% agreement"],
+    ["doc", "Precio~Verificar catálogo", "Price~Check catalog"],
+    ["chat", "Claridad~Usar ejemplos", "Clarity~Use examples"],
+    ["lens", "Casos 4 y 7~¿Mejoró el juez?", "Cases 4 and 7~A better judge?"]
+  ],
+  "17": [
+    ["data", "2 idiomas~1 reclamo", "2 languages~1 ticket"],
+    ["doc", "Ejemplo original~Español", "Original example~Spanish"],
+    ["chat", "Traducción~¿Un caso nuevo?", "Translation~A new case?"],
+    ["term", "ID 42~ES + EN", "ID 42~ES + EN"],
+    ["flow", "Agrupar~Separar", "Group~Split"],
+    ["rows", "Categorías~Etiquetas/Versión", "Categories~Labels/Version"],
+    ["data", "Otra traducción~¿A qué grupo va?", "New translation~Which group?"]
+  ],
+  "18": [
+    ["chart", "Acierto y error~¿Qué reportás?", "Hit and miss~What to report?"],
+    ["rows", "Pregunta~Modelo/Instrucciones", "Question~Model/Instructions"],
+    ["data", "5 intentos~5 respuestas", "5 attempts~5 answers"],
+    ["pass", "4 de 5~80 % en la muestra", "4 out of 5~80% in the sample"],
+    ["lens", "Próximos 100~¿Mismo resultado?", "Next 100~Same result?"],
+    ["split", "Un saludo~Un importe", "A greeting~An amount"],
+    ["shield", "Riesgo~¿Cuándo frenás?", "Risk~When to stop?"]
+  ],
+  "19": [
+    ["lens", "1.000 → 5~Filtro de búsqueda", "1,000 → 5~Search filter"],
+    ["card", "Costo −50 %~¿Buen resultado?", "Cost −50%~A win?"],
+    ["doc", "Pieza buscada~¿En qué puesto?", "Target part~What rank?"],
+    ["fail", "Puesto 6~Fuera del filtro", "Rank 6~Outside the list"],
+    ["chart", "90 de 100~Llegan al modelo", "90 out of 100~Reach the model"],
+    ["flow", "5 candidatos~10 candidatos", "5 candidates~10 candidates"],
+    ["card", "Costo y aciertos~¿Qué conviene?", "Cost and matches~Worth it?"]
+  ],
+  "20": [
+    ["chart", "9 de 10~Empate aparente", "9 out of 10~An apparent tie"],
+    ["data", "Caso por caso~Versión A y B", "Case by case~Version A and B"],
+    ["pass", "Saludo~Mejora", "Greeting~Improved"],
+    ["fail", "Devolución~Importe erróneo", "Refund~Wrong amount"],
+    ["split", "Mismo promedio~Distinto riesgo", "Same score~Different risk"],
+    ["rows", "Versión~Entrada/Respuesta", "Version~Input/Output"],
+    ["lens", "Regresión~¿Qué priorizás?", "Regression~What comes first?"]
+  ],
+  "21": [
+    ["box", "Devoluciones~¿30 o 15 días?", "Returns~30 or 15 days?"],
+    ["flow", "Documentos~Respuesta", "Documents~Answer"],
+    ["doc", "Fuente vigente~¿Aparece?", "Current policy~Retrieved?"],
+    ["time", "Versión anterior~Revisar fecha", "Old version~Check the date"],
+    [
+      "lens",
+      "Cita y respuesta~Comparar datos",
+      "Quote and answer~Check the facts"
+    ],
+    ["chat", "Esta compra~¿Está cubierta?", "This purchase~Is it covered?"],
+    ["split", "Cita · 15 días~Respuesta · 30", "Quote · 15 days~Answer · 30"]
+  ],
+  "22": [
+    ["shield", "Asistente~Riesgos y controles", "Assistant~Risks and controls"],
+    ["flow", "Consulta~Estado del pedido", "Question~Order status"],
+    ["box", "En camino~Datos necesarios", "On the way~Required data"],
+    ["split", "Ver estado~Cambiar dirección", "Check status~Edit address"],
+    ["pass", "Confirmar~Decisión humana", "Confirm~Human decision"],
+    ["rows", "Riesgo~Control/Responsable", "Risk~Control/Owner"],
+    ["doc", "Solo la demora~¿Qué dejar fuera?", "Just the delay~What to omit?"]
+  ],
+  "23": [
+    ["shield", "12 alertas~¿12 problemas?", "12 alerts~12 issues?"],
+    [
+      "flask",
+      "Entorno aislado~Prueba autorizada",
+      "Isolated lab~Authorized test"
+    ],
+    ["lens", "Comparar~Evidencia y criterio", "Review~Evidence and rule"],
+    ["flow", "5 alertas~1 incidente", "5 alerts~1 incident"],
+    ["time", "En revisión~Falta evidencia", "In review~Missing evidence"],
+    ["rows", "Hallazgo~Impacto/Responsable", "Finding~Impact/Owner"],
+    [
+      "doc",
+      "Antes de adjuntar~Ocultá datos privados",
+      "Before attaching~Hide private data"
+    ]
+  ],
+  "24": [
+    ["chat", "Un borrador~¿Se envió?", "A draft~Was it sent?"],
+    ["split", "Redactar~Enviar", "Write~Send"],
+    ["doc", "Texto citado~Parte del correo", "Quoted text~Part of the email"],
+    ["shield", "Confirmación~Permiso de envío", "Confirmation~Send permission"],
+    ["pass", "Borradores · 1~Texto verificado", "Drafts · 1~Text verified"],
+    ["term", "Enviados = 0~ID + hora", "Sent = 0~ID + time"],
+    [
+      "lens",
+      "¿Qué evidencia?~Revisá el buzón",
+      "What evidence?~Check the mailbox"
+    ]
+  ],
+  "25": [
+    ["time", "¿1 o 10 s?~Medir la espera", "1 or 10 s?~Measuring delay"],
+    ["window", "0 segundos~Inicio de consulta", "0 seconds~Request sent"],
+    ["chat", "1 segundo~Primer fragmento", "1 second~First chunk"],
+    ["flow", "1 s~+ 9 s", "1 s~+ 9 s"],
+    ["time", "10 segundos~Tiempo total", "10 seconds~Total time"],
+    ["rows", "Primera palabra~Duración/Longitud", "First word~Duration/Length"],
+    ["window", "Pantalla vacía~¿Qué medirías?", "Blank screen~What to measure?"]
+  ],
+  "26": [
+    ["chart", "Promedio · 2 s~¿Alcanza?", "Average · 2 s~Enough?"],
+    ["flask", "k6~Objetivo de prueba", "k6~Test target"],
+    ["time", "95 de 100~Menos de 3 s", "95 out of 100~Under 3 s"],
+    ["flow", "Más rápida~Más lenta", "Fastest~Slowest"],
+    ["fail", "90 de 100~10 fuera de plazo", "90 out of 100~10 too slow"],
+    ["rows", "Resultado~Muestras/Tamaño", "Result~Samples/Size"],
+    ["chart", "¿Cuántas lentas?~Objetivo · 95 %", "How many slow?~Target · 95%"]
+  ],
+  "27": [
+    [
+      "bot",
+      "¿La base de datos?~Busquemos evidencia",
+      "The database?~Find evidence"
+    ],
+    ["flow", "2 segundos~5 segundos", "2 seconds~5 seconds"],
+    ["split", "Observación~Hipótesis", "Observation~Hypothesis"],
+    ["lens", "Dos trazas~Compará cada paso", "Two traces~Compare each step"],
+    ["data", "Base · 0,5 s~Mismo tiempo", "Database · 0.5 s~Same time"],
+    [
+      "doc",
+      "Más muestras~Consultas similares",
+      "More samples~Similar requests"
+    ],
+    ["time", "Tiempo total~¿Qué podés afirmar?", "Total time~What do you know?"]
+  ],
+  "28": [
+    [
+      "bug",
+      "Falló la prueba~¿Por qué integra?",
+      "Test failed~Why can it merge?"
+    ],
+    ["fail", "Evaluación~Trabajo en rojo", "Evaluation~Job failed"],
+    ["lens", "Rama de destino~Control incorrecto", "Target branch~Wrong check"],
+    ["flow", "Control correcto~Fallo conocido", "Right check~Known failure"],
+    ["pass", "Caso corregido~Se puede integrar", "Fixed case~Ready to merge"],
+    ["doc", "Solo documentos~¿Quedó pendiente?", "Docs only~Still pending?"],
+    [
+      "time",
+      "En cada cambio~¿Y por la noche?",
+      "Every change~What runs nightly?"
+    ]
+  ],
+  "29": [
+    ["time", "60 s → 10 s~¿Modelo más rápido?", "60 s → 10 s~Faster model?"],
+    ["rows", "Descarga~Arranque/Respuesta", "Download~Start/Answer"],
+    ["flow", "Descarga · 40 s~Arranque · 10 s", "Download · 40 s~Start · 10 s"],
+    ["bot", "Respuesta · 10 s~Modelo listo", "Answer · 10 s~Model ready"],
+    ["term", "10 s = 10 s~Mismo tiempo", "10 s = 10 s~Same time"],
+    [
+      "data",
+      "Entorno limpio~Guardar versión",
+      "Clean environment~Record version"
+    ],
+    ["card", "Máquina nueva~¿Qué tiempo cuenta?", "Fresh machine~What counts?"]
+  ],
+  "30": [
+    ["chart", "El doble de tiempo~2 cambios", "Twice as long~2 changes"],
+    ["rows", "Traza~Modelo/Instrucciones", "Trace~Model/Instructions"],
+    ["term", "Mismo modelo~Versión A y B", "Same model~Version A and B"],
+    ["chat", "Más palabras~¿Toda la demora?", "More words~The whole delay?"],
+    [
+      "lens",
+      "Compará tráfico~Consultas similares",
+      "Match traffic~Similar requests"
+    ],
+    ["split", "Espera inicial~Tiempo total", "Initial wait~Total time"],
+    ["time", "Próxima alerta~¿Qué falta?", "Next alert~What's missing?"]
+  ],
+  "31": [
+    ["shield", "¿Listos para salir?~Prueba final", "Ready to ship?~Final test"],
+    [
+      "card",
+      "El primer cupón~10 % si supera $200",
+      "Our first coupon~10% over $200"
+    ],
+    ["pass", "Carrito · $200~Total · $200", "Cart · $200~Total · $200"],
+    ["flow", "> 200~≥ 200", "> 200~≥ 200"],
+    ["fail", "$180 ≠ $200~Cambio bloqueado", "$180 ≠ $200~Merge blocked"],
+    ["doc", "Regla corregida~Compará informes", "Rule fixed~Compare reports"],
+    ["flask", "Tu turno~¿Qué regla elegís?", "Your turn~Which rule?"]
+  ]
+}

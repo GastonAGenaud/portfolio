@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.497
+I want an expired coupon to leave the price unchanged.
+
+00:00:04.522 --> 00:00:07.178
+What do I ask the agent to do first?
+
+00:00:07.277 --> 00:00:10.277
+I set up a cart worth a hundred dollars and
+
+00:00:10.302 --> 00:00:13.512
+set the test date to one day after expiration.
+
+00:00:13.607 --> 00:00:17.304
+The agent writes the test. I expect a hundred dollars
+
+00:00:17.329 --> 00:00:20.886
+but get ninety. That's the failure I wanted to see.
+
+00:00:20.981 --> 00:00:23.876
+Only now do I ask for the smallest change
+
+00:00:23.901 --> 00:00:26.297
+that respects the expiration date.
+
+00:00:26.393 --> 00:00:29.000
+The test passes. I add a valid coupon
+
+00:00:29.025 --> 00:00:31.774
+to check that the discount still works.
+
+00:00:31.869 --> 00:00:34.787
+With both tests passing, the agent can clean
+
+00:00:34.812 --> 00:00:37.595
+up the code while preserving its behavior.
+
+00:00:37.687 --> 00:00:42.220
+What would you expect if we used the coupon on its expiration date?

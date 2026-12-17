@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.210
+El modelo acertó. Lo probé de nuevo y falló.
+
+00:00:03.235 --> 00:00:05.697
+¿Qué número debería poner en el informe?
+
+00:00:05.784 --> 00:00:10.510
+Mantengo la misma pregunta, el mismo modelo y las mismas instrucciones.
+
+00:00:10.535 --> 00:00:13.442
+Hago cinco consultas independientes y guardo
+
+00:00:13.467 --> 00:00:16.175
+cada respuesta, incluso la que salió mal.
+
+00:00:16.267 --> 00:00:19.468
+Cuatro aciertos de cinco intentos. En esta muestra,
+
+00:00:19.493 --> 00:00:22.315
+la tasa de acierto es del ochenta por ciento.
+
+00:00:22.404 --> 00:00:25.532
+Eso describe estas cinco corridas. Todavía sabemos
+
+00:00:25.557 --> 00:00:28.432
+poco sobre lo que pasará en las próximas cien.
+
+00:00:28.520 --> 00:00:31.282
+Abro el caso fallido. Confundir un saludo y
+
+00:00:31.307 --> 00:00:34.653
+confundir un importe tienen consecuencias distintas.
+
+00:00:34.743 --> 00:00:36.881
+¿Qué error justificaría frenar una
+
+00:00:36.906 --> 00:00:39.426
+publicación aunque el promedio sea alto?

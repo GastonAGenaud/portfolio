@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.074
+Un modelo leyó mi informe de rendimiento y
+
+00:00:03.099 --> 00:00:05.612
+culpó a la base de datos. ¿Tiene pruebas?
+
+00:00:05.699 --> 00:00:07.981
+El informe muestra que la respuesta
+
+00:00:08.006 --> 00:00:10.486
+completa pasó de dos a cinco segundos.
+
+00:00:10.577 --> 00:00:14.493
+Le pido al modelo que separe lo que observó de lo que supone.
+
+00:00:14.517 --> 00:00:17.071
+Abro una traza de cada período y comparo
+
+00:00:17.096 --> 00:00:19.520
+el tiempo que pasó en cada componente.
+
+00:00:19.609 --> 00:00:22.024
+En ambas, la base tardó medio segundo.
+
+00:00:22.049 --> 00:00:24.527
+Lo que creció fue la espera del modelo.
+
+00:00:24.616 --> 00:00:27.350
+Antes de generalizar, reviso más trazas de
+
+00:00:27.375 --> 00:00:30.044
+consultas parecidas y corrijo el informe.
+
+00:00:30.135 --> 00:00:32.387
+Si solo conocieras el tiempo total,
+
+00:00:32.412 --> 00:00:34.795
+¿qué dejarías marcado como hipótesis?

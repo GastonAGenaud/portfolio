@@ -54,7 +54,7 @@ const PublicationArticle = ({ publication }: { publication?: Publication }) => {
                 key={video.src}
                 lang={lang}
                 video={video}
-                pilot={publication.day === 1}
+                coupon={publication.day === 1}
               />
             )}
             {publication.day && (

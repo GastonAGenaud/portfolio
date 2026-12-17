@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.448
+Llega el momento de publicar. ¿Cómo demostramos
+
+00:00:03.473 --> 00:00:06.421
+que nuestro proceso detecta una regresión real?
+
+00:00:06.509 --> 00:00:09.649
+Volvamos al cupón de la primera guía. El descuento
+
+00:00:09.674 --> 00:00:12.687
+se aplica en compras de más de doscientos pesos.
+
+00:00:12.775 --> 00:00:15.393
+Guardo un caso de exactamente doscientos.
+
+00:00:15.418 --> 00:00:17.521
+El precio tiene que quedar igual.
+
+00:00:17.611 --> 00:00:20.008
+En una rama de prueba hago que el sistema
+
+00:00:20.033 --> 00:00:22.490
+aplique el descuento también en el límite.
+
+00:00:22.575 --> 00:00:25.974
+La prueba recibe ciento ochenta en lugar de doscientos.
+
+00:00:25.999 --> 00:00:28.838
+El control obligatorio bloquea la integración.
+
+00:00:28.925 --> 00:00:31.669
+Corrijo la regla, ejecuto los mismos casos
+
+00:00:31.694 --> 00:00:34.503
+y guardo los dos informes para compararlos.
+
+00:00:34.593 --> 00:00:37.626
+Ya tenés el recorrido completo. ¿Qué regla de tu
+
+00:00:37.652 --> 00:00:40.621
+producto elegirías para repetir el experimento?

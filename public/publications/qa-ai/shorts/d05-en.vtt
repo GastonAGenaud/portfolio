@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.991
+Frequent customers get free shipping. Can we write the test yet?
+
+00:00:05.016 --> 00:00:08.338
+I asked a model for test cases and it decided
+
+00:00:08.363 --> 00:00:11.907
+three orders were enough. Who chose that number?
+
+00:00:12.007 --> 00:00:14.523
+This time I ask it to list the open
+
+00:00:14.548 --> 00:00:17.427
+questions before suggesting any numbers.
+
+00:00:17.525 --> 00:00:22.742
+How many purchases? Over what period? Does a returned order still count?
+
+00:00:22.767 --> 00:00:25.896
+The team clarifies the rule. It takes five
+
+00:00:25.920 --> 00:00:28.974
+purchases with no returns in thirty days.
+
+00:00:29.075 --> 00:00:32.045
+I test four, five and six purchases.
+
+00:00:32.070 --> 00:00:35.039
+Only the last two customers qualify.
+
+00:00:35.148 --> 00:00:37.955
+Now try five purchases with one return.
+
+00:00:37.980 --> 00:00:40.569
+How many count toward free shipping?

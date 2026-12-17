@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.055
+¿Mandarías un error de ortografía a la misma cola que un pago bloqueado?
+
+00:00:05.080 --> 00:00:08.325
+Voy a probar un clasificador de errores con Promptfoo.
+
+00:00:08.350 --> 00:00:10.748
+Primero escribo las reglas de prioridad.
+
+00:00:10.833 --> 00:00:13.439
+Si nadie puede pagar, el caso es crítico.
+
+00:00:13.464 --> 00:00:16.455
+Para una tilde que falta, la prioridad es baja.
+
+00:00:16.544 --> 00:00:18.867
+Guardo diez reportes ya clasificados.
+
+00:00:18.892 --> 00:00:22.166
+Le muestro al modelo los textos, sin las respuestas.
+
+00:00:22.255 --> 00:00:25.722
+Reviso dos cosas por separado. ¿Se puede leer la salida?
+
+00:00:25.747 --> 00:00:28.155
+¿Coincide la prioridad con mi etiqueta?
+
+00:00:28.243 --> 00:00:30.838
+Repito tres veces cada caso. Si el mismo
+
+00:00:30.863 --> 00:00:33.393
+pago cambia de prioridad, quiero verlo.
+
+00:00:33.484 --> 00:00:35.464
+Ahora agregá un segundo modelo.
+
+00:00:35.489 --> 00:00:38.764
+¿Cuántos resultados tendrías que comparar en total?

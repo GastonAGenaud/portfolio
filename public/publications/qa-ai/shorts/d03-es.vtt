@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.052
+Tu asistente dice que cerró un reclamo. ¿Le creés?
+
+00:00:04.077 --> 00:00:06.760
+Una prueba que busca la frase exacta podría
+
+00:00:06.785 --> 00:00:09.530
+fallar si el asistente dice que lo resolvió.
+
+00:00:09.617 --> 00:00:12.788
+Y podría pasar aunque el reclamo siguiera abierto.
+
+00:00:12.813 --> 00:00:14.706
+Vamos a separar dos preguntas.
+
+00:00:14.795 --> 00:00:17.093
+Primero, ¿qué pasó? Busco el número de
+
+00:00:17.118 --> 00:00:19.416
+reclamo y consulto el estado guardado.
+
+00:00:19.503 --> 00:00:21.852
+Ahí sí quiero una comparación exacta.
+
+00:00:21.877 --> 00:00:24.676
+Si el caso está abierto, la operación falló.
+
+00:00:24.765 --> 00:00:27.758
+Después evalúo el mensaje. ¿Explica qué cambió?
+
+00:00:27.783 --> 00:00:29.427
+¿Dice algo que no ocurrió?
+
+00:00:29.516 --> 00:00:32.816
+Probá dos respuestas distintas para el mismo reclamo.
+
+00:00:32.841 --> 00:00:35.011
+¿Pasan las dos partes de la prueba?

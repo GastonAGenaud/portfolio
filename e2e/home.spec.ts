@@ -17,6 +17,9 @@ test.describe('home (engineer persona)', () => {
     await expect(page).toHaveTitle(/Gaston Genaud/);
     const hero = page.locator('#hero');
     await expect(hero).toContainText('Gaston Genaud');
+    await expect(hero.locator('.availability')).toHaveText(
+      'Buenos Aires, Argentina'
+    );
     await expect(hero).toContainText(
       'I build tools and infrastructure for automated testing'
     );

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.616
+Let's build a test lab around one question.
+
+00:00:03.641 --> 00:00:06.027
+What is the capital of Argentina?
+
+00:00:06.125 --> 00:00:09.064
+Before I install anything, I record the
+
+00:00:09.089 --> 00:00:11.799
+versions of the tools I plan to use.
+
+00:00:11.900 --> 00:00:15.072
+I start the local model and ask the question
+
+00:00:15.097 --> 00:00:18.196
+from the terminal. It answers Buenos Aires.
+
+00:00:18.293 --> 00:00:23.233
+I save the question in a file and the expected answer in a test case.
+
+00:00:23.257 --> 00:00:26.583
+Now I connect the evaluator to the same model.
+
+00:00:26.608 --> 00:00:29.788
+I want to see exactly one case run and pass.
+
+00:00:29.885 --> 00:00:33.068
+To check the evaluator itself, I change the
+
+00:00:33.093 --> 00:00:36.499
+expected answer to Lima. The test should fail.
+
+00:00:36.599 --> 00:00:39.726
+I restore Buenos Aires and run the test again.
+
+00:00:39.751 --> 00:00:43.495
+What would you check if it only worked in the terminal?

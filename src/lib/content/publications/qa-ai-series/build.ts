@@ -1,5 +1,14 @@
-import type { Block, Lang, Publication, PublicationVideo } from '../types';
+import episodes from '../../../../../scripts/guide-videos/shorts/episodes.json';
+import pilot from '../../../../../scripts/guide-videos/shorts/story.json';
+import type {
+  Block,
+  Lang,
+  Localized,
+  Publication,
+  PublicationVideo,
+} from '../types';
 import { practice } from './practice';
+import { shortSeconds } from './shorts';
 import { SERIES_TOTAL, toSummary } from './summary';
 import type { SeriesGuide } from './types';
 
@@ -40,16 +49,26 @@ const labels = {
   },
 };
 
-// Built by scripts/guide-videos/build.mjs, which owns this naming.
+// Keep the scripts on the server. Only this lesson's transcript reaches the player.
+const scripts: Record<number, Localized<string[]>> = { 1: pilot, ...episodes };
+
 const video = (day: number, lang: Lang): PublicationVideo => {
-  const base = `/publications/qa-ai/videos/d${String(day).padStart(
-    2,
-    '0'
-  )}-${lang}`;
+  const name = `d${String(day).padStart(2, '0')}-${lang}`;
+  const source = (folder: 'shorts' | 'videos') => {
+    const base = `/publications/qa-ai/${folder}/${name}`;
+    return {
+      src: base + '.mp4',
+      captions: base + '.vtt',
+      poster: base + '.jpg',
+    };
+  };
   return {
-    src: `${base}.mp4`,
-    captions: `${base}.vtt`,
-    poster: `${base}.jpg`,
+    ...source('videos'),
+    short: {
+      ...source('shorts'),
+      seconds: shortSeconds(day, lang),
+      transcript: scripts[day][lang].join(' '),
+    },
   };
 };
 

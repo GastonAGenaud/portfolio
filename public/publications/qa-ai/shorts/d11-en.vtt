@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.540
+A Playwright test fails. An agent fixes
+
+00:00:03.565 --> 00:00:06.448
+it and the test passes. What changed?
+
+00:00:06.552 --> 00:00:09.421
+Let's rewind. The first agent wrote a
+
+00:00:09.446 --> 00:00:12.159
+plan to verify an invoice download.
+
+00:00:12.263 --> 00:00:15.293
+The second agent turned that plan into a test.
+
+00:00:15.318 --> 00:00:18.415
+It clicks and checks that the file has content.
+
+00:00:18.507 --> 00:00:21.454
+A change to the button name broke the test.
+
+00:00:21.479 --> 00:00:24.080
+That's when the repair agent steps in.
+
+00:00:24.175 --> 00:00:27.431
+I review the changes. It updated the button,
+
+00:00:27.456 --> 00:00:30.041
+but it also deleted the file check.
+
+00:00:30.141 --> 00:00:34.127
+I restore that check and simulate an empty invoice.
+
+00:00:34.152 --> 00:00:36.879
+The test catches the problem again.
+
+00:00:36.983 --> 00:00:41.580
+Before accepting a repair, try it against the defect you want to catch.

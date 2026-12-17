@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.522
+La primera ejecución duró un minuto. La segunda,
+
+00:00:03.547 --> 00:00:06.506
+diez segundos. ¿Se volvió más rápido el modelo?
+
+00:00:06.595 --> 00:00:09.211
+Separo tres tiempos. Descargar el modelo,
+
+00:00:09.236 --> 00:00:11.917
+ponerlo en marcha y responder la pregunta.
+
+00:00:12.007 --> 00:00:14.450
+En la primera corrida se fueron cuarenta
+
+00:00:14.475 --> 00:00:17.289
+segundos en la descarga y diez en el arranque.
+
+00:00:17.376 --> 00:00:20.335
+La respuesta tardó los diez segundos restantes.
+
+00:00:20.360 --> 00:00:23.382
+En la segunda corrida el modelo ya estaba listo.
+
+00:00:23.471 --> 00:00:27.919
+Comparo solo el tiempo de respuesta. Diez segundos en los dos casos.
+
+00:00:27.944 --> 00:00:30.602
+En el entorno de integración registro si la
+
+00:00:30.627 --> 00:00:33.098
+máquina empezó limpia y qué versión usó.
+
+00:00:33.185 --> 00:00:35.604
+¿Qué tiempo usarías para estimar el costo
+
+00:00:35.629 --> 00:00:37.809
+de una máquina nueva en cada corrida?

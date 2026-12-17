@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.204
+¿Puede pasar toda la suite después de romper
+
+00:00:03.229 --> 00:00:05.996
+una regla de negocio? Hagamos el experimento.
+
+00:00:06.083 --> 00:00:09.138
+Un envío es gratis a partir de cincuenta pesos.
+
+00:00:09.163 --> 00:00:12.086
+Tenemos pruebas para cuarenta y para sesenta.
+
+00:00:12.177 --> 00:00:14.623
+En una copia local cambio la condición.
+
+00:00:14.648 --> 00:00:16.904
+Ahora hay que superar los cincuenta.
+
+00:00:16.992 --> 00:00:18.873
+Las dos pruebas siguen pasando.
+
+00:00:18.898 --> 00:00:21.763
+Acabamos de encontrar un hueco en la cobertura.
+
+00:00:21.849 --> 00:00:24.882
+Agrego un pedido de exactamente cincuenta pesos.
+
+00:00:24.907 --> 00:00:27.493
+Con la regla modificada, la prueba falla.
+
+00:00:27.581 --> 00:00:32.265
+Deshago el cambio y vuelvo a ejecutar los tres casos. Ahora pasan todos.
+
+00:00:32.289 --> 00:00:34.184
+Cuando un agente genere pruebas,
+
+00:00:34.209 --> 00:00:37.425
+¿qué pequeño cambio usarías para comprobar que sirven?

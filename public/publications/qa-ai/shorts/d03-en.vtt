@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.799
+Your assistant says it closed a support ticket. Do you believe it?
+
+00:00:04.824 --> 00:00:08.038
+A test looking for an exact phrase might fail
+
+00:00:08.063 --> 00:00:11.206
+if the assistant says it resolved the issue.
+
+00:00:11.303 --> 00:00:14.580
+It might even pass while the ticket is still open.
+
+00:00:14.605 --> 00:00:16.495
+Let's separate two questions.
+
+00:00:16.587 --> 00:00:18.915
+First, what happened? I look up the
+
+00:00:18.940 --> 00:00:21.671
+ticket number and check the saved status.
+
+00:00:21.764 --> 00:00:27.044
+Here I need an exact match. If the ticket is open, the operation failed.
+
+00:00:27.069 --> 00:00:30.993
+Then I evaluate the message. Does it explain what changed?
+
+00:00:31.018 --> 00:00:33.989
+Does it claim something that never happened?
+
+00:00:34.081 --> 00:00:37.174
+Try two different answers for the same ticket.
+
+00:00:37.199 --> 00:00:39.614
+Can both pass each part of the test?

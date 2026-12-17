@@ -78,3 +78,45 @@ test('the home guide works with reduced motion', async ({ page }) => {
   await expect(page).toHaveURL(/es\/publications\/qa-ai-01-/);
   expect(errors).toEqual([]);
 });
+test('the last lesson opens its own short, transcript and original class', async ({
+  page,
+}) => {
+  await open(page, '/es/publications');
+  const lesson = page.locator('.guide-catalog a[href*="/qa-ai-31-"]');
+  await expect(lesson.locator('.guide-clip')).toContainText(/Corto · \d+ s/);
+  await lesson.click();
+  const video = page.locator('article video');
+  await expect(video.locator('source')).toHaveAttribute(
+    'src',
+    '/publications/qa-ai/shorts/d31-es.mp4'
+  );
+  await expect(video.locator('track')).toHaveAttribute(
+    'src',
+    '/publications/qa-ai/shorts/d31-es.vtt'
+  );
+  await expect(video).toHaveAttribute(
+    'poster',
+    '/publications/qa-ai/shorts/d31-es.jpg'
+  );
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video).toHaveJSProperty('paused', true);
+  await page.locator('.guide-media summary').click();
+  await expect(page.locator('.guide-media details p')).toContainText(
+    'rama de prueba'
+  );
+  await page.getByRole('button', { name: 'Iniciar video' }).click();
+  await expect
+    .poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime))
+    .toBeGreaterThan(0.15);
+  await expect(video).toHaveJSProperty('muted', false);
+  await page.getByRole('button', { name: 'Clase completa' }).click();
+  await expect(video.locator('source')).toHaveAttribute(
+    'src',
+    '/publications/qa-ai/videos/d31-es.mp4'
+  );
+  await expect(video).toHaveJSProperty('paused', true);
+  await expect(page.locator('.guide-media details')).toHaveCount(0);
+  await page.getByRole('button', { name: /Corto animado/ }).click();
+  await expect(video).toHaveJSProperty('paused', true);
+  await expect(page.locator('.coupon-lab details')).toHaveCount(1);
+});

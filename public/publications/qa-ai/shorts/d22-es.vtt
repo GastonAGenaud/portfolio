@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.052
+El equipo quiere un asistente que responda
+
+00:00:03.077 --> 00:00:05.996
+preguntas sobre entregas. ¿Qué podría salir mal?
+
+00:00:06.083 --> 00:00:08.928
+Empiezo con un dibujo. Una persona consulta
+
+00:00:08.953 --> 00:00:11.531
+un pedido y el asistente lee su estado.
+
+00:00:11.623 --> 00:00:14.646
+Marco qué datos necesita. Para decir que el envío
+
+00:00:14.671 --> 00:00:17.694
+está en camino, alcanza con el estado del pedido.
+
+00:00:17.781 --> 00:00:20.542
+Ahora separo consultar un envío de cambiar
+
+00:00:20.567 --> 00:00:22.996
+su dirección. Son permisos distintos.
+
+00:00:23.087 --> 00:00:25.892
+El equipo decide que para modificar la entrega
+
+00:00:25.917 --> 00:00:28.476
+hace falta la confirmación de una persona.
+
+00:00:28.563 --> 00:00:33.096
+Anoto el riesgo, el control y quién va a verificarlo antes de publicar.
+
+00:00:33.121 --> 00:00:35.488
+¿Qué información dejarías afuera si el
+
+00:00:35.513 --> 00:00:38.446
+asistente solo tuviera que informar una demora?

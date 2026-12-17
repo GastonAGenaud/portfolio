@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.118
+The first run took a minute. The second
+
+00:00:03.143 --> 00:00:06.033
+took ten seconds. Did the model get faster?
+
+00:00:06.125 --> 00:00:09.199
+I separate three timings. Download the model,
+
+00:00:09.224 --> 00:00:11.678
+start it up and answer the question.
+
+00:00:11.772 --> 00:00:14.027
+The first run spent forty seconds
+
+00:00:14.052 --> 00:00:16.791
+downloading and ten seconds starting up.
+
+00:00:16.885 --> 00:00:19.814
+The answer took the remaining ten seconds.
+
+00:00:19.839 --> 00:00:23.120
+On the second run the model was already loaded.
+
+00:00:23.215 --> 00:00:27.919
+I compare the time spent answering. Ten seconds in both cases.
+
+00:00:27.944 --> 00:00:31.582
+In the integration environment I record whether the
+
+00:00:31.607 --> 00:00:35.030
+machine started clean and which version it used.
+
+00:00:35.127 --> 00:00:37.799
+Which time would you use to estimate the
+
+00:00:37.824 --> 00:00:40.361
+cost of a fresh machine for every run?

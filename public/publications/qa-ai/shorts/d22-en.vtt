@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.911
+The team wants an assistant to answer
+
+00:00:02.936 --> 00:00:05.544
+delivery questions. What could go wrong?
+
+00:00:05.635 --> 00:00:08.791
+I start with a sketch. A customer asks about
+
+00:00:08.816 --> 00:00:11.973
+an order and the assistant reads its status.
+
+00:00:12.071 --> 00:00:15.712
+I mark the information it needs. To say a delivery
+
+00:00:15.737 --> 00:00:18.792
+is on the way, the order status is enough.
+
+00:00:18.891 --> 00:00:22.191
+Now I separate looking up a shipment from changing
+
+00:00:22.216 --> 00:00:25.384
+its address. They require different permissions.
+
+00:00:25.476 --> 00:00:30.266
+The team decides a person must confirm any change to the delivery.
+
+00:00:30.291 --> 00:00:33.462
+I record the risk, the control and the person
+
+00:00:33.487 --> 00:00:36.588
+responsible for verifying it before release.
+
+00:00:36.684 --> 00:00:39.408
+What information would you leave out if the
+
+00:00:39.433 --> 00:00:41.964
+assistant only needed to report a delay?

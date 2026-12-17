@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.365
+A catalog has a thousand products. To save money,
+
+00:00:04.390 --> 00:00:08.176
+we show the model only the five closest matches.
+
+00:00:08.280 --> 00:00:12.622
+The cost of each search drops by half. Can we celebrate yet?
+
+00:00:12.647 --> 00:00:15.132
+I look for a particular part and check
+
+00:00:15.157 --> 00:00:17.775
+its position before applying the filter.
+
+00:00:17.867 --> 00:00:22.080
+It ranked sixth. The model never had a chance to select it.
+
+00:00:22.105 --> 00:00:25.015
+I repeat this with a hundred known queries.
+
+00:00:25.040 --> 00:00:28.768
+In ninety of them the correct part makes the shortlist.
+
+00:00:28.861 --> 00:00:31.916
+I try a shortlist of ten and measure both
+
+00:00:31.941 --> 00:00:34.920
+the cost and how many matches I recover.
+
+00:00:35.020 --> 00:00:38.487
+What would you pay to recover a match you're missing today?

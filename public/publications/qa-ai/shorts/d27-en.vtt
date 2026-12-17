@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.240
+A model read my performance report and
+
+00:00:03.265 --> 00:00:06.369
+blamed the database. Does it have evidence?
+
+00:00:06.467 --> 00:00:09.002
+The report shows that total response
+
+00:00:09.027 --> 00:00:11.846
+time increased from two seconds to five.
+
+00:00:11.943 --> 00:00:16.348
+I ask the model to separate what it observed from what it assumed.
+
+00:00:16.373 --> 00:00:18.886
+I open a trace from each period and
+
+00:00:18.911 --> 00:00:21.859
+compare the time spent in each component.
+
+00:00:21.956 --> 00:00:25.234
+In both traces the database took half a second.
+
+00:00:25.259 --> 00:00:27.763
+The wait for the model grew instead.
+
+00:00:27.859 --> 00:00:31.453
+Before drawing a general conclusion, I review more
+
+00:00:31.478 --> 00:00:35.072
+traces for similar requests and revise the report.
+
+00:00:35.169 --> 00:00:40.215
+If you knew only the total time, what would you mark as a hypothesis?

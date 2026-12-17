@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.151
+It's time to release. How do we prove
+
+00:00:03.176 --> 00:00:05.900
+our process catches a real regression?
+
+00:00:05.997 --> 00:00:09.422
+Let's return to the coupon from our first lesson.
+
+00:00:09.447 --> 00:00:13.576
+The discount applies to purchases over two hundred dollars.
+
+00:00:13.671 --> 00:00:18.695
+I save a case at exactly two hundred. The price should stay the same.
+
+00:00:18.720 --> 00:00:21.084
+In a test branch I make the system
+
+00:00:21.109 --> 00:00:23.823
+apply the discount at the boundary too.
+
+00:00:23.919 --> 00:00:27.033
+The test gets one hundred and eighty instead of
+
+00:00:27.058 --> 00:00:30.305
+two hundred. The required check blocks the merge.
+
+00:00:30.397 --> 00:00:36.105
+I fix the rule, run the same cases and save both reports for comparison.
+
+00:00:36.129 --> 00:00:39.493
+Now you've seen the whole process. Which rule in your
+
+00:00:39.518 --> 00:00:42.754
+own product would you use to repeat the experiment?

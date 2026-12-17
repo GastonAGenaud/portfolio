@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.877
+I found two identical requests in my collection of examples.
+
+00:00:04.902 --> 00:00:08.032
+One is in Spanish and the other in English.
+
+00:00:08.131 --> 00:00:10.913
+Both came from the same support ticket.
+
+00:00:10.938 --> 00:00:13.936
+One landed in the examples the model sees.
+
+00:00:14.033 --> 00:00:16.631
+The other ended up in the evaluation.
+
+00:00:16.656 --> 00:00:20.032
+Are we measuring how it handles a new situation?
+
+00:00:20.128 --> 00:00:25.131
+First I group every version of a ticket under a single identifier.
+
+00:00:25.156 --> 00:00:29.839
+Then I split whole groups. No ticket can end up on both sides.
+
+00:00:29.864 --> 00:00:32.585
+I count cases in each category and save a
+
+00:00:32.610 --> 00:00:35.397
+version of the collection with its labels.
+
+00:00:35.489 --> 00:00:37.702
+If you add a translation tomorrow,
+
+00:00:37.727 --> 00:00:40.598
+how will you know which group it belongs to?

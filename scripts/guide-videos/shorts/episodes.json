@@ -1,0 +1,602 @@
+{
+  "2": {
+    "es": [
+      "Un equipo tiene cuarenta pruebas nuevas para el botón de pago. ¿Por cuál empezarías?",
+      "El modelo ordenó la lista por pantalla. Arriba de todo quedó el color del botón.",
+      "Más abajo hay un caso que me preocupa. Una persona toca dos veces y le cobran dos veces.",
+      "Le pido al agente que prepare un carrito de prueba y simule esos dos toques.",
+      "Ahora viene la decisión de ingeniería. ¿Cómo comprobamos que hubo un solo cobro?",
+      "Cruzo el pedido con los movimientos del medio de pago de prueba. Tiene que haber uno solo.",
+      "El agente escribió los pasos. Yo elegí el riesgo y la evidencia. ¿Qué revisarías si el pago fuera rechazado?"
+    ],
+    "en": [
+      "Your team has forty new tests for the pay button. Which one would you run first?",
+      "The model sorted the list by screen. The very first test checks the color of the button.",
+      "Further down, one case worries me. Someone taps twice and gets charged twice.",
+      "I ask the agent to set up a test cart and simulate both taps.",
+      "Now for the engineering decision. How can we prove there was only one charge?",
+      "I match the order to the charges on the test payment account. There should be exactly one.",
+      "The agent wrote the steps. I chose the risk and the evidence. What would you check if the payment was declined?"
+    ]
+  },
+  "3": {
+    "es": [
+      "Tu asistente dice que cerró un reclamo. ¿Le creés?",
+      "Una prueba que busca la frase exacta podría fallar si el asistente dice que lo resolvió.",
+      "Y podría pasar aunque el reclamo siguiera abierto. Vamos a separar dos preguntas.",
+      "Primero, ¿qué pasó? Busco el número de reclamo y consulto el estado guardado.",
+      "Ahí sí quiero una comparación exacta. Si el caso está abierto, la operación falló.",
+      "Después evalúo el mensaje. ¿Explica qué cambió? ¿Dice algo que no ocurrió?",
+      "Probá dos respuestas distintas para el mismo reclamo. ¿Pasan las dos partes de la prueba?"
+    ],
+    "en": [
+      "Your assistant says it closed a support ticket. Do you believe it?",
+      "A test looking for an exact phrase might fail if the assistant says it resolved the issue.",
+      "It might even pass while the ticket is still open. Let's separate two questions.",
+      "First, what happened? I look up the ticket number and check the saved status.",
+      "Here I need an exact match. If the ticket is open, the operation failed.",
+      "Then I evaluate the message. Does it explain what changed? Does it claim something that never happened?",
+      "Try two different answers for the same ticket. Can both pass each part of the test?"
+    ]
+  },
+  "4": {
+    "es": [
+      "Vamos a armar un laboratorio de pruebas con una sola pregunta. ¿Cuál es la capital de Argentina?",
+      "Antes de instalar nada, anoto las versiones de las herramientas que voy a usar.",
+      "Arranco el modelo local y le hago la pregunta desde la terminal. Responde Buenos Aires.",
+      "Guardo la pregunta en un archivo y la respuesta esperada en un caso de prueba.",
+      "Ahora conecto el evaluador al mismo modelo. Quiero ver un caso ejecutado y aprobado.",
+      "Para comprobar que el evaluador funciona, cambio la respuesta esperada por Lima. Tiene que fallar.",
+      "Restauro Buenos Aires y vuelvo a correr la prueba. ¿Qué revisarías si solo funciona en la terminal?"
+    ],
+    "en": [
+      "Let's build a test lab around one question. What is the capital of Argentina?",
+      "Before I install anything, I record the versions of the tools I plan to use.",
+      "I start the local model and ask the question from the terminal. It answers Buenos Aires.",
+      "I save the question in a file and the expected answer in a test case.",
+      "Now I connect the evaluator to the same model. I want to see exactly one case run and pass.",
+      "To check the evaluator itself, I change the expected answer to Lima. The test should fail.",
+      "I restore Buenos Aires and run the test again. What would you check if it only worked in the terminal?"
+    ]
+  },
+  "5": {
+    "es": [
+      "El envío es gratis para clientes frecuentes. ¿Ya podemos escribir la prueba?",
+      "Le pedí casos a un modelo y decidió que tres compras alcanzan. ¿Quién eligió ese número?",
+      "Mejor le pido que enumere las preguntas que faltan antes de inventar datos.",
+      "¿Cuántas compras? ¿En cuánto tiempo? ¿Una devolución también cuenta?",
+      "El equipo aclara la regla. Hacen falta cinco compras sin devolución en treinta días.",
+      "Pruebo con cuatro, cinco y seis compras. Solo los dos últimos clientes reciben el beneficio.",
+      "Ahora probá con cinco compras y una devolución. ¿Cuántas te quedan para calcular el envío?"
+    ],
+    "en": [
+      "Frequent customers get free shipping. Can we write the test yet?",
+      "I asked a model for test cases and it decided three orders were enough. Who chose that number?",
+      "This time I ask it to list the open questions before suggesting any numbers.",
+      "How many purchases? Over what period? Does a returned order still count?",
+      "The team clarifies the rule. It takes five purchases with no returns in thirty days.",
+      "I test four, five and six purchases. Only the last two customers qualify.",
+      "Now try five purchases with one return. How many count toward free shipping?"
+    ]
+  },
+  "6": {
+    "es": [
+      "Necesitamos cien clientes de prueba. ¿Cómo los creamos sin copiar datos de personas reales?",
+      "Primero defino la forma de cada registro. Un número único, un correo de ejemplo y una fecha válida.",
+      "Le pido al modelo que proponga casos difíciles, como un apellido con apóstrofo.",
+      "Después uso un generador con una semilla fija para poder repetir el mismo lote.",
+      "Reviso las fechas y los campos obligatorios. Todo parece bien hasta que cuento los números únicos.",
+      "Hay cien filas y solo noventa y nueve números distintos. Se repitió uno.",
+      "Antes de importar, guardá la semilla y localizá las dos filas que comparten el número."
+    ],
+    "en": [
+      "We need a hundred test customers. How can we create them without copying real customer data?",
+      "First I define each record. A unique number, a sample email address and a valid date.",
+      "I ask the model for tricky cases, like a last name with an apostrophe.",
+      "Then I use a generator with a fixed seed so I can reproduce the same batch.",
+      "I check dates and required fields. Everything looks fine until I count the unique numbers.",
+      "There are a hundred rows but only ninety-nine distinct numbers. One was used twice.",
+      "Before importing, save the seed and find the two rows that share that number."
+    ]
+  },
+  "7": {
+    "es": [
+      "Un asistente busca un pasaje en tren. Llega al precio correcto. ¿Terminó la prueba?",
+      "Hay tres formas de mirar lo que hizo. Cada una necesita su propio banco de pruebas.",
+      "Primero pruebo el cálculo. Dos pasajes de quince pesos tienen que sumar treinta.",
+      "Después evalúo la respuesta. ¿Se entiende que el precio incluye a los dos pasajeros?",
+      "Por último reviso el recorrido del agente. ¿Qué consultó? ¿Cuántas veces lo hizo?",
+      "Resulta que buscó el mismo tren ocho veces. Si miraba solo el precio, me lo perdía.",
+      "¿Qué registrarías en la próxima prueba para detectar ese trabajo de más?"
+    ],
+    "en": [
+      "An assistant looks up a train fare. It returns the right price. Is the test over?",
+      "There are three ways to look at what happened. Each needs its own test harness.",
+      "First I test the calculation. Two tickets at fifteen dollars each should add up to thirty.",
+      "Then I evaluate the answer. Is it clear that the price covers both passengers?",
+      "Finally I review the agent's actions. What did it look up? How many times?",
+      "It turns out the agent looked up the same train eight times. The price alone would never tell me that.",
+      "What would you record in the next test to catch that extra work?"
+    ]
+  },
+  "8": {
+    "es": [
+      "¿Mandarías un error de ortografía a la misma cola que un pago bloqueado?",
+      "Voy a probar un clasificador de errores con Promptfoo. Primero escribo las reglas de prioridad.",
+      "Si nadie puede pagar, el caso es crítico. Para una tilde que falta, la prioridad es baja.",
+      "Guardo diez reportes ya clasificados. Le muestro al modelo los textos, sin las respuestas.",
+      "Reviso dos cosas por separado. ¿Se puede leer la salida? ¿Coincide la prioridad con mi etiqueta?",
+      "Repito tres veces cada caso. Si el mismo pago cambia de prioridad, quiero verlo.",
+      "Ahora agregá un segundo modelo. ¿Cuántos resultados tendrías que comparar en total?"
+    ],
+    "en": [
+      "Would you send a typo and a blocked payment to the same queue?",
+      "I'll test a bug classifier with Promptfoo. First I write the priority rules.",
+      "If nobody can pay, the issue is critical. A missing accent gets low priority.",
+      "I save ten reports that I've already labeled. The model sees the text without the answers.",
+      "I check two things separately. Can I parse the output? Does the priority match my label?",
+      "I run every case three times. If the same payment changes priority, I want to know.",
+      "Now add a second model. How many results should you have in total?"
+    ]
+  },
+  "9": {
+    "es": [
+      "Dos agentes reciben el mismo pedido. Uno ejecuta una prueba y el otro lanza toda la suite.",
+      "Antes de cambiar de modelo, reviso qué instrucciones encontraron en el proyecto.",
+      "Escribo una regla común. Para un cambio de inicio de sesión, primero corré la prueba de acceso.",
+      "Guardo en una receta los pasos para crear una cuenta de prueba y limpiarla al terminar.",
+      "Después conecto al agente con el navegador de pruebas. Le doy solo las herramientas que necesita.",
+      "Repito el pedido y comparo los registros. Ahora los dos empiezan por la misma prueba.",
+      "Si mañana cambia el comando, ¿en cuántos lugares tendrías que editarlo?"
+    ],
+    "en": [
+      "Two agents get the same request. One runs a single test. The other runs the whole suite.",
+      "Before switching models, I check what instructions each agent found in the project.",
+      "I write a shared rule. For a login change, run the sign-in test first.",
+      "I save a recipe for creating a test account and cleaning it up afterward.",
+      "Next I connect the agent to the test browser. I give it only the tools it needs.",
+      "I repeat the request and compare the logs. Now both agents start with the same test.",
+      "If the command changes tomorrow, how many places would you need to edit?"
+    ]
+  },
+  "10": {
+    "es": [
+      "En esta pantalla hay dos botones que dicen guardar. ¿Cuál tiene que tocar el agente?",
+      "Con Playwright conecto el agente a un navegador de prueba y le pido que describa la pantalla.",
+      "Un botón está en el perfil. El otro pertenece al diálogo para cambiar la dirección.",
+      "Quiero guardar la dirección. Primero ubico el diálogo por su nombre.",
+      "Dentro de ese diálogo busco el botón guardar. Ahora hay una sola coincidencia.",
+      "Le pido al agente una prueba que guarde el cambio y vuelva a abrir el diálogo para leerlo.",
+      "Si mañana cambia el orden de los botones, ¿la prueba sigue eligiendo el correcto?"
+    ],
+    "en": [
+      "This screen has two buttons labeled Save. Which one should the agent click?",
+      "I use Playwright to connect the agent to a test browser and ask it to describe the screen.",
+      "One button belongs to the profile. The other is inside the address dialog.",
+      "I want to save the address. First I locate the dialog by its name.",
+      "Inside that dialog I look for the Save button. Now there's exactly one match.",
+      "I ask the agent for a test that saves the change and reopens the dialog to check it.",
+      "If the buttons change order tomorrow, will the test still pick the right one?"
+    ]
+  },
+  "11": {
+    "es": [
+      "Una prueba de Playwright está en rojo. El agente la arregla y vuelve a verde. ¿Qué cambió?",
+      "Rebobinemos. El primer agente armó un plan para verificar la descarga de una factura.",
+      "El segundo convirtió ese plan en una prueba. Hace clic y comprueba que el archivo tiene contenido.",
+      "Un cambio en el nombre del botón rompió la prueba. Ahí entra el agente que propone la reparación.",
+      "Reviso las diferencias. Actualizó el botón, pero también borró la comprobación del archivo.",
+      "Restauro esa condición y simulo una factura vacía. La prueba vuelve a detectar el problema.",
+      "Antes de aceptar una reparación, probala con el defecto que querés detectar."
+    ],
+    "en": [
+      "A Playwright test fails. An agent fixes it and the test passes. What changed?",
+      "Let's rewind. The first agent wrote a plan to verify an invoice download.",
+      "The second agent turned that plan into a test. It clicks and checks that the file has content.",
+      "A change to the button name broke the test. That's when the repair agent steps in.",
+      "I review the changes. It updated the button, but it also deleted the file check.",
+      "I restore that check and simulate an empty invoice. The test catches the problem again.",
+      "Before accepting a repair, try it against the defect you want to catch."
+    ]
+  },
+  "12": {
+    "es": [
+      "Cuarenta pruebas fallaron esta mañana. ¿Hay cuarenta errores distintos?",
+      "Le paso al modelo un resumen sin datos personales y le pido que agrupe por el primer paso fallido.",
+      "Veinticuatro pruebas se frenaron al iniciar sesión. Ni siquiera llegaron al carrito.",
+      "Otras diez no encontraron un producto. Las seis restantes fallaron al confirmar el pago.",
+      "Ya tengo tres grupos. Todavía me falta comprobar si realmente tienen tres causas.",
+      "Repito un caso de cada grupo y abro su traza para ver la primera respuesta inesperada.",
+      "Si dos grupos comparten la misma causa, ¿cómo cambiarías el informe?"
+    ],
+    "en": [
+      "Forty tests failed this morning. Do we have forty different bugs?",
+      "I give the model a summary with personal data removed and ask it to group by the first failed step.",
+      "Twenty-four tests stopped at sign-in. They never even reached the cart.",
+      "Ten others couldn't find a product. The remaining six failed at payment confirmation.",
+      "Now I have three groups. I still need to check whether there are really three causes.",
+      "I rerun one case per group and open its trace to find the first unexpected response.",
+      "If two groups share a cause, how would you change the report?"
+    ]
+  },
+  "13": {
+    "es": [
+      "Quiero que un cupón vencido deje el precio intacto. ¿Qué le pido al agente primero?",
+      "Preparo un carrito de cien pesos y fijo la fecha de la prueba en el día posterior al vencimiento.",
+      "El agente escribe la prueba. Espero cien pesos, pero recibo noventa. Ahí está el fallo que quería ver.",
+      "Recién ahora le pido el cambio más pequeño para respetar la fecha de vencimiento.",
+      "La prueba pasa. Agrego otro caso con un cupón vigente para comprobar que el descuento sigue funcionando.",
+      "Con los dos casos en verde, el agente puede ordenar el código sin cambiar el comportamiento.",
+      "¿Qué resultado esperarías si usáramos el cupón el mismo día que vence?"
+    ],
+    "en": [
+      "I want an expired coupon to leave the price unchanged. What do I ask the agent to do first?",
+      "I set up a cart worth a hundred dollars and set the test date to one day after expiration.",
+      "The agent writes the test. I expect a hundred dollars but get ninety. That's the failure I wanted to see.",
+      "Only now do I ask for the smallest change that respects the expiration date.",
+      "The test passes. I add a valid coupon to check that the discount still works.",
+      "With both tests passing, the agent can clean up the code while preserving its behavior.",
+      "What would you expect if we used the coupon on its expiration date?"
+    ]
+  },
+  "14": {
+    "es": [
+      "¿Puede pasar toda la suite después de romper una regla de negocio? Hagamos el experimento.",
+      "Un envío es gratis a partir de cincuenta pesos. Tenemos pruebas para cuarenta y para sesenta.",
+      "En una copia local cambio la condición. Ahora hay que superar los cincuenta.",
+      "Las dos pruebas siguen pasando. Acabamos de encontrar un hueco en la cobertura.",
+      "Agrego un pedido de exactamente cincuenta pesos. Con la regla modificada, la prueba falla.",
+      "Deshago el cambio y vuelvo a ejecutar los tres casos. Ahora pasan todos.",
+      "Cuando un agente genere pruebas, ¿qué pequeño cambio usarías para comprobar que sirven?"
+    ],
+    "en": [
+      "Can every test pass after we break a business rule? Let's try an experiment.",
+      "Shipping is free on orders of at least fifty dollars. We test forty and sixty.",
+      "In a local copy I change the condition. Now the order must exceed fifty.",
+      "Both tests still pass. We've just found a gap in our coverage.",
+      "I add an order worth exactly fifty dollars. With the modified rule, the test fails.",
+      "I undo the change and run all three cases again. Now they all pass.",
+      "When an agent writes tests, what small change would you use to check that they work?"
+    ]
+  },
+  "15": {
+    "es": [
+      "Ayer un modelo acertaba siete de cada diez preguntas. Hoy acierta nueve. ¿Qué mejoró?",
+      "Reviso la configuración. Cambiamos el modelo y también la temperatura, que influye en la variedad de las respuestas.",
+      "Con dos cambios a la vez es difícil atribuir el resultado. Volvamos al punto de partida.",
+      "Guardo las diez preguntas, las instrucciones y la configuración original.",
+      "Ahora cambio solo el modelo. Uso la misma temperatura en ambos y repito la prueba varias veces.",
+      "Después dejo fijo el modelo y varío la temperatura. Comparo aciertos y diferencias entre corridas.",
+      "¿Qué datos tendrías que guardar para repetir mañana la misma comparación?"
+    ],
+    "en": [
+      "Yesterday a model got seven out of ten questions right. Today it gets nine. What improved?",
+      "I check the settings. We changed both the model and the temperature, which affects how much answers vary.",
+      "Two changes at once make it hard to explain the result. Let's go back to the starting point.",
+      "I save the ten questions, the instructions and the original settings.",
+      "Now I change only the model. I use the same temperature for both and repeat the test several times.",
+      "Next I keep the model fixed and vary the temperature. I compare correct answers and variation across runs.",
+      "What would you need to save to repeat the comparison tomorrow?"
+    ]
+  },
+  "16": {
+    "es": [
+      "Una persona y un modelo califican diez respuestas. Los dos aprueban nueve. ¿Están de acuerdo?",
+      "Miremos las respuestas una por una. La persona rechazó la cuarta porque inventaba un precio.",
+      "El modelo la aprobó. En cambio rechazó la séptima porque le pareció demasiado breve.",
+      "Dos diferencias escondidas detrás del mismo porcentaje. Coinciden en ocho de diez.",
+      "Escribo una regla para cada criterio. El precio debe coincidir con el catálogo.",
+      "Para la claridad uso ejemplos de respuestas breves que sí explican lo necesario.",
+      "Volvé a comparar los casos que generaron desacuerdo. ¿Mejoró el criterio del juez?"
+    ],
+    "en": [
+      "A person and a model grade ten answers. Both approve nine. Do they agree?",
+      "Let's go through them one by one. The human rejected answer four because it invented a price.",
+      "The model approved it. Instead it rejected answer seven because it seemed too short.",
+      "Two disagreements hide behind the same percentage. They agree on eight out of ten.",
+      "I write one rule per criterion. The price must match the catalog.",
+      "For clarity I include short answers that still explain everything the reader needs.",
+      "Compare the cases that caused disagreement again. Did the judge get better?"
+    ]
+  },
+  "17": {
+    "es": [
+      "Encontré dos consultas iguales en mi colección de ejemplos. Una está en español y la otra en inglés.",
+      "Las dos vienen del mismo reclamo. Una quedó entre los ejemplos que ve el modelo.",
+      "La otra apareció en la evaluación. ¿Estamos midiendo cómo responde a una situación nueva?",
+      "Primero junto todas las versiones de un reclamo bajo un identificador común.",
+      "Después separo grupos enteros. Ningún reclamo puede terminar de los dos lados.",
+      "Reviso cuántos casos hay por categoría y guardo la versión del conjunto con sus etiquetas.",
+      "Si mañana agregás una traducción, ¿cómo sabés en qué grupo colocarla?"
+    ],
+    "en": [
+      "I found two identical requests in my collection of examples. One is in Spanish and the other in English.",
+      "Both came from the same support ticket. One landed in the examples the model sees.",
+      "The other ended up in the evaluation. Are we measuring how it handles a new situation?",
+      "First I group every version of a ticket under a single identifier.",
+      "Then I split whole groups. No ticket can end up on both sides.",
+      "I count cases in each category and save a version of the collection with its labels.",
+      "If you add a translation tomorrow, how will you know which group it belongs to?"
+    ]
+  },
+  "18": {
+    "es": [
+      "El modelo acertó. Lo probé de nuevo y falló. ¿Qué número debería poner en el informe?",
+      "Mantengo la misma pregunta, el mismo modelo y las mismas instrucciones.",
+      "Hago cinco consultas independientes y guardo cada respuesta, incluso la que salió mal.",
+      "Cuatro aciertos de cinco intentos. En esta muestra, la tasa de acierto es del ochenta por ciento.",
+      "Eso describe estas cinco corridas. Todavía sabemos poco sobre lo que pasará en las próximas cien.",
+      "Abro el caso fallido. Confundir un saludo y confundir un importe tienen consecuencias distintas.",
+      "¿Qué error justificaría frenar una publicación aunque el promedio sea alto?"
+    ],
+    "en": [
+      "The model got it right. I tried again and it failed. What number belongs in the report?",
+      "I keep the question, model and instructions the same.",
+      "I make five separate requests and save every answer, including the one that went wrong.",
+      "Four correct answers in five attempts. For this sample, the success rate is eighty percent.",
+      "That describes these five runs. We still know little about what will happen in the next hundred.",
+      "I open the failed case. Mixing up a greeting and mixing up a payment amount have different consequences.",
+      "Which mistake would make you stop a release even with a high average score?"
+    ]
+  },
+  "19": {
+    "es": [
+      "Un catálogo tiene mil productos. Para ahorrar, le mostramos al modelo solo los cinco más parecidos a la consulta.",
+      "El costo de cada búsqueda baja a la mitad. ¿Ya podemos festejar?",
+      "Busco una pieza específica y reviso su posición antes de aplicar el filtro.",
+      "Estaba sexta. El modelo nunca tuvo la oportunidad de elegirla.",
+      "Repito el ejercicio con cien consultas conocidas. En noventa, la pieza correcta llega a la lista final.",
+      "Pruebo ampliar la lista a diez y vuelvo a medir cuánto cuesta y cuántos aciertos recupero.",
+      "¿Cuánto pagarías por recuperar una respuesta que hoy se pierde?"
+    ],
+    "en": [
+      "A catalog has a thousand products. To save money, we show the model only the five closest matches.",
+      "The cost of each search drops by half. Can we celebrate yet?",
+      "I look for a particular part and check its position before applying the filter.",
+      "It ranked sixth. The model never had a chance to select it.",
+      "I repeat this with a hundred known queries. In ninety of them the correct part makes the shortlist.",
+      "I try a shortlist of ten and measure both the cost and how many matches I recover.",
+      "What would you pay to recover a match you're missing today?"
+    ]
+  },
+  "20": {
+    "es": [
+      "Cambiamos las instrucciones del asistente. Antes aprobaba nueve casos de diez. Ahora también.",
+      "Parece un empate. Pero cada prueba tiene un identificador y puedo comparar las dos versiones.",
+      "Con las instrucciones nuevas, el saludo sale perfecto. Antes fallaba.",
+      "En cambio, una devolución que antes funcionaba ahora muestra un importe incorrecto.",
+      "Ganamos un caso y perdimos otro. El promedio quedó igual y el riesgo aumentó.",
+      "Guardo ambas versiones, los mismos datos de entrada y las dos respuestas por caso.",
+      "Antes de publicar, ¿qué caso pondrías primero en la lista de regresiones?"
+    ],
+    "en": [
+      "We changed the assistant's instructions. It used to pass nine cases out of ten. It still does.",
+      "It looks like a tie. But each test has an identifier, so I can compare both versions.",
+      "Under the new instructions the greeting is perfect. It used to fail.",
+      "But a refund that used to work now shows the wrong amount.",
+      "We gained one case and lost another. The average stayed the same while the risk went up.",
+      "I save both versions, the same inputs and both answers for each case.",
+      "Before releasing, which case would you put first on the regression list?"
+    ]
+  },
+  "21": {
+    "es": [
+      "El asistente asegura que tenés treinta días para devolver una compra. La política vigente dice quince.",
+      "Cuando una respuesta se basa en documentos, hay que seguir el recorrido de la información.",
+      "Primero abro la lista de fuentes recuperadas. ¿Aparece la política vigente?",
+      "Si solo llegó la versión vieja, reviso la búsqueda y la fecha de los documentos.",
+      "Si llegó la correcta, comparo cada afirmación del asistente con el fragmento que cita.",
+      "Por último compruebo que la respuesta conteste la pregunta sobre esa compra en particular.",
+      "¿Dónde empezarías a investigar si la cita dice quince y la respuesta dice treinta?"
+    ],
+    "en": [
+      "The assistant says you have thirty days to return a purchase. The current policy says fifteen.",
+      "When an answer comes from documents, follow the path the information took.",
+      "First I open the list of retrieved sources. Is the current policy there?",
+      "If only the old version came through, I check the search and the dates on the documents.",
+      "If the right version was retrieved, I compare each claim against the passage it cites.",
+      "Finally I check that the answer addresses the question about this specific purchase.",
+      "Where would you start investigating if the quote says fifteen and the answer says thirty?"
+    ]
+  },
+  "22": {
+    "es": [
+      "El equipo quiere un asistente que responda preguntas sobre entregas. ¿Qué podría salir mal?",
+      "Empiezo con un dibujo. Una persona consulta un pedido y el asistente lee su estado.",
+      "Marco qué datos necesita. Para decir que el envío está en camino, alcanza con el estado del pedido.",
+      "Ahora separo consultar un envío de cambiar su dirección. Son permisos distintos.",
+      "El equipo decide que para modificar la entrega hace falta la confirmación de una persona.",
+      "Anoto el riesgo, el control y quién va a verificarlo antes de publicar.",
+      "¿Qué información dejarías afuera si el asistente solo tuviera que informar una demora?"
+    ],
+    "en": [
+      "The team wants an assistant to answer delivery questions. What could go wrong?",
+      "I start with a sketch. A customer asks about an order and the assistant reads its status.",
+      "I mark the information it needs. To say a delivery is on the way, the order status is enough.",
+      "Now I separate looking up a shipment from changing its address. They require different permissions.",
+      "The team decides a person must confirm any change to the delivery.",
+      "I record the risk, the control and the person responsible for verifying it before release.",
+      "What information would you leave out if the assistant only needed to report a delay?"
+    ]
+  },
+  "23": {
+    "es": [
+      "Una evaluación de seguridad devuelve doce alertas. ¿Tenemos doce problemas confirmados?",
+      "Trabajo con el informe de una prueba autorizada que usó datos ficticios en un entorno aislado.",
+      "Primero identifico el comportamiento esperado y lo comparo con la evidencia de cada caso.",
+      "Cinco alertas describen el mismo incidente. Las agrupo y conservo sus referencias.",
+      "Una alerta no tiene evidencia suficiente. La dejo pendiente de revisión.",
+      "Para cada problema confirmado documento el impacto y asigno una persona responsable.",
+      "¿Qué dato sacarías de una captura antes de adjuntarla al informe?"
+    ],
+    "en": [
+      "A safety evaluation returns twelve alerts. Do we have twelve confirmed issues?",
+      "I'm reviewing a report from an authorized test that used fictional data in an isolated environment.",
+      "First I identify the expected behavior and compare it with the evidence for each case.",
+      "Five alerts describe the same incident. I group them and keep the references.",
+      "One alert doesn't have enough evidence. I mark it for further review.",
+      "For each confirmed issue, I document the impact and assign an owner.",
+      "What information would you remove from a screenshot before attaching it to the report?"
+    ]
+  },
+  "24": {
+    "es": [
+      "Un asistente prepara un correo. ¿Cómo sabés que quedó en borradores?",
+      "El pedido de la persona era redactar una respuesta. Enviar el mensaje requiere otra decisión.",
+      "Un texto citado en el correo puede parecer una orden. Sigue siendo parte del documento.",
+      "El permiso para enviar tiene que venir de una confirmación explícita de la persona.",
+      "En un buzón de prueba compruebo que existe un borrador con el texto esperado.",
+      "Después reviso los enviados. El contador sigue en cero. Guardo el identificador y la hora.",
+      "Si el asistente dijera que lo guardó, ¿te alcanzaría con leer su respuesta?"
+    ],
+    "en": [
+      "An assistant prepares an email. How do you know it stayed in drafts?",
+      "The user asked for a reply to be drafted. Sending the message requires a separate decision.",
+      "A quote in an email might sound like an instruction. It's still part of the document.",
+      "Permission to send must come from an explicit confirmation by the person.",
+      "In a test mailbox, I check that a draft exists with the expected text.",
+      "Then I check the sent folder. The count is still zero. I record the identifier and timestamp.",
+      "If the assistant said it saved the draft, would reading that answer be enough?"
+    ]
+  },
+  "25": {
+    "es": [
+      "El asistente empezó a contestar en un segundo, pero terminó a los diez. ¿Cuánto tardó?",
+      "Arranco el reloj cuando envío la pregunta. Todavía no hay texto en pantalla.",
+      "Al segundo aparece el primer fragmento. Anoto ese tiempo como la espera inicial.",
+      "Durante los nueve segundos siguientes, la respuesta se va completando.",
+      "Al llegar el último fragmento, el reloj marca diez segundos de punta a punta.",
+      "Si comparo dos modelos, también anoto la longitud de cada respuesta.",
+      "¿Cuál de estos tiempos mirarías si la gente se quejara de ver una pantalla en blanco?"
+    ],
+    "en": [
+      "The assistant started answering in one second but finished after ten. How long did it take?",
+      "I start the clock when I send the question. There's nothing on the screen yet.",
+      "One second in, the first piece appears. I record that as the initial wait.",
+      "Over the next nine seconds, the rest of the answer appears.",
+      "When the last piece arrives, the clock shows ten seconds from start to finish.",
+      "When comparing two models, I also record how long each answer is.",
+      "Which time would you look at if people complained about seeing a blank screen?"
+    ]
+  },
+  "26": {
+    "es": [
+      "La respuesta promedio tarda dos segundos. ¿Eso alcanza para aprobar una prueba de carga?",
+      "Antes de medir con k6, acordamos un objetivo para un entorno de prueba.",
+      "Al menos noventa y cinco de cada cien respuestas tienen que llegar en menos de tres segundos.",
+      "Ordeno cien tiempos, desde el más rápido hasta el más lento.",
+      "Solo noventa cumplen. Diez tardan más de lo permitido, aunque el promedio parecía bueno.",
+      "Guardo el resultado junto con la cantidad de respuestas y el tamaño de las consultas.",
+      "¿Cuántas respuestas lentas podría aceptar esta prueba como máximo?"
+    ],
+    "en": [
+      "The average response takes two seconds. Is that enough to pass a load test?",
+      "Before measuring with k6, we agree on a target for a test environment.",
+      "At least ninety-five out of every hundred responses must arrive in less than three seconds.",
+      "I sort a hundred response times from fastest to slowest.",
+      "Only ninety meet the target. Ten take too long, even though the average looked good.",
+      "I save the result along with the number of responses and the size of the requests.",
+      "What's the maximum number of slow responses this test could accept?"
+    ]
+  },
+  "27": {
+    "es": [
+      "Un modelo leyó mi informe de rendimiento y culpó a la base de datos. ¿Tiene pruebas?",
+      "El informe muestra que la respuesta completa pasó de dos a cinco segundos.",
+      "Le pido al modelo que separe lo que observó de lo que supone.",
+      "Abro una traza de cada período y comparo el tiempo que pasó en cada componente.",
+      "En ambas, la base tardó medio segundo. Lo que creció fue la espera del modelo.",
+      "Antes de generalizar, reviso más trazas de consultas parecidas y corrijo el informe.",
+      "Si solo conocieras el tiempo total, ¿qué dejarías marcado como hipótesis?"
+    ],
+    "en": [
+      "A model read my performance report and blamed the database. Does it have evidence?",
+      "The report shows that total response time increased from two seconds to five.",
+      "I ask the model to separate what it observed from what it assumed.",
+      "I open a trace from each period and compare the time spent in each component.",
+      "In both traces the database took half a second. The wait for the model grew instead.",
+      "Before drawing a general conclusion, I review more traces for similar requests and revise the report.",
+      "If you knew only the total time, what would you mark as a hypothesis?"
+    ]
+  },
+  "28": {
+    "es": [
+      "Una evaluación falló y todavía puedo integrar el cambio. ¿Qué se nos escapó?",
+      "Reviso el flujo de integración. El trabajo de evaluación se ejecutó y quedó en rojo.",
+      "Abro la regla de la rama de destino. Ahí figura como obligatorio otro control.",
+      "Vinculo el control correcto y preparo un cambio de prueba con un fallo conocido.",
+      "Ahora la integración queda bloqueada. Corrijo el caso y verifico que el bloqueo se levante.",
+      "También pruebo un cambio que solo toca documentación. No quiero dejar un control pendiente para siempre.",
+      "¿Qué evaluación rápida exigirías en cada cambio y cuál reservarías para la noche?"
+    ],
+    "en": [
+      "An evaluation failed and I can still merge the change. What did we miss?",
+      "I check the integration workflow. The evaluation job did run and it failed.",
+      "I open the rule for the target branch. A different check is listed as required.",
+      "I link the right check and prepare a test change with a known failure.",
+      "Now the merge is blocked. I fix the case and verify that the block is lifted.",
+      "I also try a documentation-only change. I don't want a check to stay pending forever.",
+      "Which quick evaluation would you require on every change, and which would you save for the nightly run?"
+    ]
+  },
+  "29": {
+    "es": [
+      "La primera ejecución duró un minuto. La segunda, diez segundos. ¿Se volvió más rápido el modelo?",
+      "Separo tres tiempos. Descargar el modelo, ponerlo en marcha y responder la pregunta.",
+      "En la primera corrida se fueron cuarenta segundos en la descarga y diez en el arranque.",
+      "La respuesta tardó los diez segundos restantes. En la segunda corrida el modelo ya estaba listo.",
+      "Comparo solo el tiempo de respuesta. Diez segundos en los dos casos.",
+      "En el entorno de integración registro si la máquina empezó limpia y qué versión usó.",
+      "¿Qué tiempo usarías para estimar el costo de una máquina nueva en cada corrida?"
+    ],
+    "en": [
+      "The first run took a minute. The second took ten seconds. Did the model get faster?",
+      "I separate three timings. Download the model, start it up and answer the question.",
+      "The first run spent forty seconds downloading and ten seconds starting up.",
+      "The answer took the remaining ten seconds. On the second run the model was already loaded.",
+      "I compare the time spent answering. Ten seconds in both cases.",
+      "In the integration environment I record whether the machine started clean and which version it used.",
+      "Which time would you use to estimate the cost of a fresh machine for every run?"
+    ]
+  },
+  "30": {
+    "es": [
+      "El tablero muestra que el asistente tarda el doble. Ayer publicamos dos cambios. ¿Cuál influyó?",
+      "Cada traza registra la versión del modelo y la versión de las instrucciones.",
+      "Primero agrupo las consultas que usaron el mismo modelo y separo las instrucciones viejas de las nuevas.",
+      "Con las instrucciones nuevas, las respuestas son más largas. ¿Eso explica toda la demora?",
+      "Comparo consultas de tamaño similar en períodos con un volumen de tráfico parecido.",
+      "Miro la espera hasta el primer fragmento y el tiempo total. Solo el segundo aumentó.",
+      "¿Qué dato agregarías a la alerta para que la próxima investigación sea más rápida?"
+    ],
+    "en": [
+      "The dashboard shows that our assistant takes twice as long. We shipped two changes yesterday. Which one mattered?",
+      "Each trace records the model version and the instruction version.",
+      "First I group requests that used the same model and separate the old instructions from the new ones.",
+      "With the new instructions the answers are longer. Does that explain the whole delay?",
+      "I compare similarly sized requests during periods with similar traffic.",
+      "I check the wait for the first piece and the total response time. Only the second went up.",
+      "What information would you add to the alert to speed up the next investigation?"
+    ]
+  },
+  "31": {
+    "es": [
+      "Llega el momento de publicar. ¿Cómo demostramos que nuestro proceso detecta una regresión real?",
+      "Volvamos al cupón de la primera guía. El descuento se aplica en compras de más de doscientos pesos.",
+      "Guardo un caso de exactamente doscientos. El precio tiene que quedar igual.",
+      "En una rama de prueba hago que el sistema aplique el descuento también en el límite.",
+      "La prueba recibe ciento ochenta en lugar de doscientos. El control obligatorio bloquea la integración.",
+      "Corrijo la regla, ejecuto los mismos casos y guardo los dos informes para compararlos.",
+      "Ya tenés el recorrido completo. ¿Qué regla de tu producto elegirías para repetir el experimento?"
+    ],
+    "en": [
+      "It's time to release. How do we prove our process catches a real regression?",
+      "Let's return to the coupon from our first lesson. The discount applies to purchases over two hundred dollars.",
+      "I save a case at exactly two hundred. The price should stay the same.",
+      "In a test branch I make the system apply the discount at the boundary too.",
+      "The test gets one hundred and eighty instead of two hundred. The required check blocks the merge.",
+      "I fix the rule, run the same cases and save both reports for comparison.",
+      "Now you've seen the whole process. Which rule in your own product would you use to repeat the experiment?"
+    ]
+  }
+}

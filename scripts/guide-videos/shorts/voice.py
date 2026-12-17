@@ -2,15 +2,19 @@
 import json
 import os
 import textwrap
+import sys
 import wave
 from pathlib import Path
 
 import numpy as np
+import onnxruntime as ort
 from kokoro_onnx import Kokoro
 
 RATE = 24000
 FPS = 24
-STORY = json.loads(Path(__file__).with_name("story.json").read_text())
+HERE = Path(__file__).parent
+STORIES = {"1": json.loads((HERE / "story.json").read_text()),
+           **json.loads((HERE / "episodes.json").read_text())}
 MODELS = Path(os.environ["VOICE_MODELS"])
 SOUNDS = Path(os.environ["SOUND_CACHE"])
 OUTPUT = Path("public/publications/qa-ai/shorts")
@@ -23,15 +27,20 @@ def stamp(seconds):
     return f"00:{ms // 60000:02d}:{ms // 1000 % 60:02d}.{ms % 1000:03d}"
 
 
-def render(lang, speaker):
-    script = STORY[lang]
+def render(day, lang, speaker):
+    script = STORIES[day][lang]
+    name = f"d{int(day):02d}-{lang}"
     track = np.zeros(int(RATE * 0.5))
     cues = []
     captions = "WEBVTT\n\n"
     for i, line in enumerate(script):
         start = len(track) / RATE
         cues.append(round(start, 3))
-        clip, rate = voice.create(line, voice=speaker, lang="es" if lang == "es" else "en-us", speed=.98)
+        spoken = line
+        if lang == "es":
+            for term, reading in {"Playwright": "pléiraít", "Promptfoo": "prómpt fu", "k6": "ka seis", "API": "api", "GitHub": "guít jab", "JSON": "yéison"}.items():
+                spoken = spoken.replace(term, reading)
+        clip, rate = voice.create(spoken, voice=speaker, lang="es" if lang == "es" else "en-us", speed=.98)
         assert rate == RATE
         clip *= .86 / max(.12, np.max(np.abs(clip)))
         track = np.concatenate([track, clip, np.zeros(int(RATE * 0.42))])
@@ -60,23 +69,27 @@ def render(lang, speaker):
 
     # A quiet plucked synth ostinato and two distinct checkout sounds.
     for n, at in enumerate(np.arange(.08, end-1.4, .625)):
-        root = [146.83, 110, 130.81, 98][n//8 % 4]
+        root = [146.83, 110, 130.81, 98][(n//8 + int(day) - 1) % 4]
         if n % 4 == 0:
             tone(at, root, 2.45, .031)
         tone(at, root * [2, 3, 4, 5, 3, 4, 5, 6][n % 8], .7, .012)
-    for at in [0, cues[2]-.2, cues[7]-.25]:
+    for at in [0, cues[2]-.2, cues[min(7, len(cues)-1)]-.25]:
         tone(at, 235, .22, .064, 870)
-    for at in [cues[5], cues[6], end-1.15]:
+    for at in [cues[5], cues[6] if day=="1" else cues[3], end-1.15]:
         for i, freq in enumerate([523, 784, 1046]):
             tone(at-.25+.105*i, freq, .55, .064)
-    with wave.open(str(SOUNDS / (lang + ".wav")), "wb") as wav:
+    with wave.open(str(SOUNDS / (name + ".wav")), "wb") as wav:
         wav.setparams((1, 2, RATE, 0, "NONE", "NONE"))
         wav.writeframes((np.clip(track, -1, 1) * 32767).astype("<i2").tobytes())
-    (SOUNDS / (lang + ".json")).write_text(json.dumps(dict(cues=cues, levels=levels, fps=FPS)))
-    (OUTPUT / f"d01-{lang}.vtt").write_text(captions.rstrip() + "\n")
-    print(lang, end, cues)
+    (SOUNDS / (name + ".json")).write_text(json.dumps(dict(cues=cues, levels=levels, fps=FPS)))
+    (OUTPUT / f"{name}.vtt").write_text(captions.rstrip() + "\n")
+    print(name, round(end, 2), flush=True)
 
 
-voice = Kokoro(str(MODELS / "kokoro-v1.0.int8.onnx"), str(MODELS / "voices-v1.0.bin"))
-render("es", "em_alex")
-render("en", "am_michael")
+options = ort.SessionOptions()
+options.intra_op_num_threads = 4
+session = ort.InferenceSession(str(MODELS / "kokoro-v1.0.int8.onnx"), options, providers=["CPUExecutionProvider"])
+voice = Kokoro.from_session(session, str(MODELS / "voices-v1.0.bin"))
+for day in sys.argv[1:] or ["1"]:
+    render(day, "es", "em_alex")
+    render(day, "en", "am_michael")

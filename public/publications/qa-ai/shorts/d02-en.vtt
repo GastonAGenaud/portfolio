@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.803
+Your team has forty new tests for the pay button.
+
+00:00:03.828 --> 00:00:05.840
+Which one would you run first?
+
+00:00:05.933 --> 00:00:08.306
+The model sorted the list by screen.
+
+00:00:08.331 --> 00:00:11.702
+The very first test checks the color of the button.
+
+00:00:11.793 --> 00:00:14.224
+Further down, one case worries me.
+
+00:00:14.249 --> 00:00:17.258
+Someone taps twice and gets charged twice.
+
+00:00:17.355 --> 00:00:21.973
+I ask the agent to set up a test cart and simulate both taps.
+
+00:00:21.999 --> 00:00:24.220
+Now for the engineering decision.
+
+00:00:24.245 --> 00:00:27.147
+How can we prove there was only one charge?
+
+00:00:27.240 --> 00:00:30.215
+I match the order to the charges on the test
+
+00:00:30.240 --> 00:00:33.284
+payment account. There should be exactly one.
+
+00:00:33.377 --> 00:00:37.382
+The agent wrote the steps. I chose the risk and the evidence.
+
+00:00:37.407 --> 00:00:40.619
+What would you check if the payment was declined?

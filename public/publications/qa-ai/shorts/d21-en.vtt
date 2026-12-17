@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.741
+The assistant says you have thirty days to return
+
+00:00:03.766 --> 00:00:06.674
+a purchase. The current policy says fifteen.
+
+00:00:06.765 --> 00:00:09.249
+When an answer comes from documents,
+
+00:00:09.274 --> 00:00:11.827
+follow the path the information took.
+
+00:00:11.921 --> 00:00:17.245
+First I open the list of retrieved sources. Is the current policy there?
+
+00:00:17.269 --> 00:00:19.870
+If only the old version came through,
+
+00:00:19.895 --> 00:00:23.418
+I check the search and the dates on the documents.
+
+00:00:23.513 --> 00:00:25.873
+If the right version was retrieved,
+
+00:00:25.898 --> 00:00:29.281
+I compare each claim against the passage it cites.
+
+00:00:29.373 --> 00:00:32.073
+Finally I check that the answer addresses
+
+00:00:32.098 --> 00:00:34.865
+the question about this specific purchase.
+
+00:00:34.956 --> 00:00:37.606
+Where would you start investigating if the
+
+00:00:37.631 --> 00:00:40.535
+quote says fifteen and the answer says thirty?

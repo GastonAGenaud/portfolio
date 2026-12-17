@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.631
+An evaluation failed and I can still merge the change. What did we miss?
+
+00:00:05.656 --> 00:00:08.209
+I check the integration workflow.
+
+00:00:08.234 --> 00:00:11.413
+The evaluation job did run and it failed.
+
+00:00:11.516 --> 00:00:14.187
+I open the rule for the target branch.
+
+00:00:14.212 --> 00:00:17.024
+A different check is listed as required.
+
+00:00:17.120 --> 00:00:21.824
+I link the right check and prepare a test change with a known failure.
+
+00:00:21.849 --> 00:00:24.835
+Now the merge is blocked. I fix the case
+
+00:00:24.860 --> 00:00:27.545
+and verify that the block is lifted.
+
+00:00:27.645 --> 00:00:30.613
+I also try a documentation-only change.
+
+00:00:30.638 --> 00:00:34.065
+I don't want a check to stay pending forever.
+
+00:00:34.167 --> 00:00:37.939
+Which quick evaluation would you require on every change,
+
+00:00:37.964 --> 00:00:40.937
+and which would you save for the nightly run?

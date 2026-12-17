@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.155
+An assistant looks up a train fare.
+
+00:00:03.180 --> 00:00:06.600
+It returns the right price. Is the test over?
+
+00:00:06.701 --> 00:00:09.728
+There are three ways to look at what happened.
+
+00:00:09.753 --> 00:00:11.852
+Each needs its own test harness.
+
+00:00:11.943 --> 00:00:15.054
+First I test the calculation. Two tickets at
+
+00:00:15.079 --> 00:00:18.261
+fifteen dollars each should add up to thirty.
+
+00:00:18.357 --> 00:00:21.166
+Then I evaluate the answer. Is it clear
+
+00:00:21.191 --> 00:00:23.928
+that the price covers both passengers?
+
+00:00:24.025 --> 00:00:26.717
+Finally I review the agent's actions.
+
+00:00:26.742 --> 00:00:29.361
+What did it look up? How many times?
+
+00:00:29.459 --> 00:00:33.458
+It turns out the agent looked up the same train eight times.
+
+00:00:33.483 --> 00:00:36.208
+The price alone would never tell me that.
+
+00:00:36.300 --> 00:00:40.322
+What would you record in the next test to catch that extra work?

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.159
+Encontré dos consultas iguales en mi colección de ejemplos.
+
+00:00:04.184 --> 00:00:06.657
+Una está en español y la otra en inglés.
+
+00:00:06.744 --> 00:00:08.784
+Las dos vienen del mismo reclamo.
+
+00:00:08.809 --> 00:00:11.663
+Una quedó entre los ejemplos que ve el modelo.
+
+00:00:11.751 --> 00:00:13.817
+La otra apareció en la evaluación.
+
+00:00:13.842 --> 00:00:17.140
+¿Estamos midiendo cómo responde a una situación nueva?
+
+00:00:17.227 --> 00:00:19.738
+Primero junto todas las versiones de un
+
+00:00:19.763 --> 00:00:22.079
+reclamo bajo un identificador común.
+
+00:00:22.169 --> 00:00:24.095
+Después separo grupos enteros.
+
+00:00:24.120 --> 00:00:27.150
+Ningún reclamo puede terminar de los dos lados.
+
+00:00:27.240 --> 00:00:30.253
+Reviso cuántos casos hay por categoría y guardo
+
+00:00:30.278 --> 00:00:32.968
+la versión del conjunto con sus etiquetas.
+
+00:00:33.057 --> 00:00:37.506
+Si mañana agregás una traducción, ¿cómo sabés en qué grupo colocarla?
