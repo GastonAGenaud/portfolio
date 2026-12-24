@@ -42,7 +42,12 @@ export interface Publication {
 }
 
 export interface PublicationVideo extends MediaSource {
-  short: MediaSource & { transcript: string; seconds: number };
+  short: MediaSource & {
+    transcript: string;
+    seconds: number;
+    // Narrated by Gaston instead of the synthetic voice.
+    ownVoice: boolean;
+  };
 }
 
 interface MediaSource {

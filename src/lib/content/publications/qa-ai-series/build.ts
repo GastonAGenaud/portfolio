@@ -8,7 +8,7 @@ import type {
   PublicationVideo,
 } from '../types';
 import { practice } from './practice';
-import { shortSeconds } from './shorts';
+import { hasOwnVoice, shortSeconds } from './shorts';
 import { SERIES_TOTAL, toSummary } from './summary';
 import type { SeriesGuide } from './types';
 
@@ -67,6 +67,7 @@ const video = (day: number, lang: Lang): PublicationVideo => {
     short: {
       ...source('shorts'),
       seconds: shortSeconds(day, lang),
+      ownVoice: hasOwnVoice(day, lang),
       transcript: scripts[day][lang].join(' '),
     },
   };

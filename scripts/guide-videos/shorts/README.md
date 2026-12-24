@@ -27,3 +27,18 @@ Los dos generadores aceptan uno o más días. Para procesar toda la serie pasá 
 - `boards.json` asocia cada frase con un dibujo y dos rótulos, uno por idioma. El signo `~` separa las líneas y la barra `/` separa elementos de listas.
 - `film.cjs` dibuja cada cuadro a 24 fps. Con `--preview` guarda una captura por escena en la carpeta temporal y actualiza las portadas. Sin ese parámetro también genera los MP4.
 - `verify.mjs` comprueba los 62 videos y compara los subtítulos con el guion. Con `--write` también actualiza las duraciones del catálogo en `src/lib/content/publications/qa-ai-series/short-durations.json`.
+
+## Usar una voz grabada
+
+El corto 1 en inglés lleva la voz de Gastón. Las tomas salen de `tools/voice-teleprompter`, que las descarga en un zip. Pasalas a WAV mono de 48 kHz (`toma-NN.wav`) y anotá en `own-voice.json` la toma y los segundos de cada frase. Los scripts necesitan `numpy`, `scipy`, `soundfile` y `pyloudnorm`.
+
+```bash
+set -euo pipefail
+export VOICE_TAKES="$SOUND_CACHE/takes"
+python "$shorts/clean_voice.py" 1 "$SOUND_CACHE/wav" "$VOICE_TAKES"
+python "$shorts/own_voice.py" 1
+node "$shorts/film.cjs" 1 --en
+node "$shorts/verify.mjs" --write
+```
+
+Sumá el día en `recorded`, dentro de `qa-ai-series/shorts.ts`, para que el sitio muestre «Con mi voz».

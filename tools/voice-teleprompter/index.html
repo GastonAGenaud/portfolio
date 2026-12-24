@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Voz para las guías</title>
+    <meta
+      name="claude:search"
+      content="Teleprompter y grabador de voz para narrar en inglés las guías de QA e IA, con el video de referencia al lado. Muestra cada palabra con su pronunciación escrita para hispanohablantes, los acentos, las pausas, la entonación y los tiempos por escena. Graba tomas, las mide y las descarga en un zip. Fondo bordó oscuro con texto grande."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #1c1015;
+        --up: #2b1a21;
+        --line: #533640;
+        --ink: #fff3e6;
+        --soft: #d6bdb9;
+        --hit: #ffd45c;
+        --say: #a8d0fa;
+        --rec: #ff5252;
+        --ok: #9fe0b0;
+        --size: 40px;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.5 'Atkinson Hyperlegible', Verdana, sans-serif;
+        overflow-x: clip;
+      }
+      header,
+      #stage,
+      section {
+        padding-inline: max(16px, 3vw);
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        padding-block: 14px;
+      }
+      h1 {
+        font-size: 24px;
+        line-height: 1.1;
+        margin: 0 auto 0 0;
+      }
+      h2 {
+        font-size: 28px;
+        line-height: 1.1;
+        margin: 0 0 14px;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 0 0 10px;
+        max-width: 68ch;
+      }
+      button,
+      select {
+        font: inherit;
+        color: var(--ink);
+        background: var(--up);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        min-height: 44px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      select {
+        max-width: 100%;
+      }
+      button:hover:not(:disabled),
+      button[aria-pressed='true'] {
+        border-color: var(--hit);
+      }
+      button[aria-pressed='true'] {
+        color: var(--hit);
+      }
+      button:disabled,
+      select:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid var(--say);
+        outline-offset: 2px;
+      }
+      label {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      input[type='range'] {
+        accent-color: var(--hit);
+        width: 110px;
+        height: 44px;
+      }
+      #guide {
+        flex: 1 1 300px;
+        max-width: 560px;
+      }
+      kbd {
+        font: inherit;
+        font-size: 13px;
+        opacity: 0.75;
+        margin-left: 4px;
+      }
+      #stage {
+        background: var(--bg);
+        padding-bottom: 16px;
+      }
+      #stage:fullscreen {
+        overflow: auto;
+        padding-top: 14px;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(230px, 27vw, 400px);
+        gap: 18px;
+        align-items: start;
+      }
+      #board {
+        background: var(--up);
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+      }
+      #tone {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        align-items: baseline;
+        padding: 14px 22px;
+        background: var(--hit);
+        color: #2a1605;
+      }
+      #tone b {
+        font-size: 21px;
+      }
+      #tone span:last-child {
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+      }
+      #text {
+        padding: 20px 22px 12px;
+        height: clamp(300px, 54vh, 640px);
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        position: relative;
+      }
+      #stage:fullscreen #text {
+        height: calc(100vh - 290px);
+      }
+      .ln {
+        margin: 0 0 0.5em;
+        font-size: var(--size);
+        line-height: 1.12;
+        max-width: none;
+        transition: opacity 0.2s;
+      }
+      .run .ln:not(.on) {
+        opacity: 0.42;
+      }
+      .w {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0 0.13em 0.28em;
+        cursor: pointer;
+        border-radius: 0.15em;
+        vertical-align: top;
+        border: 0;
+      }
+      .w i {
+        font-style: normal;
+        font-size: max(14px, 0.42em);
+        line-height: 1.25;
+        color: var(--say);
+        white-space: nowrap;
+      }
+      .w.weak i {
+        opacity: 0.62;
+      }
+      .w.hit > span {
+        color: var(--hit);
+        font-weight: 700;
+        text-decoration: underline;
+        text-decoration-thickness: 0.07em;
+        text-underline-offset: 0.12em;
+      }
+      .w.now {
+        background: #7a2438;
+      }
+      .w:hover {
+        background: #4a2b35;
+      }
+      .nosay .w i {
+        display: none;
+      }
+      .pz {
+        display: inline-block;
+        color: var(--soft);
+        font-size: 0.8em;
+        margin: 0 0.1em;
+        vertical-align: top;
+      }
+      .end {
+        display: inline-block;
+        color: var(--rec);
+        font-weight: 700;
+        vertical-align: top;
+        margin-left: 0.05em;
+      }
+      .end.d {
+        color: var(--ok);
+      }
+      #es {
+        color: var(--soft);
+        font-size: 17px;
+        margin: 10px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        max-width: none;
+      }
+      #next {
+        color: var(--soft);
+        font-size: 17px;
+        margin: 8px 0 0;
+        max-width: none;
+      }
+      #cover {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        background: #1c1015e6;
+        font-size: 130px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--hit);
+        text-align: center;
+      }
+      #cover small {
+        font-size: 20px;
+        color: var(--ink);
+        line-height: 1.4;
+        padding: 12px;
+      }
+      #msg {
+        padding: 10px 22px;
+        min-height: 46px;
+        border-top: 1px solid var(--line);
+        color: var(--ink);
+      }
+      #msg.go {
+        background: var(--ok);
+        color: #0e2a17;
+        font-weight: 700;
+      }
+      #msg.bad {
+        background: #5d1f2c;
+      }
+      #cuts {
+        display: flex;
+        gap: 3px;
+        padding: 0 0 12px;
+      }
+      #cuts button {
+        min-height: 28px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: var(--line);
+        font-size: 13px;
+        flex: 1 1 0;
+        overflow: hidden;
+      }
+      #cuts button.past {
+        background: #8a6a45;
+      }
+      #cuts button.on {
+        background: var(--hit);
+        color: #2a1605;
+        font-weight: 700;
+      }
+      aside {
+        display: grid;
+        gap: 12px;
+      }
+      video {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border-radius: 12px;
+        background: #000;
+        display: block;
+      }
+      #vs {
+        font-size: 14px;
+        color: var(--soft);
+        margin: 6px 0 0;
+      }
+      #bar {
+        height: 14px;
+        background: var(--line);
+        border-radius: 7px;
+        overflow: hidden;
+        position: relative;
+      }
+      #lv {
+        height: 100%;
+        width: 100%;
+        transform-origin: left;
+        transform: scaleX(0);
+        background: var(--ok);
+      }
+      #bar.hot #lv {
+        background: var(--rec);
+      }
+      #bar::after {
+        content: '';
+        position: absolute;
+        inset: 0 16% 0 60%;
+        border-inline: 2px solid var(--ink);
+        opacity: 0.6;
+      }
+      #lvt {
+        font-size: 14px;
+        color: var(--soft);
+        margin: 5px 0 0;
+      }
+      .keys {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 12px;
+      }
+      #rec {
+        background: var(--rec);
+        border-color: var(--rec);
+        color: #250508;
+        font-weight: 700;
+        padding-inline: 22px;
+        min-height: 52px;
+        font-size: 18px;
+      }
+      #rec.live {
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+      #clock {
+        font-size: 24px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--rec);
+      }
+      section {
+        padding-block: clamp(26px, 3.5vw, 48px);
+      }
+      #takesec {
+        background: var(--up);
+      }
+      .take {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        align-items: center;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+      .take div {
+        flex: 1 1 220px;
+      }
+      .take small {
+        display: block;
+        color: var(--soft);
+        font-size: 14px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+        gap: 22px 34px;
+      }
+      .cols p {
+        color: var(--soft);
+      }
+      .cols b {
+        color: var(--hit);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .chips button {
+        display: grid;
+        text-align: left;
+        line-height: 1.25;
+      }
+      .chips i {
+        font-style: normal;
+        color: var(--say);
+        font-size: 14px;
+      }
+      #marks {
+        background: var(--hit);
+        color: #2a1605;
+      }
+      #marks p,
+      #marks b {
+        color: inherit;
+      }
+      @media (max-width: 640px) {
+        #grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        aside {
+          order: -1;
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+        }
+        :root {
+          --size: 32px;
+        }
+        #text {
+          height: 44vh;
+          padding-inline: 14px;
+        }
+        h1 {
+          flex-basis: 100%;
+        }
+        #tone span:last-child {
+          margin-left: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Voz para las guías</h1>
+      <select id="kind" aria-label="Tipo de guía">
+        <option value="cortos">Cortos (45 s)</option>
+        <option value="guias">Guías completas (7 min)</option>
+      </select>
+      <select id="guide" aria-label="Guía"></select>
+      <button id="pend">Siguiente sin grabar</button>
+    </header>
+    <div id="stage">
+      <div id="cuts" role="group" aria-label="Escenas"></div>
+      <div id="grid">
+        <div id="board">
+          <div id="tone">
+            <b id="tn"></b><span id="how"></span><span id="tm"></span>
+          </div>
+          <div id="text">
+            <div id="lines"></div>
+            <p id="es"></p>
+            <p id="next"></p>
+          </div>
+          <div id="msg" role="status">Cargando guiones…</div>
+          <div id="cover" hidden></div>
+        </div>
+        <aside>
+          <div>
+            <video id="vid" playsinline preload="auto"></video>
+            <p id="vs">Cargando video…</p>
+          </div>
+          <div>
+            <div id="bar"><div id="lv"></div></div>
+            <p id="lvt">Micrófono apagado</p>
+          </div>
+        </aside>
+      </div>
+      <div class="keys">
+        <button id="rec">Grabar <kbd>R</kbd></button>
+        <span id="clock" hidden>0:00</span>
+        <button id="go">Siguiente escena <kbd>Espacio</kbd></button>
+        <button id="back">Repetir escena <kbd>←</kbd></button>
+        <button id="hear">Escuchar escena <kbd>L</kbd></button>
+        <button id="hearall">Escuchar todo</button>
+        <button id="full">Pantalla completa <kbd>F</kbd></button>
+      </div>
+      <div class="keys">
+        <label
+          >Velocidad
+          <select id="rate">
+            <option value="0.7">0,7× muy tranquilo</option>
+            <option value="0.8">0,8× cómodo</option>
+            <option value="0.9">0,9×</option>
+            <option value="1">1× como el video</option>
+            <option value="1.1">1,1×</option>
+          </select></label
+        >
+        <label
+          >Entre escenas
+          <select id="wait">
+            <option value="yo">Me espera</option>
+            <option value="1.5">Pausa de 1,5 s</option>
+            <option value="0">Sigue de largo</option>
+          </select></label
+        >
+        <label>Letra <input type="range" id="size" min="22" max="68" /></label>
+        <button id="tsay" aria-pressed="true">Pronunciación</button>
+        <button id="tes" aria-pressed="true">Traducción</button>
+        <label
+          >Micrófono
+          <select id="mic">
+            <option value="">Predeterminado</option>
+          </select></label
+        >
+      </div>
+    </div>
+    <section id="marks">
+      <h2>Cómo leer las marcas</h2>
+      <div class="cols">
+        <p>
+          <b>MAYÚSCULA</b> es la sílaba fuerte: di-SÍ-zhon. Las palabras
+          chiquitas (dha, ta, av) van rápidas y flojas. Ese contraste es lo que
+          suena a inglés.
+        </p>
+        <p>
+          <b>Palabra subrayada</b> lleva el peso de la frase: decila más alta,
+          más larga y apenas más lenta.
+        </p>
+        <p>
+          <b>↗</b> cerrá la voz arriba (pregunta de sí o no). <b>↘</b> cerrá
+          abajo, con seguridad (afirmaciones y preguntas con what, which, how).
+        </p>
+        <p>
+          <b>/</b> respiro corto, un cuarto de segundo. <b>//</b> pausa entera,
+          medio segundo. El silencio también es interpretación.
+        </p>
+        <p>
+          <b>dh</b> como la d de «cada». <b>th</b> como la z española.
+          <b>z</b> zumba. <b>zh</b> es la y porteña de «yo», y <b>sh</b> la de
+          «shh».
+        </p>
+        <p>
+          <b>dj</b> como en «John». <b>v</b> con dientes sobre el labio.
+          <b>h</b> es puro aire, sin raspar. <b>w</b> como «hu» en «hueso».
+          Vocal doble, sonido largo.
+        </p>
+      </div>
+    </section>
+    <section id="takesec">
+      <h2 id="tkh">Tomas</h2>
+      <div class="keys" style="margin: 0 0 14px">
+        <button id="all">Descargar todo (.zip)</button
+        ><button id="this">Descargar esta guía (.zip)</button
+        ><span id="sum"></span>
+      </div>
+      <div id="takes"></div>
+    </section>
+    <section>
+      <h2>Practicá antes de grabar</h2>
+      <p>
+        Las palabras más difíciles de esta guía. Tocá una para escucharla; en el
+        guion también podés tocar cualquiera.
+      </p>
+      <div class="chips" id="hard"></div>
+    </section>
+    <section style="padding-top: 0">
+      <h2>Consejos para modular</h2>
+      <div class="cols">
+        <div>
+          <h3>Micrófono</h3>
+          <p>
+            A un palmo de la boca y corrido hacia un costado, para que las P no
+            exploten. Auriculares puestos. El nivel tiene que bailar entre las
+            dos rayitas.
+          </p>
+        </div>
+        <div>
+          <h3>Exagerá un 20 %</h3>
+          <p>
+            Lo que frente al micrófono te parece demasiado, en el video suena
+            normal. Mové las manos y sonreí en las aperturas: se escucha.
+          </p>
+        </div>
+        <div>
+          <h3>Contale a una persona</h3>
+          <p>
+            Imaginá a alguien del equipo sentado enfrente. La primera pregunta
+            es para esa persona, y después le dejás un segundo para pensar.
+          </p>
+        </div>
+        <div>
+          <h3>Si te trabás, seguí</h3>
+          <p>
+            Quedate callado un segundo y tocá Repetir escena. La toma sigue
+            grabando y queda marcado dónde cortar. No hace falta que salga
+            perfecta de corrido.
+          </p>
+        </div>
+        <div>
+          <h3>Terminá las palabras</h3>
+          <p>
+            El español se come los finales y el inglés vive de ellos:
+            test<b>s</b>, chan<b>ged</b>, fail<b>ed</b>. «Failed» es una sola
+            sílaba: feild.
+          </p>
+        </div>
+        <div>
+          <h3>Sin E adelante</h3>
+          <p>
+            Screen, step, start y status arrancan directo con la S. Estirala un
+            poquito: «ssskriin», nunca «eskrin».
+          </p>
+        </div>
+        <div>
+          <h3>Can y can’t</h3>
+          <p>
+            «Can» va flojita: ken. «Can’t» va fuerte y larga: kant. Si las decís
+            igual, la frase cambia de sentido.
+          </p>
+        </div>
+        <div>
+          <h3>Bajá al final</h3>
+          <p>
+            Los hispanohablantes solemos dejar la frase colgada arriba. Donde
+            veas ↘, apoyá la última palabra subrayada y dejala caer.
+          </p>
+        </div>
+      </div>
+    </section>
+    <script>
+      {
+        const $ = (id) => document.getElementById(id),
+          el = (t, c, x) => {
+            const n = document.createElement(t);
+            if (c) n.className = c;
+            if (x != null) n.textContent = x;
+            return n;
+          };
+        const TONES = {
+          I: [
+            'Intriga',
+            'Arrancá suave y curioso. Dejá la pregunta en el aire.',
+            'ritmo medio',
+          ],
+          C: [
+            'Contalo',
+            'Relajado, como una anécdota entre colegas.',
+            'ritmo ágil',
+          ],
+          S: ['Serio', 'Bajá el tono y frená. Esto importa.', 'ritmo lento'],
+          E: [
+            'Explicá',
+            'Claro y parejo. Apoyate en lo subrayado.',
+            'ritmo medio',
+          ],
+          G: [
+            'Giro',
+            'Pausa antes. Sorpresa en la palabra subrayada.',
+            'lento, después ágil',
+          ],
+          D: [
+            'Desafío',
+            'Directo a quien escucha. Cerrá con ganas.',
+            'ritmo medio',
+          ],
+          A: ['Alivio', 'Sonrisa: funcionó. Subí la energía.', 'ritmo ágil'],
+        };
+        const WEAK = new Set(
+          'a an the to of and for from at as or can you your it is are was were that than but in on with do does would could should we he she me be my i if its has have had by this so they them their there'.split(
+            ' '
+          )
+        );
+        const vid = $('vid'),
+          store = {
+            get(k, d) {
+              try {
+                return localStorage.getItem('voz.' + k) ?? d;
+              } catch {
+                return d;
+              }
+            },
+            set(k, v) {
+              try {
+                localStorage.setItem('voz.' + k, v);
+              } catch {}
+            },
+          };
+        const num = (n, d = 1) => n.toFixed(d).replace('.', ','),
+          mmss = (s) =>
+            Math.floor(s / 60) +
+            ':' +
+            String(Math.floor(s % 60)).padStart(2, '0');
+        let data = {},
+          list = [],
+          g = null,
+          i = 0,
+          words = [],
+          mode = 'idle',
+          oneScene = true,
+          waiting = false,
+          waitT = 0,
+          takes = [],
+          vt = 0,
+          vat = 0,
+          loadId = 0;
+        let stream = null,
+          ctx = null,
+          ana = null,
+          mr = null,
+          chunks = [],
+          marks = [],
+          t0 = 0,
+          countT = 0,
+          playing = null;
+
+        const say = (m, c = '') => {
+          $('msg').textContent = m;
+          $('msg').className = c;
+        };
+        const live = () => mode === 'rec' || mode === 'count';
+        const rate = () => +$('rate').value;
+
+        /* clock: the video leads; without it, a plain timer does */
+        const ready = () => vid.readyState >= 2 && !vid.error;
+        const now = () =>
+          ready()
+            ? vid.currentTime
+            : vt + (vat ? ((performance.now() - vat) / 1000) * rate() : 0);
+        const seek = (t) => {
+          vt = t;
+          if (vat) vat = performance.now();
+          if (vid.readyState) vid.currentTime = t;
+        };
+        const run = () => {
+          vat = performance.now();
+          vid.playbackRate = rate();
+          vid.preservesPitch = true;
+          vid.play().catch(() => {});
+        };
+        const halt = () => {
+          vt = now();
+          vat = 0;
+          vid.pause();
+        };
+
+        function drawScene() {
+          const s = g.scenes[i],
+            T = TONES[s.tone];
+          $('tn').textContent = T[0];
+          $('how').textContent = T[1] + (s.h ? ' · ' + s.h : '');
+          $('tm').textContent = num((s.e - s.s) / rate()) + ' s · ' + T[2];
+          words = [];
+          $('lines').replaceChildren(
+            ...s.lines.map((l) => {
+              const p = el('p', 'ln'),
+                ws = l.t.split(/\s+/),
+                ps = l.p.split(' '),
+                hit = new Set(l.m);
+              const load = ws.map(
+                  (w, k) =>
+                    ps[k].length +
+                    2 +
+                    (/[.?!:;]["”]?$/.test(w) ? 5 : /,$/.test(w) ? 3 : 0)
+                ),
+                sum = load.reduce((a, b) => a + b, 0);
+              let at = l.s;
+              ws.forEach((w, k) => {
+                const key = w
+                  .toLowerCase()
+                  .replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
+                const n = el(
+                  'span',
+                  'w' + (hit.has(k) ? ' hit' : WEAK.has(key) ? ' weak' : '')
+                );
+                n.append(
+                  el('span', '', w),
+                  el('i', '', ps[k] === '-' ? '' : ps[k].replaceAll('_', ' '))
+                );
+                n.title = 'Escuchar';
+                n.onclick = () => speak(w);
+                p.append(n);
+                const len = ((l.e - l.s) * load[k]) / sum;
+                words.push({ n, p, s: at, e: (at += len) });
+                if (k === ws.length - 1)
+                  p.append(
+                    el('span', 'end ' + l.k, l.k === 'u' ? '↗' : '↘'),
+                    el('span', 'pz', ' //')
+                  );
+                else if (/[,;:]$/.test(w)) p.append(el('span', 'pz', '/'));
+                else if (/[.?!]["”]?$/.test(w))
+                  p.append(el('span', 'pz', '//'));
+              });
+              return p;
+            })
+          );
+          $('es').textContent = s.es;
+          const nx = g.scenes[i + 1];
+          $('next').textContent = nx
+            ? 'Después: ' + nx.lines[0].t
+            : 'Última escena.';
+          $('text').scrollTop = 0;
+          [...$('cuts').children].forEach(
+            (b, k) => (b.className = k < i ? 'past' : k === i ? 'on' : '')
+          );
+        }
+        function setScene(k, { mark, go = true } = {}) {
+          i = Math.max(0, Math.min(g.scenes.length - 1, k));
+          waiting = false;
+          waitT = 0;
+          drawScene();
+          seek(g.scenes[i].s);
+          if (mark)
+            marks.push({
+              t: +((performance.now() - t0) / 1000).toFixed(3),
+              scene: i,
+              kind: mark,
+            });
+          if (mode === 'rec') {
+            say('Grabando. Seguí la palabra marcada.');
+            if (go) run();
+          }
+        }
+        function openGuide(k) {
+          stopAll();
+          g = list[k];
+          ui();
+          store.set('g.' + $('kind').value, g.id);
+          $('guide').value = k;
+          i = 0;
+          const tot = g.scenes.length;
+          $('cuts').replaceChildren(
+            ...g.scenes.map((s, n) => {
+              const b = el('button', '', tot <= 20 ? n + 1 : '');
+              b.style.flexGrow = s.e - s.s;
+              b.title = 'Escena ' + (n + 1) + ' · ' + num(s.e - s.s) + ' s';
+              b.setAttribute('aria-label', b.title);
+              b.onclick = () => {
+                if (live()) return;
+                stopAll();
+                setScene(n);
+              };
+              return b;
+            })
+          );
+          drawScene();
+          loadVideo();
+          hardWords();
+          drawTakes();
+          say(
+            stream
+              ? 'Listo. R graba con cuenta regresiva.'
+              : 'Escuchá la escena con L, y cuando quieras tocá Grabar.'
+          );
+        }
+        async function loadVideo() {
+          const id = ++loadId,
+            name = g.id;
+          vid.removeAttribute('src');
+          vid.load();
+          try {
+            const r = await fetch('v/' + name + '.mp4');
+            if (!r.ok) throw 0;
+            const size = +r.headers.get('content-length') || 0,
+              rd = r.body.getReader(),
+              parts = [];
+            let n = 0;
+            for (;;) {
+              const { done, value } = await rd.read();
+              if (done) break;
+              if (id !== loadId) {
+                rd.cancel();
+                return;
+              }
+              parts.push(value);
+              n += value.length;
+              $('vs').textContent =
+                'Cargando video… ' +
+                num(n / 1e6) +
+                (size > n ? ' de ' + num(size / 1e6) : '') +
+                ' MB';
+            }
+            if (id !== loadId) return;
+            if (vid.dataset.u) URL.revokeObjectURL(vid.dataset.u);
+            vid.src = vid.dataset.u = URL.createObjectURL(
+              new Blob(parts, { type: 'video/mp4' })
+            );
+            vid.onloadeddata = () => {
+              vid.currentTime = g.scenes[i].s;
+              $('vs').textContent =
+                'Video de referencia. En silencio mientras grabás.';
+            };
+          } catch {
+            if (id === loadId)
+              $('vs').textContent =
+                'No cargó el video. El guion avanza igual con sus tiempos.';
+          }
+        }
+        function hardWords() {
+          const m = new Map();
+          for (const s of g.scenes)
+            for (const l of s.lines) {
+              const ws = l.t.split(/\s+/),
+                ps = l.p.split(' ');
+              ws.forEach((w, k) => {
+                const c = w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''),
+                  q = ps[k];
+                if (q.includes('_') || c.length < 5) return;
+                const score =
+                  q.split('-').length * 2 +
+                  (/th|zh|v|dj/i.test(q) ? 1 : 0) +
+                  (/^s[^aeiou]/i.test(c) ? 1.5 : 0);
+                m.set(c.toLowerCase(), [c, q, score]);
+              });
+            }
+          $('hard').replaceChildren(
+            ...[...m.values()]
+              .sort((a, b) => b[2] - a[2])
+              .slice(0, 12)
+              .map(([w, q]) => {
+                const b = el('button', '', w);
+                b.append(el('i', '', q));
+                b.onclick = () => speak(w);
+                return b;
+              })
+          );
+        }
+        function speak(w) {
+          if (live() || !('speechSynthesis' in window)) return;
+          const u = new SpeechSynthesisUtterance(
+            w.replace(/[^\p{L}\p{N}'’.\- ]/gu, '').replace(/\.$/, '')
+          );
+          u.lang = 'en-US';
+          u.rate = 0.75;
+          const v = speechSynthesis
+            .getVoices()
+            .filter((v) => v.lang === 'en-US');
+          u.voice =
+            v.find((v) => /Samantha|Google US|Alex|Ava/.test(v.name)) ??
+            v[0] ??
+            null;
+          speechSynthesis.cancel();
+          speechSynthesis.speak(u);
+        }
+
+        /* listening */
+        function hear(all) {
+          if (live()) return;
+          if (mode === 'hear') {
+            stopAll();
+            return;
+          }
+          stopAll();
+          mode = 'hear';
+          oneScene = !all;
+          vid.muted = false;
+          $('board').classList.add('run');
+          seek(g.scenes[i].s);
+          run();
+          say(
+            all
+              ? 'Escuchá la guía completa. L la detiene.'
+              : 'Escuchá la melodía y repetila en voz alta.'
+          );
+          ui();
+        }
+        function stopAll() {
+          if (live()) return;
+          if (playing) {
+            playing.a.pause();
+            URL.revokeObjectURL(playing.a.src);
+            playing = null;
+          }
+          mode = 'idle';
+          waiting = false;
+          halt();
+          $('board').classList.remove('run');
+          words.forEach((w) => w.n.classList.remove('now'));
+          ui();
+        }
+        function tick() {
+          requestAnimationFrame(tick);
+          meter();
+          if (!g) return;
+          const t = now(),
+            s = g.scenes[i];
+          if (mode === 'rec')
+            $('clock').textContent = mmss((performance.now() - t0) / 1000);
+          if (mode === 'play') return followTake();
+          if (mode !== 'rec' && mode !== 'hear') return;
+          let cur = null;
+          for (const w of words) {
+            const on = !waiting && t >= w.s && t < w.e;
+            w.n.classList.toggle('now', on);
+            if (on) cur = w;
+          }
+          if (cur && !cur.p.classList.contains('on')) {
+            words.forEach((w) => w.p.classList.toggle('on', w.p === cur.p));
+            $('text').scrollTop = cur.p.offsetTop - 24;
+          }
+          if (waiting) {
+            if (waitT && performance.now() > waitT)
+              setScene(i + 1, { mark: 'scene' });
+            return;
+          }
+          if (t < s.e) return;
+          const last = i === g.scenes.length - 1;
+          if (mode === 'hear') {
+            if (oneScene || last) {
+              stopAll();
+              say('Ahora vos. R para grabar, L para escuchar de nuevo.');
+            } else if (t >= g.scenes[i + 1].s - 0.05) {
+              i++;
+              drawScene();
+            }
+            return;
+          }
+          if (last) {
+            halt();
+            waiting = true;
+            say('Terminá tranquilo. R corta la toma.', 'go');
+            return;
+          }
+          const w = $('wait').value;
+          if (w === '0') {
+            if (t >= g.scenes[i + 1].s - 0.05) {
+              i++;
+              drawScene();
+              marks.push({
+                t: +((performance.now() - t0) / 1000).toFixed(3),
+                scene: i,
+                kind: 'scene',
+              });
+            }
+            return;
+          }
+          halt();
+          waiting = true;
+          if (w === 'yo')
+            say('Terminá la frase, respirá y tocá Espacio.', 'go');
+          else {
+            waitT = performance.now() + w * 1000;
+            say('Respirá.', 'go');
+          }
+        }
+
+        /* microphone */
+        async function arm() {
+          const id = $('mic').value;
+          stream?.getTracks().forEach((t) => t.stop());
+          stream = null;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                deviceId: id ? { exact: id } : undefined,
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: false,
+                channelCount: 1,
+              },
+            });
+          } catch (e) {
+            say(
+              e.name === 'NotFoundError'
+                ? 'No encontré ningún micrófono conectado.'
+                : 'No tengo permiso para el micrófono. Abrí esta página en Chrome (claude.ai) y elegí Permitir. En la app de escritorio puede no estar disponible.',
+              'bad'
+            );
+            return false;
+          }
+          ctx ??= new AudioContext();
+          await ctx.resume();
+          ana = ctx.createAnalyser();
+          ana.fftSize = 2048;
+          ctx.createMediaStreamSource(stream).connect(ana);
+          const ds = (await navigator.mediaDevices.enumerateDevices()).filter(
+            (d) => d.kind === 'audioinput' && d.deviceId !== 'default'
+          );
+          const used = stream.getAudioTracks()[0].getSettings().deviceId;
+          $('mic').replaceChildren(
+            new Option('Predeterminado', ''),
+            ...ds.map((d) => new Option(d.label || 'Micrófono', d.deviceId))
+          );
+          if (id) $('mic').value = used ?? id;
+          return true;
+        }
+        const buf = new Float32Array(2048);
+        let hold = 0,
+          hot = 0;
+        function meter() {
+          if (!ana) return;
+          ana.getFloatTimeDomainData(buf);
+          let pk = 0;
+          for (const x of buf) pk = Math.max(pk, Math.abs(x));
+          hold = Math.max(pk, hold * 0.93);
+          if (pk > 0.97) hot = performance.now();
+          const db = 20 * Math.log10(hold + 1e-5),
+            h = performance.now() - hot < 1500 && hot;
+          $('lv').style.transform =
+            'scaleX(' + Math.max(0, Math.min(1, (db + 60) / 60)) + ')';
+          $('bar').classList.toggle('hot', !!h);
+          $('lvt').textContent = h
+            ? 'Satura: alejate un poco'
+            : db < -45
+            ? 'Silencio'
+            : db < -24
+            ? 'Bajito: acercate o hablá más fuerte'
+            : db > -8
+            ? 'Fuerte, al límite'
+            : 'Nivel bien';
+        }
+        async function record() {
+          if (mode === 'count') {
+            clearTimeout(countT);
+            if (mr?.state === 'recording') {
+              mr.onstop = null;
+              mr.stop();
+            }
+            mode = 'idle';
+            $('cover').hidden = true;
+            $('board').classList.remove('run');
+            ui();
+            say('Cancelado.');
+            return;
+          }
+          if (mode === 'rec') return finish();
+          stopAll();
+          mode = 'count';
+          ui();
+          if (!stream?.active && !(await arm())) {
+            mode = 'idle';
+            ui();
+            return;
+          }
+          if (!window.MediaRecorder) {
+            mode = 'idle';
+            ui();
+            say('Este navegador no graba audio. Usá Chrome.', 'bad');
+            return;
+          }
+          await ctx.resume();
+          vid.muted = true;
+          seek(g.scenes[i].s);
+          $('board').classList.add('run');
+          const mime = ['audio/webm;codecs=opus', 'audio/mp4'].find((m) =>
+            MediaRecorder.isTypeSupported(m)
+          );
+          mr = new MediaRecorder(stream, {
+            mimeType: mime,
+            audioBitsPerSecond: 256000,
+          });
+          chunks = [];
+          marks = [];
+          mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+          mr.onerror = () => {
+            if (mode === 'rec') finish();
+          };
+          const from = i;
+          let n = 3;
+          const step = () => {
+            if (mode !== 'count') return;
+            if (n === 0) {
+              $('cover').hidden = true;
+              mode = 'rec';
+              setScene(from, { mark: 'scene' });
+              ui();
+              return;
+            }
+            $('cover').hidden = false;
+            $('cover').replaceChildren(
+              document.createTextNode(n),
+              el(
+                'small',
+                '',
+                n > 1
+                  ? 'Hombros sueltos, aire abajo'
+                  : TONES[g.scenes[i].tone][0] +
+                      ': ' +
+                      TONES[g.scenes[i].tone][1]
+              )
+            );
+            // The last two seconds of the countdown are kept as room tone, to clean the noise later.
+            if (n === 2) {
+              mr.start(1000);
+              t0 = performance.now();
+            }
+            n--;
+            countT = setTimeout(step, 1000);
+          };
+          step();
+        }
+        function finish() {
+          const dur = (performance.now() - t0) / 1000,
+            type = mr.mimeType,
+            to = i;
+          mode = 'saving';
+          halt();
+          $('board').classList.remove('run');
+          ui();
+          say('Guardando la toma…');
+          const done = async () => {
+            const blob = new Blob(chunks, { type });
+            const same = takes.filter((t) => t.guide === g.id);
+            const take = {
+              id: Date.now(),
+              guide: g.id,
+              title: g.title,
+              day: g.day,
+              n: Math.max(0, ...same.map((t) => t.n)) + 1,
+              at: new Date().toLocaleString('es-AR'),
+              dur: +dur.toFixed(2),
+              rate: rate(),
+              wait: $('wait').value,
+              marks,
+              from: marks[0].scene,
+              to,
+              use: true,
+              ext: type.includes('mp4') ? 'm4a' : 'webm',
+              blob,
+              q: await measure(blob),
+            };
+            same.forEach((t) => {
+              t.use = false;
+              put(t);
+            });
+            takes.push(take);
+            const kept = await put(take);
+            mode = 'idle';
+            ui();
+            drawTakes();
+            drawList();
+            say(
+              'Toma ' +
+                take.n +
+                ' guardada: ' +
+                take.q.text +
+                (kept
+                  ? ''
+                  : ' Este navegador no la puede conservar: descargala antes de cerrar.'),
+              take.q.ok && kept ? '' : 'bad'
+            );
+          };
+          if (mr.state === 'inactive') done();
+          else {
+            mr.onstop = done;
+            mr.stop();
+          }
+        }
+        async function measure(blob) {
+          try {
+            const a = await ctx.decodeAudioData(await blob.arrayBuffer()),
+              x = a.getChannelData(0),
+              N = (a.sampleRate / 20) | 0,
+              r = [];
+            let pk = 0,
+              clip = 0;
+            for (let k = 0; k + N < x.length; k += N) {
+              let s = 0;
+              for (let j = k; j < k + N; j++) {
+                const v = Math.abs(x[j]);
+                s += v * v;
+                if (v > pk) pk = v;
+                if (v > 0.985) clip++;
+              }
+              r.push(10 * Math.log10(s / N + 1e-10));
+            }
+            r.sort((p, q) => p - q);
+            const floor = r[(r.length * 0.1) | 0],
+              voice = r[(r.length * 0.8) | 0],
+              peak = 20 * Math.log10(pk + 1e-9);
+            const text =
+              voice < -50
+                ? 'casi no se escucha la voz, revisá el micrófono.'
+                : clip > 20
+                ? 'saturó en algunas partes, alejate un poco.'
+                : voice < -34
+                ? 'quedó baja, acercate al micrófono.'
+                : voice - floor < 18
+                ? 'hay bastante ruido de fondo.'
+                : 'nivel bien.';
+            return {
+              ok: text === 'nivel bien.',
+              text,
+              peak: +peak.toFixed(1),
+              voice: +voice.toFixed(1),
+              floor: +floor.toFixed(1),
+              clip,
+            };
+          } catch {
+            return { ok: true, text: 'sin medir.' };
+          }
+        }
+
+        /* takes: kept in this browser */
+        let base;
+        const db = () =>
+          (base ??= new Promise((ok, no) => {
+            const r = indexedDB.open('voz-guias', 1);
+            r.onupgradeneeded = () =>
+              r.result.createObjectStore('takes', { keyPath: 'id' });
+            r.onsuccess = () => ok(r.result);
+            r.onerror = () => no(r.error);
+          }));
+        const tx = async (m, f) => {
+          const d = await db();
+          return new Promise((ok, no) => {
+            const t = d.transaction('takes', m),
+              q = f(t.objectStore('takes'));
+            t.oncomplete = () => ok(q.result);
+            t.onerror = t.onabort = () => no(t.error);
+          });
+        };
+        const put = (t) =>
+          tx('readwrite', (s) => s.put(t)).then(
+            () => true,
+            () => false
+          );
+        function drawTakes() {
+          const mine = takes
+              .filter((t) => t.guide === g?.id)
+              .sort((a, b) => b.n - a.n),
+            done = new Set(takes.map((t) => t.guide));
+          $('tkh').textContent = mine.length
+            ? 'Tomas de esta guía'
+            : 'Todavía no hay tomas de esta guía';
+          const c = (k) => [...done].filter((x) => x.startsWith(k)).length;
+          $('sum').textContent =
+            'Con voz: ' +
+            c('corto') +
+            ' de 31 cortos, ' +
+            c('guia') +
+            ' de 31 guías completas.';
+          $('all').disabled = !takes.length;
+          $('this').disabled = !mine.length;
+          $('takes').replaceChildren(
+            ...mine.map((t) => {
+              const r = el('div', 'take'),
+                d = el(
+                  'div',
+                  '',
+                  'Toma ' +
+                    t.n +
+                    ' · ' +
+                    mmss(t.dur) +
+                    (t.from || t.to < g.scenes.length - 1
+                      ? ' · escenas ' + (t.from + 1) + ' a ' + (t.to + 1)
+                      : '')
+                );
+              const rep = t.marks.filter((m) => m.kind === 'retry').length;
+              d.append(
+                el(
+                  'small',
+                  '',
+                  t.at +
+                    ' · ' +
+                    t.q.text +
+                    (rep
+                      ? ' ' +
+                        rep +
+                        (rep > 1
+                          ? ' repeticiones marcadas.'
+                          : ' repetición marcada.')
+                      : '')
+                )
+              );
+              const b = (x, f, p) => {
+                const n = el('button', '', x);
+                if (p != null) n.setAttribute('aria-pressed', p);
+                n.onclick = f;
+                return n;
+              };
+              const del = b('Borrar', () => {
+                if (del.dataset.sure) {
+                  takes = takes.filter((x) => x !== t);
+                  tx('readwrite', (s) => s.delete(t.id)).catch(() => {});
+                  drawTakes();
+                  drawList();
+                } else {
+                  del.dataset.sure = 1;
+                  del.textContent = '¿Borrar? Tocá otra vez';
+                  setTimeout(() => {
+                    delete del.dataset.sure;
+                    del.textContent = 'Borrar';
+                  }, 3000);
+                }
+              });
+              r.append(
+                d,
+                b(playing?.t === t ? 'Detener' : 'Escuchar con el video', () =>
+                  playTake(t)
+                ),
+                b(
+                  t.use ? 'Elegida' : 'Elegir esta',
+                  () => {
+                    takes
+                      .filter((x) => x.guide === t.guide)
+                      .forEach((x) => {
+                        x.use = x === t;
+                        put(x);
+                      });
+                    drawTakes();
+                  },
+                  t.use
+                ),
+                del
+              );
+              return r;
+            })
+          );
+        }
+        function playTake(t) {
+          if (live()) return;
+          const again = playing?.t === t;
+          stopAll();
+          if (again) {
+            drawTakes();
+            return;
+          }
+          const a = new Audio(URL.createObjectURL(t.blob));
+          playing = { t, a, m: -1 };
+          mode = 'play';
+          vid.muted = true;
+          $('board').classList.add('run');
+          a.onended = () => {
+            stopAll();
+            drawTakes();
+          };
+          a.play();
+          ui();
+          drawTakes();
+          say('Tu toma ' + t.n + ' con el video.');
+        }
+        function followTake() {
+          const { t, a } = playing;
+          let m = -1;
+          t.marks.forEach((x, k) => {
+            if (a.currentTime >= x.t) m = k;
+          });
+          if (m !== playing.m && m >= 0) {
+            playing.m = m;
+            i = t.marks[m].scene;
+            drawScene();
+            seek(g.scenes[i].s);
+            vat = performance.now();
+            vid.playbackRate = t.rate;
+            vid.play().catch(() => {});
+          } else if (m >= 0 && now() >= g.scenes[i].e && !vid.paused) halt();
+        }
+
+        /* zip without compression */
+        const crcT = Array.from({ length: 256 }, (_, n) => {
+          for (let k = 0; k < 8; k++)
+            n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+          return n >>> 0;
+        });
+        const crc = (b) => {
+          let c = ~0;
+          for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8);
+          return ~c >>> 0;
+        };
+        function zip(files) {
+          const out = [],
+            dir = [];
+          let at = 0;
+          const te = new TextEncoder();
+          for (const [name, bytes] of files) {
+            const n = te.encode(name),
+              c = crc(bytes),
+              h = new DataView(new ArrayBuffer(30)),
+              d = new DataView(new ArrayBuffer(46));
+            h.setUint32(0, 0x04034b50, true);
+            h.setUint16(4, 20, true);
+            h.setUint16(6, 0x800, true);
+            h.setUint16(12, 33, true);
+            h.setUint32(14, c, true);
+            h.setUint32(18, bytes.length, true);
+            h.setUint32(22, bytes.length, true);
+            h.setUint16(26, n.length, true);
+            d.setUint32(0, 0x02014b50, true);
+            d.setUint16(4, 20, true);
+            d.setUint16(6, 20, true);
+            d.setUint16(8, 0x800, true);
+            d.setUint16(14, 33, true);
+            d.setUint32(16, c, true);
+            d.setUint32(20, bytes.length, true);
+            d.setUint32(24, bytes.length, true);
+            d.setUint16(28, n.length, true);
+            d.setUint32(42, at, true);
+            out.push(h.buffer, n, bytes);
+            dir.push(d.buffer, n);
+            at += 30 + n.length + bytes.length;
+          }
+          const size = dir.reduce((a, b) => a + (b.byteLength ?? b.length), 0),
+            e = new DataView(new ArrayBuffer(22));
+          e.setUint32(0, 0x06054b50, true);
+          e.setUint16(8, files.length, true);
+          e.setUint16(10, files.length, true);
+          e.setUint32(12, size, true);
+          e.setUint32(16, at, true);
+          return new Blob([...out, ...dir, e.buffer], {
+            type: 'application/zip',
+          });
+        }
+        async function save(which, name) {
+          say('Preparando el zip…');
+          const files = [],
+            te = new TextEncoder();
+          for (const t of which) {
+            const { blob, ...meta } = t,
+              path = t.guide + '/toma-' + String(t.n).padStart(2, '0');
+            const src = data[
+              t.guide.startsWith('corto') ? 'cortos' : 'guias'
+            ].find((x) => x.id === t.guide);
+            files.push(
+              [path + '.' + t.ext, new Uint8Array(await blob.arrayBuffer())],
+              [
+                path + '.json',
+                te.encode(
+                  JSON.stringify(
+                    {
+                      ...meta,
+                      roomTone: [0, meta.marks[0].t],
+                      lang: 'en',
+                      scenes: src.scenes.map((s) => ({
+                        ref: [s.s, s.e],
+                        tone: s.tone,
+                        text: s.lines.map((l) => l.t).join(' '),
+                      })),
+                    },
+                    null,
+                    1
+                  )
+                ),
+              ]
+            );
+          }
+          const d = new Date(),
+            file =
+              name +
+              '-' +
+              [d.getFullYear(), d.getMonth() + 1, d.getDate()]
+                .map((x) => String(x).padStart(2, '0'))
+                .join('-') +
+              '.zip',
+            blob = zip(files);
+          try {
+            const dl = window.claude?.use
+              ? await claude.use('downloads')
+              : null;
+            if (dl) await dl.save({ filename: file, data: blob });
+            else {
+              const a = el('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = file;
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+            }
+            say(
+              'Listo: ' +
+                file +
+                ' (' +
+                num(blob.size / 1e6) +
+                ' MB). Avisale a Claude que ya lo bajaste.'
+            );
+          } catch (e) {
+            say(
+              e?.code === 'declined'
+                ? 'Descarga cancelada. Las tomas siguen acá.'
+                : 'No se pudo descargar. Las tomas siguen acá; probá desde claude.ai en Chrome.',
+              'bad'
+            );
+          }
+        }
+
+        /* interface */
+        function ui() {
+          const l = live(),
+            r = mode === 'rec';
+          $('rec').classList.toggle('live', l);
+          $('rec').firstChild.textContent =
+            mode === 'count' ? 'Cancelar ' : r ? 'Cortar ' : 'Grabar ';
+          $('rec').disabled = mode === 'saving' || !g;
+          $('clock').hidden = !r;
+          for (const k of [
+            'kind',
+            'guide',
+            'pend',
+            'rate',
+            'wait',
+            'mic',
+            'hear',
+            'hearall',
+          ])
+            $(k).disabled = l || mode === 'saving';
+          $('hear').firstChild.textContent =
+            mode === 'hear' ? 'Detener ' : 'Escuchar escena ';
+          $('back').firstChild.textContent = r
+            ? 'Repetir escena '
+            : 'Escena anterior ';
+        }
+        function drawList() {
+          const done = new Set(takes.map((t) => t.guide));
+          $('guide').replaceChildren(
+            ...list.map(
+              (x, k) =>
+                new Option(
+                  (done.has(x.id) ? '✓ ' : '') + x.day + '. ' + x.title,
+                  k
+                )
+            )
+          );
+          $('guide').value = list.indexOf(g);
+        }
+        function setKind(k) {
+          list = data[k];
+          g = null;
+          drawList();
+          const w = store.get('g.' + k, '');
+          openGuide(
+            Math.max(
+              0,
+              list.findIndex((x) => x.id === w)
+            )
+          );
+          drawList();
+        }
+        const next = () => {
+          if (mode === 'count' || mode === 'saving') return;
+          if (mode === 'rec') {
+            if (i < g.scenes.length - 1) setScene(i + 1, { mark: 'scene' });
+            return;
+          }
+          stopAll();
+          setScene(i + 1);
+        };
+        const back = () => {
+          if (mode === 'count' || mode === 'saving') return;
+          if (mode === 'rec') {
+            setScene(i, { mark: 'retry' });
+            return;
+          }
+          stopAll();
+          setScene(i - 1);
+        };
+        const full = () =>
+          document.fullscreenElement
+            ? document.exitFullscreen()
+            : $('stage')
+                .requestFullscreen?.()
+                .catch(() =>
+                  say(
+                    'Este visor no permite pantalla completa. Abrilo en su propia pestaña.',
+                    'bad'
+                  )
+                );
+        const toggle = (id, k, f) => {
+          const set = (v) => {
+            $(id).setAttribute('aria-pressed', v);
+            f(v);
+            store.set(k, v ? 1 : 0);
+          };
+          set(store.get(k, '1') === '1');
+          $(id).onclick = () =>
+            set($(id).getAttribute('aria-pressed') !== 'true');
+        };
+        $('rec').onclick = record;
+        $('go').onclick = next;
+        $('back').onclick = back;
+        $('hear').onclick = () => hear(false);
+        $('hearall').onclick = () => hear(true);
+        $('full').onclick = full;
+        $('kind').onchange = (e) => {
+          store.set('kind', e.target.value);
+          setKind(e.target.value);
+          e.target.blur();
+        };
+        $('guide').onchange = (e) => {
+          openGuide(+e.target.value);
+          e.target.blur();
+        };
+        $('pend').onclick = () => {
+          const done = new Set(takes.map((t) => t.guide)),
+            from = list.indexOf(g),
+            k = list
+              .map((_, n) => (from + 1 + n) % list.length)
+              .find((n) => !done.has(list[n].id));
+          k == null
+            ? say('Ya grabaste todas las de esta lista.')
+            : openGuide(k);
+        };
+        $('mic').onchange = async (e) => {
+          e.target.blur();
+          store.set('mic', e.target.value);
+          if (await arm()) say('Micrófono listo. Probá el nivel hablando.');
+        };
+        for (const [id, d] of [
+          ['rate', '0.8'],
+          ['wait', 'yo'],
+        ]) {
+          $(id).value = store.get(id, d);
+          $(id).onchange = (e) => {
+            store.set(id, e.target.value);
+            if (g && !live()) {
+              stopAll();
+              drawScene();
+            }
+            e.target.blur();
+          };
+        }
+        $('size').value = store.get(
+          'size',
+          innerWidth < 640 ? 30 : innerWidth < 1100 ? 34 : 42
+        );
+        const sz = () => {
+          document.documentElement.style.setProperty(
+            '--size',
+            $('size').value + 'px'
+          );
+          store.set('size', $('size').value);
+        };
+        $('size').oninput = sz;
+        sz();
+        toggle('tsay', 'say', (v) => $('lines').classList.toggle('nosay', !v));
+        toggle('tes', 'es', (v) => ($('es').hidden = !v));
+        $('all').onclick = () => save(takes, 'voz-guias');
+        $('this').onclick = () =>
+          save(
+            takes.filter((t) => t.guide === g.id),
+            'voz-' + g.id
+          );
+        addEventListener('keydown', (e) => {
+          if (
+            e.metaKey ||
+            e.ctrlKey ||
+            e.altKey ||
+            e.repeat ||
+            !g ||
+            /^(SELECT|INPUT)$/.test(e.target.tagName)
+          )
+            return;
+          if (e.code === 'Space') {
+            if (
+              !live() &&
+              e.target.tagName === 'BUTTON' &&
+              e.target.matches(':focus-visible')
+            )
+              return;
+            e.preventDefault();
+            document.activeElement?.blur();
+            return next();
+          }
+          const f = {
+            KeyR: record,
+            KeyL: () => hear(false),
+            KeyF: full,
+            ArrowRight: next,
+            ArrowLeft: back,
+          }[e.code];
+          if (f) {
+            e.preventDefault();
+            f();
+          }
+        });
+        (async () => {
+          try {
+            const [a, b] = await Promise.all(
+              ['cortos.json', 'guias.json'].map((f) =>
+                fetch(f).then((r) => r.json())
+              )
+            );
+            data = { cortos: a, guias: b };
+          } catch {
+            say('No pude cargar los guiones. Recargá la página.', 'bad');
+            return;
+          }
+          try {
+            takes = await tx('readonly', (s) => s.getAll());
+          } catch {}
+          $('kind').value = store.get('kind', 'cortos');
+          setKind($('kind').value);
+          ui();
+          requestAnimationFrame(tick);
+        })();
+      }
+    </script>
+  </body>
+</html>

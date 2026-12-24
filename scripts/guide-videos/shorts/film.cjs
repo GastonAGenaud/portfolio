@@ -702,10 +702,10 @@ async function render(day, lang) {
 async function main() {
   const days = process.argv
     .slice(2)
-    .filter((d) => d !== '--preview')
+    .filter((d) => !d.startsWith('--'))
     .map(Number);
   for (const day of days.length ? days : [1]) {
-    await render(day, 'es');
+    if (!process.argv.includes('--en')) await render(day, 'es');
     await render(day, 'en');
   }
 }

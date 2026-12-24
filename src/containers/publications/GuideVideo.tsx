@@ -150,7 +150,13 @@ export default function GuideVideo({
               : 'Play with sound'}
           </button>
           <span>
-            {es ? 'Voz sintética · Subtítulos CC' : 'Synthetic voice · CC'}
+            {short && video.short.ownVoice
+              ? es
+                ? 'Con mi voz · Subtítulos CC'
+                : 'My own voice · CC'
+              : es
+              ? 'Voz sintética · Subtítulos CC'
+              : 'Synthetic voice · CC'}
           </span>
         </figcaption>
         {error && (
